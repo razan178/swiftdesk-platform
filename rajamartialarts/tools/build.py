@@ -587,6 +587,26 @@ for _c in INSTRUCTORS:
 for _c in INSTRUCTORS:
     if _c["slug"] in ("sensei-06", "sensei-07"):      # white-gi instructors: shown last, no name
         _c.update(name="Instructor", short="Instructor", rank="Instructor")
+# Profiles written from details supplied by the dojo (nothing invented beyond them)
+PROFILES = {
+ "sensei-11": dict(role="Combat &amp; Self Defence Coach", rank="Sensei", tag="Combat Coach", quote="Train hard. Stay ready.",
+   pts=["International silver medalist","Boxing &amp; kickboxing","Self defence"],
+   card="Combat and self defence coach and international silver medalist. Train hard. Stay ready.",
+   about=["Sensei Muhammad Kamran Yaseen is a combat and self defence coach at Raja's Martial Arts &amp; Fitness Gym and an international silver medalist.",
+          "A boxing and kickboxing athlete himself, he coaches practical combat skills with one rule for every student: train hard, stay ready."],
+   achievements=["International silver medalist 🥈", "Boxing and kickboxing competitor", "Combat &amp; self defence coach at Raja's Martial Arts"],
+   specialities=["Self Defence","Boxing","Kickboxing","Combat conditioning"]),
+ "aneeb-butt": dict(role="Instructor · Black Belt 3rd Dan", rank="Black Belt · 3rd Dan", tag="3rd Dan Black Belt",
+   pts=["Black belt, 3rd Dan","Two-time national championship","Punjab championship"],
+   card="Third Dan black belt, a two-time national championship achiever, and head of three Raja's Martial Arts academies.",
+   about=["Sensei Aneeb Butt is a 3rd Dan black belt and a Kyokushin instructor at Raja's Martial Arts &amp; Fitness Gym.",
+          "A national-level competitor, he also runs three Raja's Martial Arts academies, bringing the same discipline to every dojo."],
+   achievements=["3rd Dan black belt","Two-time national championship achiever","Punjab championship achiever","Runs three Raja's Martial Arts academies",
+                 "Trophy presented at the All Punjab Open So Kyokushin Karate Championship, Chakwal — 22 November 2026"],
+   specialities=["Kyokushin Karate","Kumite","Kata","Competition coaching"]),
+}
+for _c in INSTRUCTORS:
+    if _c["slug"] in PROFILES: _c.update(PROFILES[_c["slug"]])
 ORDER = ["shihan-raja", "sensei-13", "sensei-15", "sensei-10", "sensei-17", "sensei-14", "sensei-03",      # Shihans
          "sensei-12", "sensei-11", "aneeb-butt", "toheed-shah", "sensei-04", "sensei-05",  # named Senseis
          "sensei-08", "sensei-16",
