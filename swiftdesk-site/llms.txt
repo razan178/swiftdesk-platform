@@ -27,6 +27,8 @@
 4. Launch: real-device testing, domain, analytics, handover walkthrough.
 
 ## Portfolio
+Full portfolio by industry: https://swiftdeskpk.netlify.app/work.html
+Industries served: accounting and finance, poultry and agriculture, healthcare and clinics, home services, construction, real estate, education, fitness and sports, IT and technology.
 - Raja's Martial Arts: Kyokushin karate dojo website (https://rajasmartialartspk.netlify.app/)
 - Laiba Institute: IELTS and PTE preparation academy website (https://laibaieltsandptepk.netlify.app/)
 - SwiftDesk IT: IT solutions company website (https://swiftdeskitsolutions.netlify.app/)
