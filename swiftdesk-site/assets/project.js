@@ -41,7 +41,7 @@
      '<div class="sdp-lbl">Pick a date for our first meeting <b>*</b><div class="sdp-dates" id="sdp-dates"></div></div>'+
      '<div class="sdp-lbl">Preferred time (Pakistan time) <b>*</b>'+pills("time",TIMES)+'</div>'+
      '<div class="sdp-lbl">Meet on'+pills("mtype",["WhatsApp call","Google Meet","Zoom"])+'</div>'+
-     '<p class="sdp-note">A 30 to 45 minute call. We go through your goals, pages and features, then send a fixed quote with dates.</p>'+
+     '<p class="sdp-note">A 30 to 45 minute call. We go through your goals, pages and features, then send a fixed quote with dates. Payment: <b style=\"color:#ffc94d\">45% advance</b>, 35% after build approval, 20% on launch.</p>'+
     '</div>'+
     /* done */
     '<div class="sdp-done" id="sdp-done">'+

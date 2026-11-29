@@ -28,6 +28,7 @@
 
 ## Process details
 Full process map: https://swiftdeskpk.netlify.app/process.html
+- Payment: 45% advance to start, 35% after design and build approval (review round 2), 20% on launch before handover.
 - 3 review rounds included free (after design, after build, after testing).
 - Extra changes after that: $5 small change, $10 bigger change; new pages or features quoted separately.
 - If SwiftDesk misses an agreed date: $5 off the bill per day late.

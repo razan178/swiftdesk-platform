@@ -23,6 +23,8 @@ try{window.open("https://wa.me/"+c.whatsapp+"?text="+encodeURIComponent(text),"_
 if(c.supabaseKey){try{fetch(c.supabaseUrl+"/rest/v1/leads",{method:"POST",keepalive:true,headers:{"apikey":c.supabaseKey,"Authorization":"Bearer "+c.supabaseKey,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(lead)}).catch(function(){})}catch(e){}}};
 </script>
 <link rel="stylesheet" href="./assets/project.css">
+<link rel="stylesheet" href="./assets/testimonials.css">
+<script defer src="./assets/testimonials.js"></script>
 <script defer src="./assets/project.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,6 +247,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 
   <div class="wrap sections" id="sections"></div>
+
+  <div data-sd-testimonials></div>
 
   <section class="end">
     <div class="glow" aria-hidden="true"></div>
