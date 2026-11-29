@@ -10,3 +10,8 @@ a.proj{color:inherit;text-decoration:none}
 .concept.live{color:#3ddc84}
 .proj .t-nav span{white-space:nowrap}
 @media (width<=640px){.p2 .t-h,.p4 .t-h{font-size:clamp(24px,7.4vw,32px)}.proj .t-h{overflow-wrap:break-word}}
+
+.hero-sub{justify-content:center;margin-top:clamp(10px,2vw,26px)}
+.hero-cta{justify-content:center;gap:18px}
+.hero-cta .star-cta{font-size:17px}
+@media (width<=640px){.hero-cta{flex-direction:column;width:100%}.hero-cta>*{width:100%;max-width:340px}.hero-cta .star-cta,.hero-cta .btn{width:100%;justify-content:center}}

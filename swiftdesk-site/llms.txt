@@ -26,6 +26,15 @@
 3. Build: fast responsive site, CMS, forms to inbox or WhatsApp.
 4. Launch: real-device testing, domain, analytics, handover walkthrough.
 
+## Process details
+Full process map: https://swiftdeskpk.netlify.app/process.html
+- 3 review rounds included free (after design, after build, after testing).
+- Extra changes after that: $5 small change, $10 bigger change; new pages or features quoted separately.
+- If SwiftDesk misses an agreed date: $5 off the bill per day late.
+- If the client delays content or feedback: delivery moves by the same days; moving agreed dates costs a $10 rescheduling fee.
+- Typical timelines: Launch ~7 days, Business ~14 days, Store ~21 days.
+- Book a discovery meeting: https://swiftdeskpk.netlify.app/#start
+
 ## Portfolio
 Full portfolio by industry: https://swiftdeskpk.netlify.app/work.html
 Industries served: accounting and finance, poultry and agriculture, healthcare and clinics, home services, construction, real estate, education, fitness and sports, IT and technology.
