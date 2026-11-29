@@ -133,6 +133,9 @@
     function close(){root.hidden=true;document.documentElement.classList.remove("sdp-lock");if(window.lenis&&window.lenis.start)window.lenis.start();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!root.hidden)close()});
     window.sdOpenProject=open;
+    /* every "Start a project" button or link opens the popup (capture phase, before other handlers) */
+    document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("a,button");if(!el||root.contains(el))return;
+      if(/^\s*start a project/i.test(el.textContent||"")||el.getAttribute("href")==="#start"||el.hasAttribute("data-open-project")){e.preventDefault();e.stopPropagation();open()}},true);
     /* any link to #start opens the popup too */
     document.addEventListener("click",function(e){var a=e.target.closest('a[href="#start"],[data-open-project]');if(a){e.preventDefault();open()}});
     if(location.hash==="#start")open();

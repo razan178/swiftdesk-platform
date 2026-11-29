@@ -78,8 +78,8 @@
 .sdp-done .sdp-summary{width:100%;text-align:left}
 
 @media (max-width:560px){
-  .sdp{padding:0;place-items:end center}
-  .sdp-card{border-radius:26px 26px 0 0;max-height:94vh}
+  .sdp{padding:14px}
+  .sdp-card{border-radius:24px;max-height:88vh}
   .sdp-head{padding:22px 20px 0}.sdp-body{padding:18px 20px}.sdp-foot{padding:14px 20px 20px}
   .sdp-row{grid-template-columns:1fr}
   .sdp-count{display:none}
