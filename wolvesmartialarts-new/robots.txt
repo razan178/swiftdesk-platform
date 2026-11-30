@@ -1,0 +1,6 @@
+# Wolves Martial Arts & Fitness Gym — Bahria Town Phase 4, Rawalpindi
+User-agent: *
+Allow: /
+Disallow: /README.md
+
+Sitemap: https://wolvesmartialarts.netlify.app/sitemap.xml
