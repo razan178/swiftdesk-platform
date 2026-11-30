@@ -3,38 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- ============================================================
-     Works both ways:
-       online  — every /store/... address is served by this one file,
-                 so asset links are anchored to /store/
-       offline — double-clicking this file still works, anchored to
-                 the folder it sits in (see START-HERE.md)
-     This runs while the page is still being parsed, so it is in place
-     before the stylesheets below are fetched.
-     ============================================================ -->
 <script>
-document.write('<base href="' +
-  (location.protocol === 'file:' ? location.href.replace(/[^\/]*$/, '') : '/store/') + '">');
+  document.documentElement.classList.add('js');
+  /* Online, every /store/... address is served by this file, so relative links
+     are anchored to /store/. Opened straight from the folder, they are anchored
+     to this folder instead. */
+  document.write('<base href="' + (location.protocol === 'file:' ? location.href.replace(/[^\/]*$/, '') : '/store/') + '">');
 </script>
 
 <title>Shop | Wolves Martial Arts &amp; Fitness Gym</title>
 <meta name="description" content="Official kit from Wolves Martial Arts &amp; Fitness Gym, Bahria Town — Kyokushin gi, belts, training equipment, hoodies, tees and trousers. Delivered across Pakistan.">
 <link rel="canonical" href="https://wolvesmartialarts.netlify.app/store/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-
-<!-- Same two font requests as the club site, so the browser reuses its cache -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<!-- The club's own stylesheet, unchanged, then the shop layer on top -->
-<link rel="stylesheet" href="../assets/css/styles.css">
-<link rel="stylesheet" href="assets/store.css">
-
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0A0C">
 
 <meta property="og:type" content="website">
@@ -46,12 +26,20 @@ document.write('<base href="' +
 <meta property="og:locale" content="en_PK">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Per-page structured data is written here by the router -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="assets/shop.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+<!-- Filled in per page by shop.js -->
 <script type="application/ld+json" id="shopSchema">{}</script>
 </head>
-<body class="shop-body">
+<body class="shop">
 
-<!-- Shared icons, defined once instead of repeated on every button -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.02h-.01c-1.52 0-3.02-.41-4.32-1.18l-.31-.18-3.21.84.86-3.13-.2-.32a8.22 8.22 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1 12H4.5l1-12Z"/><path d="M8.8 8V6.2a3.2 3.2 0 0 1 6.4 0V8"/></symbol>
@@ -62,39 +50,33 @@ document.write('<base href="' +
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
 </svg>
 
-<!-- ================= NAV — the club's own header, reused ================= -->
 <header class="nav">
   <div class="nav__in">
     <a class="brand" href="/" aria-label="Wolves Martial Arts &amp; Fitness Gym — home">
-      <img class="brand__logo" src="../assets/img/logo.png" width="400" height="399" decoding="async" alt="Crest of Wolves Martial Arts &amp; Fitness Gym, Bahria Town">
-      <span class="brand__txt">Wolves Martial Arts<small>I.K.O So-Kyokushin · Bahria Town</small></span>
+      <img class="brand__logo" src="../assets/img/logo.png" width="400" height="399" alt="Crest of Wolves Martial Arts &amp; Fitness Gym, Bahria Town">
+      <span class="brand__name">Wolves Martial Arts<small>I.K.O So-Kyokushin · Bahria Town</small></span>
     </a>
     <nav class="nav__links" aria-label="Main">
-      <a href="/store/" aria-current="page" class="is-here">Shop</a>
+      <a href="/store/" aria-current="page">Shop</a>
       <a href="/#programs">Programs</a>
       <a href="/#instructors">Instructors</a>
       <a href="/#gallery">Gallery</a>
       <a href="/#schedule">Timings</a>
       <a href="/#join">Join</a>
     </nav>
-
-    <div class="shop-tools">
-      <button class="shop-icon" id="searchOpen" type="button" aria-label="Search the shop">
-        <svg aria-hidden="true"><use href="#i-search"></use></svg>
+    <div class="tools">
+      <button class="icon-btn" id="searchOpen" type="button" aria-label="Search the shop"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button class="icon-btn country" id="marketBtn" type="button" aria-label="Change country">
+        <span class="country__code" id="marketCode">PK</span>
+        <span class="country__currency" id="marketCurrency">PKR</span>
       </button>
-      <button class="shop-icon shop-market" id="marketBtn" type="button" aria-label="Change country" aria-expanded="false">
-        <span class="shop-market__flag" id="marketFlag">PK</span>
-        <span class="shop-market__code" id="marketCode">PKR</span>
-      </button>
-      <button class="shop-icon shop-bag" id="cartOpen" type="button" aria-label="Open your bag">
-        <svg aria-hidden="true"><use href="#i-bag"></use></svg>
-        <span class="shop-bag__n" data-cart-count hidden>0</span>
+      <button class="icon-btn bag-btn" id="bagOpen" type="button" aria-label="Open your bag">
+        <svg aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="bag-btn__count" data-bag-count hidden>0</span>
       </button>
     </div>
-
     <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navPanel">☰</button>
   </div>
-
   <nav class="nav__panel" id="navPanel" aria-label="Mobile">
     <a href="/store/">Shop — all products</a>
     <a href="/store/c/men/">Men</a>
@@ -107,67 +89,54 @@ document.write('<base href="' +
     <a href="/#schedule">Timings</a>
     <a href="/#join">Join</a>
   </nav>
-
-  <!-- Shop category bar — sits under the club nav, desktop only -->
-  <nav class="shop-subnav" id="shopSubnav" aria-label="Shop categories"></nav>
+  <nav class="category-bar" id="categoryBar" aria-label="Shop categories"></nav>
 </header>
 
-<!-- ================= SEARCH PANEL ================= -->
-<div class="shop-searchwrap" id="searchPanel" hidden>
-  <div class="shop-searchwrap__in">
-    <form class="shop-searchbar" id="searchForm" role="search" autocomplete="off">
-      <svg class="shop-searchbar__ico" aria-hidden="true"><use href="#i-search"></use></svg>
+<div class="search" id="searchPanel" hidden>
+  <div class="search__in">
+    <form class="search__bar" id="searchForm" role="search" autocomplete="off">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
       <label class="vh" for="searchInput">Search products</label>
-      <input id="searchInput" name="q" type="search" placeholder="Gi, belt, hoodie…" aria-describedby="searchHint">
-      <button class="shop-icon" id="searchClose" type="button" aria-label="Close search">
-        <svg aria-hidden="true"><use href="#i-close"></use></svg>
-      </button>
+      <input id="searchInput" name="q" type="search" placeholder="Gi, belt, hoodie…">
+      <button class="icon-btn" id="searchClose" type="button" aria-label="Close search"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </form>
-    <p class="vh" id="searchHint">Results update as you type.</p>
-    <div class="shop-suggest" id="searchSuggest"></div>
+    <div class="suggest" id="searchSuggest"></div>
   </div>
 </div>
 
-<!-- ================= WHERE EVERY SHOP PAGE IS DRAWN ================= -->
 <main id="shopView" class="shop-view">
-  <!-- Shown only until the scripts run, and to anyone with JavaScript off -->
   <noscript>
     <section class="band"><div class="wrap">
       <p class="eyebrow">Shop</p>
-      <h1 class="h-sec">Our shop needs<br><em>JavaScript</em></h1>
+      <h1 class="title">Our shop needs<br><em>JavaScript</em></h1>
       <p class="lede">Turn JavaScript on to browse the kit, or message us on WhatsApp and we'll send you photos, sizes and prices directly.</p>
       <p style="margin-top:26px">
-        <a class="btn btn--wa" href="https://wa.me/923346244477" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn--red" href="https://wa.me/923346244477" target="_blank" rel="noopener">Message us on WhatsApp</a>
         <a class="btn btn--ghost" href="/">Back to the club site</a>
       </p>
     </div></section>
   </noscript>
 </main>
 
-<!-- ================= CART DRAWER ================= -->
-<div class="shop-scrim" id="scrim" hidden></div>
-
-<aside class="shop-cart" id="cartDrawer" aria-label="Your bag" aria-hidden="true" hidden>
-  <header class="shop-cart__top">
-    <h2 class="shop-cart__h">Your bag <span data-cart-count-label>(0)</span></h2>
-    <button class="shop-icon" id="cartClose" type="button" aria-label="Close your bag">
-      <svg aria-hidden="true"><use href="#i-close"></use></svg>
-    </button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="bag" id="bag" aria-label="Your bag" aria-hidden="true" hidden>
+  <header class="bag__top">
+    <h2>Your bag <span data-bag-label>(0)</span></h2>
+    <button class="icon-btn" id="bagClose" type="button" aria-label="Close your bag"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   </header>
-  <div class="shop-cart__body" id="cartBody"></div>
-  <footer class="shop-cart__foot" id="cartFoot"></footer>
+  <div class="bag__body" id="bagBody"></div>
+  <footer class="bag__foot" id="bagFoot"></footer>
 </aside>
 
-<!-- ================= FOOTER — the club's own, reused ================= -->
-<footer class="ft">
-  <div class="ft__in">
+<footer class="footer">
+  <div class="footer__in">
     <div>
       <a class="brand" href="/" aria-label="Wolves Martial Arts &amp; Fitness Gym — home">
-        <img class="brand__logo" loading="lazy" decoding="async" width="400" height="399" src="../assets/img/logo.png" alt="Crest of Wolves Martial Arts &amp; Fitness Gym">
-        <span class="brand__txt">Wolves Martial Arts<small>I.K.O So-Kyokushin · Bahria Town</small></span>
+        <img class="brand__logo" src="../assets/img/logo.png" width="400" height="399" loading="lazy" alt="Crest of Wolves Martial Arts &amp; Fitness Gym">
+        <span class="brand__name">Wolves Martial Arts<small>I.K.O So-Kyokushin · Bahria Town</small></span>
       </a>
-      <p class="ft__creed">Fight · Discipline · Fitness</p>
-      <p class="ft__blurb">Official club kit, made for the floor we train on. Delivered across Pakistan with cash on delivery. US orders sourced locally.</p>
+      <p class="footer__creed">Fight · Discipline · Fitness</p>
+      <p class="footer__blurb">Official club kit, made for the floor we train on. Delivered across Pakistan with cash on delivery. US orders sourced locally.</p>
     </div>
     <div>
       <h4>Shop</h4>
@@ -190,26 +159,18 @@ document.write('<base href="' +
       </ul>
     </div>
   </div>
-  <div class="ft__base">
-    <span>© <span id="yr"></span> Wolves Martial Arts &amp; Fitness Gym</span>
+  <div class="footer__base">
+    <span>© <span data-year></span> Wolves Martial Arts &amp; Fitness Gym</span>
     <span>Product photography coming soon — placeholders shown</span>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/923346244477" target="_blank" rel="noopener" aria-label="Message Wolves Martial Arts on WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg>
+<a class="wa-float" href="https://wa.me/923346244477" target="_blank" rel="noopener" aria-label="Message Wolves Martial Arts on WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
-<!-- ============================================================
-     NETLIFY FORM DECLARATION
-     ============================================================
-     Netlify reads the deployed HTML to discover forms. The checkout form
-     is drawn by JavaScript, which Netlify never sees, so the same fields
-     are declared here once, hidden. Do not delete this block — without it
-     orders would not be saved to your Netlify inbox.
-     This is a second, separate form from the club's "join" form. Adding it
-     does not affect "join" in any way.
-     ============================================================ -->
+<!-- Netlify only finds forms in the page's HTML, so the shop's order form
+     (drawn by shop.js) is declared here once, hidden. Keep this. -->
 <form name="shop-order" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="shop-order">
   <input name="bot-field">
@@ -220,9 +181,7 @@ document.write('<base href="' +
   <textarea name="items"></textarea><textarea name="note"></textarea>
 </form>
 
-<script src="assets/store-data.js"></script>
-<script src="assets/store.js"></script>
-<script src="assets/cart.js"></script>
-<script src="assets/store-views.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/shop.js"></script>
 </body>
 </html>

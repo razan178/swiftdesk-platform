@@ -1,219 +1,126 @@
-/* ============================================================================
-   WOLVES MARTIAL ARTS — SHOP DATA
-   ============================================================================
+/* =============================================================================
+   Wolves Martial Arts — SHOP DATA
+   This is the only file you need to edit to run the shop.
 
-   THIS IS THE ONLY FILE YOU NEED TO EDIT TO RUN THE SHOP.
-
-   Everything the shop sells lives here — products, prices, sizes, colours,
-   categories and delivery charges. Nothing about a product is written
-   anywhere else, so you never have to hunt through the code.
-
-   Full instructions in plain English: see SHOP-GUIDE.md in the main folder.
-
-   ---------------------------------------------------------------------------
-   THE THREE THINGS YOU'LL DO MOST
-   ---------------------------------------------------------------------------
-   Change a price ....... find the product below, edit the `price` line
-   Add a photo .......... put the file in store/assets/img/ and add its
-                          name to that product's `images` list
-   Add a product ........ copy any existing block, paste it, change the
-                          values. Give it a new `id` and a new `slug`.
-   ============================================================================ */
+   Change a price .... find the product, edit `price` (and `salePrice`)
+   Add a photo ....... put it in store/assets/img/ and add its file name to
+                       that product's `images` list
+   Add a product ..... copy a product block, give it a new `id` and `slug`
+   ============================================================================= */
 
 
-/* ============================================================================
-   1. MARKETS — country pricing
-   ============================================================================
-   Each country has its OWN price list. Prices are NOT converted using an
-   exchange rate — you set the PKR price and the USD price separately, so
-   you keep control of your margin in each country.
-
-   The shop works out the visitor's country from their own browser settings
-   (no tracking, no outside service that could be blocked or go down), and
-   they can always change it themselves with the country button in the header.
-   ============================================================================ */
-
-const MARKETS = {
-
-  PK: {
-    code:      "PK",
-    name:      "Pakistan",
-    flag:      "🇵🇰",
-    currency:  "PKR",
-    symbol:    "PKR",          // shown before the number, e.g. PKR 8,500
-    decimals:  0,              // whole rupees, no paisa
-    locale:    "en-PK",
-
-    cod: true,                 // Cash on Delivery offered here
-
-    delivery: {
-      flat:     200,           // delivery charge anywhere in Pakistan
-      freeOver: 15000,         // free delivery above this amount
-      estimate: "2–4 working days",
-      note:     "Delivered nationwide by courier. Cash on delivery available."
-    }
-  },
-
-  US: {
-    code:      "US",
-    name:      "United States",
-    flag:      "🇺🇸",
-    currency:  "USD",
-    symbol:    "$",
-    decimals:  2,
-    locale:    "en-US",
-
-    cod: false,                // no cash on delivery for US orders
-
-    delivery: {
-      // NOTHING IS SHIPPED FROM PAKISTAN TO AMERICA.
-      // US orders are sourced locally in the States and handed over to the
-      // buyer there, so there is no international postage to charge and no
-      // "spend more for free delivery" to advertise. `quote: true` tells the
-      // shop to show the line below instead of a number, and to leave the
-      // total as the goods total.
-      quote:    true,
-      label:    "Arranged with you",
-      flat:     0,
-      freeOver: null,
-      estimate: "Sourced locally in the US",
-      note:     "We source US orders from within the States and hand them over locally — nothing is posted from Pakistan. We confirm timing and hand-over with you on WhatsApp before anything is charged."
-    }
-  }
-
+/* 1. SHOP SETTINGS ------------------------------------------------------------ */
+const SHOP = {
+  clubName: 'Wolves Martial Arts',
+  whatsapp: '923346244477',            // country code + number, no + or spaces
+  returnsPolicy: 'Unworn items with tags attached can be returned within 7 days. Gi, belts and equipment must be unused and in their original packaging. Made-to-order embroidery cannot be returned.',
+  imageWidth: 1050,                    // product photos are shown in a 3:4 frame
+  imageHeight: 1400
 };
 
-/* Visitors outside Pakistan and the US see this price list.
-   Change to "PK" if you would rather everyone else saw rupees. */
-const DEFAULT_MARKET = "US";
+
+/* 2. COUNTRIES -----------------------------------------------------------------
+   Each country has its own price list — nothing is converted with an exchange
+   rate. Visitors get Pakistan prices if their browser is set to Pakistan, and
+   can switch with the country button in the header. */
+const MARKETS = {
+  PK: {
+    code: 'PK', name: 'Pakistan', currency: 'PKR', symbol: 'PKR', decimals: 0, locale: 'en-PK',
+    cod: true,                         // cash on delivery offered
+    delivery: {
+      flat: 200,                       // delivery charge anywhere in Pakistan
+      freeOver: 15000,                 // free delivery at or above this order value
+      estimate: '2–4 working days',
+      note: 'Delivered nationwide by courier. Cash on delivery available.'
+    }
+  },
+  US: {
+    code: 'US', name: 'United States', currency: 'USD', symbol: '$', decimals: 2, locale: 'en-US',
+    cod: false,
+    delivery: {
+      // Nothing is posted from Pakistan: US orders are sourced locally and
+      // handed over, so the shop shows `label` instead of a delivery charge.
+      arranged: true,
+      label: 'Arranged with you',
+      estimate: 'Sourced locally in the US',
+      note: 'We source US orders from within the States and hand them over locally — nothing is posted from Pakistan. We confirm timing and hand-over with you on WhatsApp before anything is charged.'
+    }
+  }
+};
+
+/* Visitors outside Pakistan see this country's prices. */
+const DEFAULT_MARKET = 'US';
 
 
-/* ============================================================================
-   2. CATEGORIES — the shop's menu structure
-   ============================================================================
-   To add a whole new category later (Kids, Sparring Gear, Nutrition…),
-   add one block here. Its page, its menu link, its filter option and its
-   web address all appear on their own. You do not create any new files.
-   ============================================================================ */
-
+/* 3. CATEGORIES ----------------------------------------------------------------
+   Add a block here and its page, menu link and filters appear by themselves. */
 const CATEGORIES = [
   {
-    slug: "men",
-    name: "Men",
-    blurb: "Training kit built for the floor, not the shelf.",
-    accent: "--hinomaru",
-    children: [
-      { slug: "t-shirts", name: "T-Shirts" },
-      { slug: "hoodies",  name: "Hoodies"  },
-      { slug: "trousers", name: "Trousers" }
-    ]
+    slug: 'men', name: 'Men', accent: '--red',
+    blurb: 'Training kit built for the floor, not the shelf.',
+    children: [{ slug: 't-shirts', name: 'T-Shirts' }, { slug: 'hoodies', name: 'Hoodies' }, { slug: 'trousers', name: 'Trousers' }]
   },
   {
-    slug: "women",
-    name: "Women",
-    blurb: "Cut to move. Made to last past the first month.",
-    accent: "--hinomaru",
-    children: [
-      { slug: "t-shirts", name: "T-Shirts" },
-      { slug: "hoodies",  name: "Hoodies"  },
-      { slug: "trousers", name: "Trousers" }
-    ]
+    slug: 'women', name: 'Women', accent: '--red',
+    blurb: 'Cut to move. Made to last past the first month.',
+    children: [{ slug: 't-shirts', name: 'T-Shirts' }, { slug: 'hoodies', name: 'Hoodies' }, { slug: 'trousers', name: 'Trousers' }]
   },
   {
-    slug: "kyokushin",
-    name: "Kyokushin",
-    blurb: "Gi, belts and equipment for the syllabus we actually teach.",
-    accent: "--kohaku",
-    children: [
-      { slug: "gi",        name: "Gi"        },
-      { slug: "belts",     name: "Belts"     },
-      { slug: "equipment", name: "Equipment" }
-    ]
+    slug: 'kyokushin', name: 'Kyokushin', accent: '--gold',
+    blurb: 'Gi, belts and equipment for the syllabus we actually teach.',
+    children: [{ slug: 'gi', name: 'Gi' }, { slug: 'belts', name: 'Belts' }, { slug: 'equipment', name: 'Equipment' }]
   },
   {
-    slug: "accessories",
-    name: "Accessories",
-    blurb: "Everything else that comes to the dojo with you.",
-    accent: "--hinomaru",
-    children: [
-      { slug: "katana", name: "Katana" },
-      { slug: "bags",   name: "Bags"   }
-    ]
+    slug: 'accessories', name: 'Accessories', accent: '--red',
+    blurb: 'Everything else that comes to the dojo with you.',
+    children: [{ slug: 'katana', name: 'Katana' }, { slug: 'bags', name: 'Bags' }]
   }
 ];
 
 
-/* ============================================================================
-   3. SIZE SETS — reusable size lists
-   ============================================================================ */
-
+/* 4. SIZES AND COLOURS used by the products below ------------------------------ */
 const SIZE_SETS = {
-  apparel:  ["XS", "S", "M", "L", "XL", "XXL"],
-
-  // Gi sizes in centimetres — roughly the wearer's height.
-  gi:       ["100", "110", "120", "130", "140", "150", "160", "170", "180", "190"],
-  giKids:   ["100", "110", "120", "130", "140"],
-  giAdult:  ["150", "160", "170", "180", "190"],
-
-  // Belt length in centimetres.
-  belt:     ["240", "260", "280", "300", "320"],
-
-  gear:     ["S", "M", "L"],
-  oneSize:  ["One size"]
+  apparel: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+  gi:      ['100', '110', '120', '130', '140', '150', '160', '170', '180', '190'],   // wearer's height, cm
+  giKids:  ['100', '110', '120', '130', '140'],
+  giAdult: ['150', '160', '170', '180', '190'],
+  belt:    ['240', '260', '280', '300', '320'],                                      // belt length, cm
+  gear:    ['S', 'M', 'L'],
+  oneSize: ['One size']
 };
-
-
-/* ============================================================================
-   4. COLOURS — reusable colour swatches
-   ============================================================================ */
 
 const C = {
-  black:    { name: "Black",       hex: "#14141A" },
-  white:    { name: "White",       hex: "#F2F0EA" },
-  red:      { name: "Club Red",    hex: "#D5121F" },
-  charcoal: { name: "Charcoal",    hex: "#2A2B33" },
-  greyMarl: { name: "Grey Marl",   hex: "#7C7F88" },
-  sand:     { name: "Sand",        hex: "#C9BFA8" },
-  navy:     { name: "Navy",        hex: "#1B2436" },
+  black:    { name: 'Black',     hex: '#14141A' },
+  white:    { name: 'White',     hex: '#F2F0EA' },
+  red:      { name: 'Club Red',  hex: '#D5121F' },
+  charcoal: { name: 'Charcoal',  hex: '#2A2B33' },
+  greyMarl: { name: 'Grey Marl', hex: '#7C7F88' },
+  sand:     { name: 'Sand',      hex: '#C9BFA8' },
+  navy:     { name: 'Navy',      hex: '#1B2436' },
 
-  beltWhite:  { name: "White",  hex: "#E8E4DC" },
-  beltOrange: { name: "Orange", hex: "#D9762B" },
-  beltBlue:   { name: "Blue",   hex: "#2C6FA8" },
-  beltYellow: { name: "Yellow", hex: "#E0B93A" },
-  beltGreen:  { name: "Green",  hex: "#3E8E5A" },
-  beltBrown:  { name: "Brown",  hex: "#7A4A2B" },
-  beltBlack:  { name: "Black",  hex: "#1A1A1E" }
+  beltWhite:  { name: 'White',  hex: '#E8E4DC' },
+  beltOrange: { name: 'Orange', hex: '#D9762B' },
+  beltBlue:   { name: 'Blue',   hex: '#2C6FA8' },
+  beltYellow: { name: 'Yellow', hex: '#E0B93A' },
+  beltGreen:  { name: 'Green',  hex: '#3E8E5A' },
+  beltBrown:  { name: 'Brown',  hex: '#7A4A2B' },
+  beltBlack:  { name: 'Black',  hex: '#1A1A1E' }
 };
 
 
-/* ============================================================================
-   5. PRODUCTS
-   ============================================================================
-   WHAT EACH LINE MEANS
-   -------------------------------------------------------------------------
-   id ............ never shown to anyone. Just has to be unique.
-   sku ........... your own stock code. Shown on the product page.
-   name .......... what customers see.
-   slug .......... the web address. /store/p/THIS-BIT/
-                   Lower case, dashes instead of spaces, never change it
-                   once the product has been shared or indexed by Google.
+/* 5. PRODUCTS ------------------------------------------------------------------
+   id ............ unique, never shown
+   sku ........... your stock code, shown on the product page
+   slug .......... web address: /store/p/<slug>/ — don't change once shared
    category ...... men | women | kyokushin | accessories
-   subcategory ... must match a `children` slug in CATEGORIES above.
-   gender ........ men | women | unisex | kids   (used by the filters)
-   price ......... { PK: rupees, US: dollars } — two separate prices.
-   salePrice ..... same shape. Use null for "not on sale".
-   sizes ......... a SIZE_SETS name, or your own list like ["S","M"]
-   colors ........ list of swatches from C above
-   images ........ [] means "show the placeholder frame".
-                   Once you have photos:  ["club-tee-men-1.jpg", "…-2.jpg"]
-   stock ......... optional. Leave it out and everything shows in stock.
-                   Set a size to 0 to show it crossed out and unbuyable.
-   isNew ......... shows the NEW badge and puts it in New Arrivals
-   isBestSeller .. puts it in Best Sellers
-   rating ........ leave as null. Stars only appear once this is a real
-                   number from real customers.
-   ============================================================================ */
-
+   subcategory ... one of that category's `children` slugs
+   gender ........ men | women | unisex | kids
+   price ......... { PK: rupees, US: dollars }
+   salePrice ..... same shape; null means not on sale
+   images ........ file names in store/assets/img/ — first one is the main photo
+   stock ......... optional, e.g. { "190": 0 } shows that size as sold out
+   notice ........ optional warning box on the product page
+   rating ........ leave null; stars only show for real customer ratings */
 const PRODUCTS = [
 
   /* ---------------------------------------------------------------- MEN --- */
@@ -1007,14 +914,7 @@ const PRODUCTS = [
 ];
 
 
-/* ============================================================================
-   6. SIZE GUIDES
-   ============================================================================
-   Shown in the "Size guide" section on the product page. If you measure your
-   own stock and the numbers differ, edit them here — one change updates every
-   product that uses that guide.
-   ============================================================================ */
-
+/* 6. SIZE GUIDES — shown on the product page ------------------------------------ */
 const SIZE_GUIDES = {
 
   apparel: {
@@ -1081,51 +981,12 @@ const SIZE_GUIDE_FOR = {
 };
 
 
-/* ============================================================================
-   7. DISCOUNT CODES
-   ============================================================================
-   Leave this list empty if you are not running any offers.
-   `off` is a percentage. `amount` takes a fixed amount off instead — use one
-   or the other, not both. `minSpend` and `expires` are optional.
-   ============================================================================ */
-
-const COUPONS = [
-  // Example — delete or edit. Currently switched off.
-  // {
-  //   code: "OSU10",
-  //   label: "10% off your first order",
-  //   off: 10,
-  //   minSpend: { PK: 5000, US: 50 },
-  //   expires: "2026-12-31",
-  //   active: false
-  // }
-];
+/* 7. DISCOUNT CODES ------------------------------------------------------------
+   `off` is a percentage; `amount` takes a fixed amount off instead.
+   `minSpend` and `expires` are optional. Example:
+   { code: 'OSU10', label: '10% off your first order', off: 10,
+     minSpend: { PK: 5000, US: 50 }, expires: '2026-12-31', active: true } */
+const COUPONS = [];
 
 
-/* ============================================================================
-   8. SHOP SETTINGS
-   ============================================================================ */
-
-const SHOP = {
-  name: "Shop",
-  clubName: "Wolves Martial Arts",
-  whatsapp: "923346244477",     // same number as the club site — no + or spaces
-
-  // Shown on every product page under Delivery and returns.
-  returnsPolicy: "Unworn items with tags attached can be returned within 7 days. Gi, belts and equipment must be unused and in their original packaging. Made-to-order embroidery cannot be returned.",
-
-  // Product photo frame. Everything is cropped to this, so all cards line up.
-  imageRatio: "4 / 5",
-  imageWidth: 1050,
-  imageHeight: 1400,
-  imagePath: "/store/assets/img/"
-};
-
-
-/* ============================================================================
-   Hand everything to the rest of the shop. Nothing below needs editing.
-   ============================================================================ */
-window.STORE_DATA = {
-  MARKETS, DEFAULT_MARKET, CATEGORIES, SIZE_SETS, COLORS: C,
-  PRODUCTS, SIZE_GUIDES, SIZE_GUIDE_FOR, COUPONS, SHOP
-};
+window.SHOP_DATA = { SHOP, MARKETS, DEFAULT_MARKET, CATEGORIES, PRODUCTS, SIZE_GUIDES, SIZE_GUIDE_FOR, COUPONS };

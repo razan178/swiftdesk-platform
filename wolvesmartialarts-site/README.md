@@ -1,28 +1,53 @@
 # Wolves Martial Arts & Fitness Gym — website
 
-Static site for Wolves Martial Arts & Fitness Gym (Bahria Town Phase 4, Rawalpindi).
-No build step: plain HTML, CSS and JavaScript.
+Club website and online shop for Wolves Martial Arts & Fitness Gym
+(Bahria Town Phase 4, Rawalpindi). Plain HTML, CSS and JavaScript, with no
+build step. Live at https://wolvesmartialarts.netlify.app/
 
-- `index.html` — club homepage (programs, instructors, gallery, timings, join form, map)
-- `store/` — online shop (single-page app; product data lives in `store/assets/store-data.js`)
-- `assets/` — shared styles, images, videos and the homepage script
-- `_redirects` — sends every `/store/...` address to `store/index.html`
-- Live URL: https://wolvesmartialarts.netlify.app/
+## What's where
 
-## Run locally
+```
+index.html              club homepage
+assets/css/site.css     styles shared by the homepage and the shop
+assets/js/site.js       homepage: menu, join form → WhatsApp, map, videos
+assets/img/, video/     photos, logo, video clips and their poster images
+
+store/index.html        shop page shell (every /store/... address uses it)
+store/assets/data.js    ← products, prices, sizes, delivery, discount codes
+store/assets/shop.js    shop pages, bag, wishlist, search, filters, checkout
+store/assets/shop.css   shop styles
+store/assets/img/       product photos
+
+_redirects              sends /store/* to store/index.html on Netlify
+netlify.toml            Netlify settings (publish this folder, no build)
+```
+
+Day-to-day shop changes (prices, new products, photos, delivery charges,
+discount codes) only need `store/assets/data.js`. Instructions are at the
+top of that file.
+
+## Preview it
+
+Double-click `index.html` or `store/index.html` to open them in a browser.
+Both work without a server.
+
+Or run a local server from this folder:
 
 ```bash
-cd wolvesmartialarts-site
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/. Shop category links such as `/store/c/men/`
-rely on Netlify's `_redirects` rule, so open them from inside the shop when
-testing locally.
+then open http://localhost:8000/. With this simple server, refreshing a deep
+shop address such as `/store/c/men/` gives "not found". Browse there from the
+shop instead; on Netlify every address works.
+
+## Orders and enquiries
+
+Nothing is charged on the site. The join form and the shop both open
+WhatsApp with the message already written, and save a copy to Netlify
+Forms. Look for the `join` and `shop-order` forms under the site's Forms tab.
 
 ## Deploy (Netlify)
 
-Point a Netlify site at this repository with **Base directory** set to
-`wolvesmartialarts-site`. `netlify.toml` here publishes the folder as-is.
-The join form and the shop's `shop-order` form are Netlify Forms, so
-submissions appear under the site's Forms tab.
+Connect the repository and set **Base directory** to `wolvesmartialarts-site`.
+There is no build command; the folder is published as it is.
