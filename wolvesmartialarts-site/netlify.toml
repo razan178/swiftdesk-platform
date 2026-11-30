@@ -1,0 +1,5 @@
+# Wolves Martial Arts site — plain static files, no build step.
+# In Netlify, set "Base directory" to wolvesmartialarts-site.
+[build]
+  publish = "."
+  command = ""
