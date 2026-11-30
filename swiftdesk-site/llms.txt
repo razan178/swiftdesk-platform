@@ -38,10 +38,23 @@ Full process map: https://swiftdeskpk.netlify.app/process.html
 
 ## Portfolio
 Full portfolio by industry: https://swiftdeskpk.netlify.app/work.html
-Industries served: accounting and finance, poultry and agriculture, healthcare and clinics, home services, construction, real estate, education, fitness and sports, IT and technology.
-- Raja's Martial Arts: Kyokushin karate dojo website (https://rajasmartialartspk.netlify.app/)
-- Laiba Institute: IELTS and PTE preparation academy website (https://laibaieltsandptepk.netlify.app/)
-- SwiftDesk IT: IT solutions company website (https://swiftdeskitsolutions.netlify.app/)
+- Ledger & Vale: Accounting, tax & advisory firm (https://taxesmine.netlify.app)
+- Northgate Insurance: Independent insurance agency (https://insurancely.netlify.app)
+- Northgate Advisory: Professional services consultancy (https://consultingpk.netlify.app)
+- TalentBridge: Recruitment & HR agency (https://talentbridgeven.netlify.app)
+- Willow Creek Animal Clinic: Veterinary clinic (https://animalcareusa.netlify.app)
+- Hearth & Wrench: Plumbing, electrical & HVAC home services (https://hearthandwrench.netlify.app)
+- Workhaven: Coworking space (https://coworkwithsaudi.netlify.app)
+- Golden Hour Events: Event planning & production (https://goldenhourevents.netlify.app)
+- Lumen & Frame: Photo & film studio (https://photopretty.netlify.app)
+- Veluna: Salon & day spa (https://salonandspafrank.netlify.app)
+- Velora: Fashion brand & online store (https://veloraparis.netlify.app)
+- Laiba Institute: IELTS & PTE academy (https://laibaieltsandptepk.netlify.app)
+- Raja's Martial Arts: Kyokushin karate & fitness gym (https://rajasmartialartspk.netlify.app)
+- SwiftDesk IT Solutions: IT & cloud solutions company (https://swiftdeskitsolutions.netlify.app)
+- Nexora: Workflow automation SaaS (https://nexotpk.netlify.app)
+- SentinelForge: Cybersecurity company (https://cyberpunktel.netlify.app)
+- Kindroot Foundation: Community nonprofit (https://wellfarekaz.netlify.app)
 
 ## FAQ
 - Q: How long does a website take?

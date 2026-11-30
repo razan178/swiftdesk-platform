@@ -18,8 +18,11 @@ for f in HASHED:
     open(os.path.join(DIST, "assets", new), "wb").write(data)
     names[f] = new
 for f in os.listdir(os.path.join(SRC, "assets")):
-    if f not in HASHED:
-        shutil.copy(os.path.join(SRC, "assets", f), os.path.join(DIST, "assets", f))
+    src = os.path.join(SRC, "assets", f)
+    if os.path.isdir(src):
+        shutil.copytree(src, os.path.join(DIST, "assets", f))
+    elif f not in HASHED:
+        shutil.copy(src, os.path.join(DIST, "assets", f))
 for f in STATIC:
     shutil.copy(os.path.join(SRC, f), os.path.join(DIST, f))
 for p in PAGES:
