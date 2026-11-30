@@ -138,8 +138,9 @@ main{display:block}
 .nav__panel.is-open{display:block}
 @media(max-width:900px){
   .nav__links{display:none}
-  .nav__cta{display:none}
+  .nav .nav__cta{display:none}
   .nav__burger{display:block}
+  .nav__in{gap:12px}
 }
 
 /* ============================================================
