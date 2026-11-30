@@ -20,13 +20,3 @@ a.proj{color:inherit;text-decoration:none}
 .hero-in{gap:clamp(18px,2vw,26px)}
 @media (width<=640px){.hero{padding-top:92px}}
 
-/* real website screenshots on homepage work cards */
-.proj.real .thumb{background:#14110f left top/cover no-repeat;padding:0}
-.proj.real .thumb>*{display:none}
-.proj.real .thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff14;pointer-events:none}
-.proj.s1 .thumb{background-image:url(work/goldenhourevents.webp)}
-.proj.s2 .thumb{background-image:url(work/veloraparis.webp)}
-.proj.s3 .thumb{background-image:url(work/salonandspafrank.webp)}
-.proj.s4 .thumb{background-image:url(work/hearthandwrench.webp)}
-.proj.s5 .thumb{background-image:url(work/nexotpk.webp)}
-.proj.s6 .thumb{background-image:url(work/rajasmartialartspk.webp)}

@@ -170,6 +170,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .empty:hover{border-color:var(--c);color:var(--text)}
 .empty b{display:block;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--text);font-weight:400;line-height:1.1;margin-bottom:8px}
 
+
+/* big, clear project cards (same style as the homepage work cards) */
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:40px 26px}
+.card{gap:16px}
+.card:hover{transform:none}
+.card .frame{aspect-ratio:16/10.5;border-radius:22px;border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s,transform .5s var(--ease)}
+.card:hover .frame{transform:translateY(-6px)}
+.card .shot.real .bar,.card .shot.real .badge{display:none}
+.card .shot.real img{transition:transform .9s var(--ease)}
+.card:hover .shot.real img{transform:scale(1.035)}
+.card-meta{display:flex;flex-direction:column;gap:4px}
+.cm-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.cm-top b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--green);white-space:nowrap}
+.cm-top b.concept{color:var(--accent-soft)}
+.cm-top span{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta h3{margin:0;font-family:var(--display);font-size:clamp(22px,2.2vw,28px);letter-spacing:-.025em;line-height:1.15}
+.empty{aspect-ratio:16/10.5;border-radius:22px}
+@media (max-width:560px){.cm-top span{display:none}}
 /* ---------- footer cta ---------- */
 .end{border-top:1px solid var(--line);padding:clamp(60px,9vw,120px) 0;text-align:center;position:relative;overflow:hidden}
 .end h2{font-family:var(--display);font-weight:800;letter-spacing:-.045em;font-size:clamp(40px,7vw,96px);line-height:.95;margin:0 0 26px}
@@ -355,8 +373,8 @@ $("#sections").innerHTML=CATS.map((c,i)=>{
     const href=s.live?s.url:waLink(`Hi SwiftDesk, I want a ${c.short.toLowerCase()} website like "${s.name}".`);
     return `<a class="card" href="${href}" target="_blank" rel="noopener" aria-label="${esc(s.name)}, ${s.live?"open live site":"ask for a site like this"}">
      <div class="frame">${shot(s)}</div>
-     <div class="card-meta"><div><h3>${esc(s.name)}</h3><p>${esc(s.kind)}</p></div>
-     <span><b class="${s.live?"":"concept"}">${s.live?"LIVE SITE ↗":"CONCEPT"}</b>${s.live?"Visit":"Want this? →"}</span></div></a>`}).join("");
+     <div class="card-meta"><div class="cm-top"><b class="${s.live?"":"concept"}">${s.live?"LIVE SITE ↗":"CONCEPT · WANT THIS? →"}</b><span>${esc(c.short)} · ${esc(s.kind)}</span></div>
+     <h3>${esc(s.name)}</h3></div></a>`}).join("");
   const empty=`<a class="empty" href="${waLink(`Hi SwiftDesk, I need a website for my ${c.short.toLowerCase()} business.`)}" target="_blank" rel="noopener"><span><b>Your ${esc(c.short.toLowerCase())} business here</b>Be the next one we build. Tap to chat →</span></a>`;
   return `<section class="sec" id="${c.id}" data-cat="${c.id}" style="--c:${c.c}">
    <div class="sec-head"><span class="sec-no">${String(i+1).padStart(2,"0")}</span>
