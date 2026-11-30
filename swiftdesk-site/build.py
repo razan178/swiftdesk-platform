@@ -6,7 +6,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(SRC, "dist")
 PAGES = ["index.html", "work.html", "process.html"]
 STATIC = ["robots.txt", "sitemap.xml", "llms.txt", "og-image.jpg", "netlify.toml"]
-HASHED = ["index-CVclNbUL.js", "index-48_ShBPn.css", "project.js", "project.css", "testimonials.js", "testimonials.css"]
+HASHED = ["index-CVclNbUL.js", "index-48_ShBPn.css", "project.js", "project.css", "testimonials.js", "testimonials.css", "lite.js"]
 shutil.rmtree(DIST, ignore_errors=True)
 os.makedirs(os.path.join(DIST, "assets"))
 names = {}

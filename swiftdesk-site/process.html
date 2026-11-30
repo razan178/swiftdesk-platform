@@ -420,7 +420,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   /* pause the moving lights while the map is off screen */
   if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){canvas.classList.toggle("idle",!e.isIntersecting);frame.classList.toggle("idle-frame",!e.isIntersecting)})},{rootMargin:"100px"}).observe(canvas)}
   /* smooth scrolling, same feel as the home page */
-  if(motionOK&&window.Lenis){var lenis=window.lenis=new Lenis({duration:1.1,smoothWheel:true});
+  if(motionOK&&window.Lenis){var lenis=window.lenis=new Lenis({lerp:.16,smoothWheel:true});
     (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
     document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute("href");if(h.length>1&&h!=="#start"){var el=document.querySelector(h);if(el){e.preventDefault();lenis.scrollTo(el,{offset:-90})}}});}
 })();
