@@ -114,7 +114,7 @@ def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
       <li>{svg("phone")}<a data-wa="" href="#" data-bind="phone">WhatsApp</a></li>
       <li>{svg("mail")}<a data-bind="email" href="#">—</a></li></ul></div>
   </div>
-  <div class="wrap ftr__base"><span>© <span class="js-year">2026</span> Raja's Martial Arts &amp; Fitness Gym. All rights reserved.</span><span>押忍 · OSU</span></div>
+  <div class="wrap ftr__base"><span>© <span class="js-year">2026</span> Raja's Martial Arts &amp; Fitness Gym. All rights reserved.</span><span class="ftr__legal"><a href="biography.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund-policy.html">Refund &amp; Cancellation</a><a href="services-policy.html">Services Policy</a></span></div>
 </footer>
 <a class="wa-float" data-wa="Assalam o Alaikum! I'd like to know more about classes." href="#" aria-label="Chat on WhatsApp">{WA_ICON}</a>
 <script src="assets/js/config.js" defer></script>
@@ -1008,6 +1008,7 @@ pay_result = f'''
 <div class="paywrap"><div class="paycard" id="pay-result"><p class="pay-load">Checking…</p></div></div>
 '''
 
+from legal import privacy as _pv, terms as _tm, refund as _rf, services as _sv, contact as _ct
 PAGES = [
  ("index.html","Raja's Martial Arts — More Than Just a Martial Art | Kyokushin Karate","Kyokushin Karate, self defense and fitness under Shihan Raja Khalid Mehmood Janjua. Book a free trial class.",home,False),
  ("biography.html","Shihan Raja Khalid Mehmood Janjua — Biography | Raja's Martial Arts","The story of Shihan Raja Khalid Mehmood Janjua, founder of Raja's Martial Arts — a life built on Kyokushin discipline.",bio,True),
@@ -1016,6 +1017,11 @@ PAGES = [
  ("syllabus.html","Syllabus — Your Journey, Our Syllabus | Raja's Martial Arts","Module-by-module syllabus for every course at Raja's Martial Arts.",syllabus,False),
  ("belt-test.html","Belt Test — From White Belt to Black Belt | Raja's Martial Arts","Kyokushin belt ranks, grading requirements and timings at Raja's Martial Arts.",belt,False),
  ("pay.html","Pay Your Fees | Raja's Martial Arts","Pay Raja's Martial Arts fees online by Easypaisa, JazzCash or bank transfer.",pay,False),
+ ("privacy.html","Privacy Policy | Raja's Martial Arts","How Raja's Martial Arts & Fitness Gym collects, uses and protects personal information.",_pv,False),
+ ("terms.html","Terms & Conditions | Raja's Martial Arts","Admission, fees, safety and conduct rules for students of Raja's Martial Arts & Fitness Gym.",_tm,False),
+ ("refund-policy.html","Refund & Cancellation Policy | Raja's Martial Arts","When fees can be refunded and how to cancel your membership at Raja's Martial Arts.",_rf,False),
+ ("services-policy.html","Services Policy | Raja's Martial Arts","Kyokushin Karate, self defence, fitness, kids and women's training at Raja's Martial Arts, Islamabad.",_sv,False),
+ ("contact.html","Contact Us | Raja's Martial Arts","Address, phone, WhatsApp and class timings for Raja's Martial Arts & Fitness Gym, Bahria Town, Islamabad.",_ct,False),
  ("pay-result.html","Payment Status | Raja's Martial Arts","Check the status of your payment.",pay_result,False),
  ("terminology.html","Kyokushin Techniques & Terminology | Raja's Martial Arts","Japanese names and meanings of Kyokushin stances, blocks, strikes, kicks, kata and combinations.",term,True),
 ]

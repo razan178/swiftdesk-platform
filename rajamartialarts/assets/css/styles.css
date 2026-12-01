@@ -980,3 +980,30 @@ a.other .ph > img{object-position:50% 12%}
 .courses-photo{width:min(100%,460px)}
 .courses-photo img{aspect-ratio:782/812}
 @media(max-width:900px){.courses-photo{width:min(88%,400px)}}
+
+/* Policy and contact pages */
+.legal-hero{padding:clamp(40px,6vw,80px) 0 clamp(20px,3vw,36px); background:linear-gradient(180deg,#f7f5f0,#fff)}
+.legal-hero h1{font-size:clamp(38px,5.4vw,66px); text-transform:uppercase; line-height:1}
+.legal-hero .lede{max-width:640px; margin-top:14px}
+.legal-date{font-size:13px; color:var(--muted); margin-top:12px}
+.legal{display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:clamp(24px,4vw,56px); align-items:start}
+.legal article h2{font-family:var(--f-sans); font-style:italic; text-transform:uppercase; font-size:clamp(20px,2.2vw,26px); color:var(--navy,#0b2a5b); margin:34px 0 10px}
+.legal article h2:first-child{margin-top:0}
+.legal article p{margin:0 0 12px; line-height:1.7}
+.legal article ul{margin:0 0 12px; padding-left:20px; line-height:1.7}
+.legal article li{margin-bottom:6px}
+.legal article a{color:var(--red); text-decoration:underline}
+.legal-nav{position:sticky; top:calc(var(--nav-h) + 20px); padding:20px 22px}
+.legal-nav h3{font-size:16px; margin-bottom:10px}
+.legal-nav ul, .legal-links{list-style:none; padding:0; margin:0}
+.legal-nav li, .legal-links li{border-bottom:1px solid var(--line)}
+.legal-nav a, .legal-links a{display:block; padding:10px 0; text-decoration:none; color:var(--ink); font-weight:500}
+.legal-nav a:hover, .legal-links a:hover{color:var(--red)}
+.contact-grid{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:start}
+.contact-card{padding:clamp(20px,3vw,32px)}
+.contact-card h3{margin-bottom:16px}
+.contact-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+.ftr__legal{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:flex-end}
+.ftr__legal a{color:inherit; opacity:.8; text-decoration:none; font-size:13px}
+.ftr__legal a:hover{opacity:1; text-decoration:underline}
+@media(max-width:900px){.legal,.contact-grid{grid-template-columns:1fr} .legal-nav{position:static} .ftr__legal{justify-content:flex-start}}
