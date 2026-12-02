@@ -23,10 +23,10 @@
     topics: TOPICS,
     belts: {
       white:  empty(),
-      yellow: empty(),
       orange: empty(),
-      green:  empty(),
       blue:   empty(),
+      yellow: empty(),
+      green:  empty(),
       brown:  empty(),
       dan1:   empty(),
       dan2:   empty(),
