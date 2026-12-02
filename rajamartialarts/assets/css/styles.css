@@ -1085,3 +1085,54 @@ html.belt-open{overflow:hidden}
 .hero--group .hero__art{align-self:center; align-items:center}
 .hero--group .hero__art .kanji{display:none}
 .hero--group .hero__copy h1{font-size:clamp(40px,5vw,68px)}
+
+/* More moments strip */
+.more-head{margin:clamp(36px,5vw,64px) 0 18px; text-align:center}
+.more-head h3{font-family:var(--f-sans); font-style:italic; text-transform:uppercase; font-size:clamp(20px,2.4vw,28px); color:var(--navy,#0b2a5b)}
+.mgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.6vw,20px)}
+.mtile{margin:0; border-radius:16px; overflow:hidden; aspect-ratio:1; box-shadow:0 2px 10px rgba(10,25,60,.08); background:#eef0f5}
+.mtile.wide{grid-column:span 2; aspect-ratio:auto}
+.mtile img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s ease}
+.mtile:hover img{transform:scale(1.05)}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr 1fr} .mtile.wide{grid-column:1/-1; aspect-ratio:16/10}}
+.hero-group img{aspect-ratio:16/9}
+
+/* ===== Cinematic hero with the group photo ===== */
+.hero-cine{position:relative; min-height:clamp(560px,82vh,780px); display:flex; align-items:center; overflow:hidden; background:#0b1020; color:#fff}
+.hero-cine__bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 38%}
+.hero-cine__shade{position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,10,24,.9) 0%,rgba(6,10,24,.72) 38%,rgba(6,10,24,.25) 72%,rgba(6,10,24,.1) 100%), linear-gradient(0deg,rgba(6,10,24,.55),transparent 35%)}
+.hero-cine__in{position:relative; z-index:2; padding-top:clamp(48px,7vw,96px); padding-bottom:clamp(60px,8vw,110px)}
+.hero-cine h1{font-family:var(--f-sans); font-style:italic; text-transform:uppercase; color:#fff; font-size:clamp(44px,6.4vw,88px); line-height:.98; margin:14px 0 18px; max-width:12ch}
+.hero-cine .eyebrow{color:#e9ecf5}
+.hero-cine .lede{max-width:560px; color:#e3e6f0; font-size:clamp(16px,1.5vw,19px)}
+.hero-cine__cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+.hero-cine .btn--line{color:#fff; border-color:rgba(255,255,255,.7)}
+.hero-cine .btn--line:hover{background:#fff; color:#0b1020}
+.hero-cine__cap{position:absolute; right:clamp(16px,3vw,48px); bottom:18px; margin:0; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#dfe3f0}
+@media(max-width:760px){.hero-cine__shade{background:linear-gradient(180deg,rgba(6,10,24,.55),rgba(6,10,24,.85))} .hero-cine__cap{position:static; margin-top:22px}}
+
+/* ===== Photo bands spread across the pages ===== */
+.band{background:#fff}
+.band--dark{background:#0c0c0e}
+.pgrid{display:grid; gap:clamp(12px,1.8vw,22px); margin-top:clamp(24px,3.5vw,44px)}
+.pgrid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pgrid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pgrid--feature{grid-template-columns:1.6fr 1fr; grid-template-rows:1fr 1fr}
+.pgrid--feature .pf--lead{grid-row:1 / span 2}
+.pf{margin:0; position:relative; border-radius:18px; overflow:hidden; background:#eef0f5; box-shadow:0 4px 18px rgba(10,25,60,.1); aspect-ratio:4/3; transition:transform .3s ease, box-shadow .3s ease}
+.pf:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(10,25,60,.18)}
+.pgrid--feature .pf{aspect-ratio:auto; min-height:240px}
+.pf img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s ease}
+.pf:hover img{transform:scale(1.05)}
+.pf figcaption{position:absolute; left:0; right:0; bottom:0; padding:34px 16px 12px; color:#fff; font-family:var(--f-sans); font-style:italic; text-transform:uppercase; letter-spacing:.05em; font-size:14px; background:linear-gradient(180deg,transparent,rgba(5,10,25,.78))}
+.band__cta{text-align:center; margin-top:28px}
+@media(max-width:800px){.pgrid--three,.pgrid--two{grid-template-columns:1fr} .pgrid--feature{grid-template-columns:1fr; grid-template-rows:none} .pgrid--feature .pf--lead{grid-row:auto} .pgrid--feature .pf{aspect-ratio:4/3}}
+.pbanner{position:relative; min-height:clamp(340px,46vw,520px); display:flex; align-items:flex-end; overflow:hidden; background:#0b1020}
+.pbanner > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%}
+.pbanner__shade{position:absolute; inset:0; background:linear-gradient(0deg,rgba(6,10,24,.88) 0%,rgba(6,10,24,.35) 55%,rgba(6,10,24,.1) 100%)}
+.pbanner__in{position:relative; z-index:2; padding-bottom:clamp(28px,4vw,56px)}
+.pbanner__in h2{color:#fff; text-transform:uppercase; margin:0 0 8px}
+.pbanner__in p{color:#e3e6f0; max-width:560px; margin:0}
+.hero-cine__in{width:100%}
+.hero-cine__shade{background:linear-gradient(90deg,rgba(6,10,24,.92) 0%,rgba(6,10,24,.78) 34%,rgba(6,10,24,.2) 66%,rgba(6,10,24,0) 100%), linear-gradient(0deg,rgba(6,10,24,.5),transparent 30%)}
+.hero-cine__bg{object-position:70% 40%}

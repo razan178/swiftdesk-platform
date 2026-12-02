@@ -41,12 +41,31 @@ def build(root):
             cls = "gcard gcard--todo"
         cards.append(f'''<article class="{cls} rv"><div class="gcard__media">{media}<span class="gcard__no">{s["n"]}</span></div>
 <div class="gcard__txt"><h3>{s["title"]}</h3><p>{s["blurb"]}</p></div></article>''')
+    return _wrap(cards, root)
+
+MORE = [("dojo-group.jpg","Students of Raja's Martial Arts with their trophies in the dojo","wide"),
+        ("kids-kumite.jpg","A young student lands a kick in a kumite bout",""),
+        ("high-kick.jpg","A young student performs a high kick in front of the dojo banner",""),
+        ("young-champion.jpg","A young student holds up his trophy",""),
+        ("trophies.jpg","Trophies lined up on a table, with children celebrating behind",""),]
+
+def _more(root):
+    items = []
+    for f, alt, cls in MORE:
+        rel = f"assets/img/more/{f}"
+        if os.path.exists(os.path.join(root, rel)):
+            items.append(f'<figure class="mtile {cls} rv"><img src="{rel}" alt="{html.escape(alt)}" loading="lazy"></figure>')
+    if not items: return ""
+    return ('<div class="more-head rv"><h3>More moments from the dojo</h3></div><div class="mgrid">' + "".join(items) + "</div>")
+
+def _wrap(cards, root):
     return f'''<section class="sec gallery" id="gallery">
   <div class="wrap">
     <div class="sec-head sec-head--c rv"><p class="eyebrow eyebrow--c">Life at the dojo</p>
       <h2 class="h-lg">Training, champions &amp; <span class="red">proud moments</span></h2>
       <p class="lede">From a child's first class to national medals — real students, real progress, every day at Raja's Martial Arts.</p></div>
     <div class="ggrid">{"".join(cards)}</div>
+    {_more(root)}
   </div>
 </section>
 '''

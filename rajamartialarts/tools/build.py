@@ -108,7 +108,7 @@ def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
       <div class="social">{soc}</div>
       <div class="social-more" id="social-more" hidden></div>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="biography.html">About Shihan</a></li><li><a href="instructors.html">Instructors</a></li><li><a href="courses.html">Courses &amp; Fees</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="pay.html">Pay Fees Online</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="biography.html">About Shihan</a></li><li><a href="instructors.html">Instructors</a></li><li><a href="courses.html">Courses &amp; Fees</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="pay.html">Pay Fees Online</a></li></ul></div>
     <div><h4>Learn</h4><ul><li><a href="belt-test.html">Belt Test</a></li><li><a href="terminology.html">Terminology</a></li><li><a href="index.html#schedule">Class Schedule</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
     <div><h4>Visit</h4><ul class="contact-list">
       <li>{svg("pin")}<span data-bind="address">Address coming soon</span></li>
@@ -148,19 +148,9 @@ def trial_form(fid="trial"):
 CTA = lambda h, p, btn="Book Free Trial", href="index.html#trial": f'''<section class="cta-band on-dark"><div class="wrap cta-band__in"><div><h2 class="h-md">{h}</h2><p>{p}</p></div><a class="btn btn--red" href="{href}">{btn} {ARROW}</a></div></section>'''
 
 # =====================================================================  HOME
-# Hero photo: drop the children's club group photo at assets/img/hero-kids-group.jpg and rebuild to use it automatically.
-import gallery as _gallery
-_KG = os.path.join(OUT, "assets/img/hero-kids-group.jpg")
-if os.path.exists(_KG):
-    HERO_CLS = " hero--group"
-    HERO_ART = '<figure class="hero-group"><img src="assets/img/hero-kids-group.jpg" alt="Children of Raja\'s Martial Arts club in a group photograph" fetchpriority="high"><figcaption>Our young Kyokushin family</figcaption></figure>'
-else:
-    HERO_CLS = ""
-    HERO_ART = ph("hero-home.jpg","ph--photo ph--hero","Kyokushin instructor in a white blazer with both fists raised in a karate guard")
-GALLERY = _gallery.build(OUT)
-
-home = f'''
-<section class="hero hero--light home-hero{HERO_CLS}">
+import gallery as _gallery, bands as _b
+HERO_ART = ph("hero-home.jpg","ph--photo ph--hero","Kyokushin instructor in a white blazer with both fists raised in a karate guard")
+HERO_SECTION = _b.hero(OUT, ARROW) or f'''<section class="hero hero--light home-hero">
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow">I.K.O So-Kyokushin · Fight · Discipline · Fitness</p>
@@ -173,9 +163,34 @@ home = f'''
       <div class="kanji" aria-hidden="true">極真会</div>
     </div>
   </div>
-</section>
+</section>'''
+GALLERY = _gallery.build(OUT)
+B_CHAMP = _b.band(OUT, "Medals &amp; champions", "Proud moments, <span class=\"red\">earned the hard way</span>", "Trophies, medals and certificates — every one earned through discipline and hard work.",
+    [("gallery/medalists.jpg","A student celebrating with the Pakistan flag and two trophies","Champions on the international stage"),
+     ("more/young-champion.jpg","A young student holding up his trophy","Young champion"),
+     ("more/trophies.jpg","Trophies lined up on a table with children celebrating behind","Celebrating together")], "feature")
+B_ACTION = _b.band(OUT, "Training &amp; competition", "Kumite, kata and <span class=\"red\">real fighting spirit</span>", "Students of every age train, spar and compete in the dojo and at tournaments.",
+    [("gallery/tournaments.jpg","Two adult students in a kumite match","Kumite"),
+     ("gallery/women-girls.jpg","Two girls sparring with a kick","Girls &amp; women training"),
+     ("more/kids-kumite.jpg","A young student lands a kick in a kumite bout","Kids' kumite")], "three", link=("gallery.html", "See the full gallery"))
+B_DOJO = _b.banner(OUT, "more/dojo-group.jpg", "Students of Raja's Martial Arts with their trophies in the dojo", "One dojo, one <span class=\"red\">family</span>", "Kids, teens, women and men — training side by side under the I.K.O So-Kyokushin banner.")
+B_COURSES = _b.band(OUT, "In the dojo", "Training at <span class=\"red\">every level</span>", "", 
+    [("more/high-kick.jpg","A young student performs a high kick in front of the dojo banner","Technique"),
+     ("more/boys-sparring.jpg","Two boys in a sparring bout watched by a referee","Sparring"),
+     ("gallery/fitness.jpg","Students stretching on the dojo mats","Conditioning")], "three")
+B_INSTR = _b.band(OUT, "Instructors &amp; students", "Guiding every student, <span class=\"red\">step by step</span>", "",
+    [("gallery/kids-training.jpg","Students and an instructor during a group warm-up in the dojo","Group training with our instructors"),
+     ("gallery/instructors.jpg","A student on the podium with Shihan Raja and officials","With Shihan Raja at a championship")], "two")
+B_SYL = _b.band(OUT, "Training in pictures", "From the first stretch to the <span class=\"red\">final kata</span>", "",
+    [("gallery/fitness.jpg","Students stretching on the dojo mats","Warm-up &amp; flexibility"),
+     ("more/high-kick.jpg","A student performing a high kick","Kicking technique")], "two")
+B_BELT = _b.band(OUT, "Every belt is earned", "Students who <span class=\"red\">earned it</span>", "",
+    [("gallery/success-stories.jpg","A girl with an orange belt holding her certificate and trophy","Orange belt — certificate and trophy"),
+     ("more/young-champion.jpg","A boy with an orange belt holding up a trophy","Orange belt — champion")], "two")
 
-{GALLERY}
+home = f'''
+{HERO_SECTION}
+
 <section class="video-band" data-video-box aria-label="Dojo video">
   {ph("video-poster.jpg","ph--dark","A Kyokushin student in stance in the dojo")}
   <button class="play" type="button" data-video="assets/video/intro.mp4" aria-label="Play dojo video">{PLAY}</button>
@@ -200,6 +215,7 @@ home = f'''
   </div>
 </section>
 
+{B_CHAMP}
 <section class="page-dark on-dark" style="padding-top:clamp(80px,9vw,120px)">
   <div class="wrap">
     <div class="welcome rv">
@@ -232,6 +248,7 @@ home = f'''
   </div>
 </section>
 
+{B_ACTION}
 <section class="sched-wrap on-dark sec" id="schedule">
   {ph("schedule-bg.jpg","ph--dark","")}
   <div class="wrap" style="position:relative">
@@ -299,6 +316,7 @@ home = f'''
   </div>
 </section>
 
+{B_DOJO}
 <section class="visit on-dark" id="contact">
   <div class="visit__copy">
     <p class="eyebrow">Visit the dojo</p>
@@ -723,6 +741,7 @@ instr = f'''
   </div>
 </section>
 
+{B_INSTR}
 <section class="prime on-dark">
   <div class="wrap">
     <h2>Raja's Coaches</h2>
@@ -788,6 +807,7 @@ courses = f'''
   </div>
 </section>
 
+{B_COURSES}
 <section class="mtc on-dark sec--tight">
   <div class="wrap mtc__in">
     <div><p class="eyebrow">Why we're different</p><h2 class="h-lg" style="margin-top:12px">More than<br><span class="red">just classes</span></h2></div>
@@ -886,6 +906,7 @@ syllabus = f'''
   </div>
 </section>
 
+{B_SYL}
 <section class="bar-cta">
   <div class="wrap bar-cta__in"><h2>Build a stronger, healthier, more confident <span class="red">you.</span></h2><a class="btn btn--red" href="index.html#trial">Join now {ARROW}</a></div>
 </section>
@@ -939,6 +960,7 @@ belt = f'''
     </div>
   </div>
 </section>
+{B_BELT}
 '''
 
 # =====================================================================  TERMINOLOGY
@@ -1026,6 +1048,14 @@ pay_result = f'''
 '''
 
 from legal import privacy as _pv, terms as _tm, refund as _rf, services as _sv, contact as _ct
+gallery_page = f'''
+<section class="legal-hero"><div class="wrap">
+  <p class="eyebrow">Gallery</p>
+  <h1>Life at the <span class="red">dojo</span></h1>
+  <p class="lede">Training, medals, gradings and proud moments from Raja's Martial Arts &amp; Fitness Gym.</p>
+</div></section>
+{GALLERY}
+'''
 PAGES = [
  ("index.html","Raja's Martial Arts — More Than Just a Martial Art | Kyokushin Karate","Kyokushin Karate, self defense and fitness under Shihan Raja Khalid Mehmood Janjua. Book a free trial class.",home,False),
  ("biography.html","Shihan Raja Khalid Mehmood Janjua — Biography | Raja's Martial Arts","The story of Shihan Raja Khalid Mehmood Janjua, founder of Raja's Martial Arts — a life built on Kyokushin discipline.",bio,True),
@@ -1034,6 +1064,7 @@ PAGES = [
  ("syllabus.html","Syllabus — Your Journey, Our Syllabus | Raja's Martial Arts","Module-by-module syllabus for every course at Raja's Martial Arts.",syllabus,False),
  ("belt-test.html","Belt Test — From White Belt to Black Belt | Raja's Martial Arts","Kyokushin belt ranks, grading requirements and timings at Raja's Martial Arts.",belt,False),
  ("pay.html","Pay Your Fees | Raja's Martial Arts","Pay Raja's Martial Arts fees online by Easypaisa, JazzCash or bank transfer.",pay,False),
+ ("gallery.html","Gallery — Life at the Dojo | Raja's Martial Arts","Photos of kids training, medalists, belt tests, tournaments, instructors and students at Raja's Martial Arts, Islamabad.",gallery_page,False),
  ("privacy.html","Privacy Policy | Raja's Martial Arts","How Raja's Martial Arts & Fitness Gym collects, uses and protects personal information.",_pv,False),
  ("terms.html","Terms & Conditions | Raja's Martial Arts","Admission, fees, safety and conduct rules for students of Raja's Martial Arts & Fitness Gym.",_tm,False),
  ("refund-policy.html","Refund & Cancellation Policy | Raja's Martial Arts","When fees can be refunded and how to cancel your membership at Raja's Martial Arts.",_rf,False),
