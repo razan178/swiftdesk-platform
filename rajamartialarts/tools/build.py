@@ -59,6 +59,7 @@ LOGO = '<span class="logo__img"><img src="assets/img/logo.png" alt=""></span><sp
 
 def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
     PAYJS = '<script src="assets/js/pay.js" defer></script>' if fname in ('pay.html', 'pay-result.html') else ''
+    if fname == 'belt-test.html': PAYJS = '<script src="assets/js/belt-syllabus.js" defer></script><script src="assets/js/belts.js" defer></script>'
     cur = cur or fname
     AC = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{AC if h==cur else ""}>{t}</a>' for h,t in NAV)
@@ -147,8 +148,19 @@ def trial_form(fid="trial"):
 CTA = lambda h, p, btn="Book Free Trial", href="index.html#trial": f'''<section class="cta-band on-dark"><div class="wrap cta-band__in"><div><h2 class="h-md">{h}</h2><p>{p}</p></div><a class="btn btn--red" href="{href}">{btn} {ARROW}</a></div></section>'''
 
 # =====================================================================  HOME
+# Hero photo: drop the children's club group photo at assets/img/hero-kids-group.jpg and rebuild to use it automatically.
+import gallery as _gallery
+_KG = os.path.join(OUT, "assets/img/hero-kids-group.jpg")
+if os.path.exists(_KG):
+    HERO_CLS = " hero--group"
+    HERO_ART = '<figure class="hero-group"><img src="assets/img/hero-kids-group.jpg" alt="Children of Raja\'s Martial Arts club in a group photograph" fetchpriority="high"><figcaption>Our young Kyokushin family</figcaption></figure>'
+else:
+    HERO_CLS = ""
+    HERO_ART = ph("hero-home.jpg","ph--photo ph--hero","Kyokushin instructor in a white blazer with both fists raised in a karate guard")
+GALLERY = _gallery.build(OUT)
+
 home = f'''
-<section class="hero hero--light home-hero">
+<section class="hero hero--light home-hero{HERO_CLS}">
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow">I.K.O So-Kyokushin · Fight · Discipline · Fitness</p>
@@ -157,12 +169,13 @@ home = f'''
       <div><a class="btn btn--red" href="#trial">Start your journey {ARROW}</a></div>
     </div>
     <div class="hero__art">
-      {ph("hero-home.jpg","ph--photo ph--hero","Kyokushin instructor in a white blazer with both fists raised in a karate guard")}
+      {HERO_ART}
       <div class="kanji" aria-hidden="true">極真会</div>
     </div>
   </div>
 </section>
 
+{GALLERY}
 <section class="video-band" data-video-box aria-label="Dojo video">
   {ph("video-poster.jpg","ph--dark","A Kyokushin student in stance in the dojo")}
   <button class="play" type="button" data-video="assets/video/intro.mp4" aria-label="Play dojo video">{PLAY}</button>
@@ -571,7 +584,7 @@ HIDDEN = {"kamran-yaseen", "sensei-09"}   # sensei-09 = the white-blazer man, wh
 # Order on the Instructors page and in the coaches strip (Shihan first). Anyone not listed follows, in list order.
 # Real names (slug -> (title, name)). The title decides the order: Shihan first, then Sensei, then unnamed, white-gi last.
 NAMES = {
- "sensei-13": ("Shihan", "Muzammil"), "sensei-15": ("Shihan", "Babar Suhail"),
+ "sensei-13": ("Shihan", "Muzammil"), "sensei-15": ("Shihan", "Babar Sohail Bhatti"),
  "sensei-10": ("Shihan", "Dildar Hussain"), "sensei-17": ("Shihan", "Shahid Naeem"), "sensei-14": ("Shihan", "Majid Mughal"),
  "sensei-12": ("Sensei", "Akram"), "sensei-11": ("Sensei", "Muhammad Kamran Yaseen"), "aneeb-butt": ("Sensei", "Aneeb Butt"),
  "toheed-shah": ("Sensei", "Toheed Shah"), "sensei-03": ("Shihan", "Bilal Tipu"), "sensei-04": ("Sensei", "Ayaan"),
@@ -897,8 +910,9 @@ BELTS = [("Belt 1", "White belt",  "#F4F2EE", "Beginner",   "The start of the jo
          ("Belt 7", "Black belt",  "#151517", "1st Dan",    "Mastery of the basics. The real journey begins.", 1),
          ("Dan 2",  "Black belt",  "#151517", "2nd Dan",    "Deeper technique, strong kumite and a growing role teaching others.", 2),
          ("Dan 3",  "Black belt",  "#151517", "3rd Dan",    "Senior level: leads classes, mentors instructors and takes part in examining.", 3)]
-belts_html = "".join(f'''<div class="belt-row rv"><div class="belt-pic">{belt_svg(c, dan, i)}</div>
-<div class="belt-name"><small>{k}</small><b>{n}</b><span>{t}</span></div><p>{d}</p></div>''' for i,(k,n,c,t,d,dan) in enumerate(BELTS))
+BELT_IDS = ["white", "yellow", "orange", "green", "blue", "brown", "dan1", "dan2", "dan3"]   # match assets/js/belt-syllabus.js
+belts_html = "".join(f'''<button type="button" class="belt-row belt-card rv" data-belt="{BELT_IDS[i]}" data-color="{c}" data-step="{k}" data-name="{n}" data-level="{t}" aria-label="Open the {n} ({t}) grading syllabus"><span class="belt-pic">{belt_svg(c, dan, i)}</span>
+<span class="belt-name"><small>{k}</small><b>{n}</b><span>{t}</span></span><span class="belt-desc">{d}</span><span class="belt-go" aria-hidden="true">View syllabus &rarr;</span></button>''' for i,(k,n,c,t,d,dan) in enumerate(BELTS))
 belt = f'''
 <section class="sec" style="padding-top:clamp(40px,6vw,72px)">
   <div class="wrap belt-layout">
@@ -917,7 +931,10 @@ belt = f'''
     </aside>
     <div>
       <!-- TODO: confirm the belt order and timings used at your dojo -->
+      <div class="belt-intro rv"><p class="belt-intro__cta">{ic("fist")} Click on your belt to explore its grading syllabus.</p>
+        <p>Select your current belt level to discover the techniques, requirements and knowledge needed for your next grading examination.</p></div>
       <div class="belt-list">{belts_html}</div>
+      <dialog id="belt-dlg" class="belt-dlg" aria-label="Belt grading syllabus"><div class="belt-dlg__body"></div></dialog>
       <div class="card next-belt rv"><div><p class="eyebrow">Ready to grade?</p><h2 style="margin-top:8px">Your next belt <span class="red">awaits.</span></h2><p style="margin-top:6px">Ask your instructor when you're eligible for the next test.</p></div><a class="btn btn--red" data-wa="Assalam o Alaikum! I'd like to ask about the next belt test." href="#">Ask about grading {ARROW}</a></div>
     </div>
   </div>

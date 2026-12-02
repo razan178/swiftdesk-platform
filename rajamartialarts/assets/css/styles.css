@@ -1007,3 +1007,81 @@ a.other .ph > img{object-position:50% 12%}
 .ftr__legal a{color:inherit; opacity:.8; text-decoration:none; font-size:13px}
 .ftr__legal a:hover{opacity:1; text-decoration:underline}
 @media(max-width:900px){.legal,.contact-grid{grid-template-columns:1fr} .legal-nav{position:static} .ftr__legal{justify-content:flex-start}}
+
+/* ===== Belt test: clickable belts + syllabus dialog ===== */
+.belt-intro{margin-bottom:22px; padding:20px 24px; border-radius:16px; background:#f7f5f0; border:1px solid var(--line)}
+.belt-intro__cta{display:flex; align-items:center; gap:10px; font-family:var(--f-sans); font-style:italic; font-weight:700; font-size:clamp(20px,2.4vw,28px); color:var(--navy,#0b2a5b); margin:0 0 6px}
+.belt-intro__cta svg{width:26px; height:26px; color:var(--red); flex:none}
+.belt-intro p:last-child{margin:0; color:var(--muted)}
+.belt-list{gap:12px}
+button.belt-card{all:unset; box-sizing:border-box; cursor:pointer; display:grid; grid-template-columns:140px minmax(120px,.7fr) 1.3fr auto; gap:clamp(12px,2vw,24px); align-items:center; padding:14px 22px 14px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.02); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+button.belt-card:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(10,25,60,.12); border-color:rgba(224,30,38,.35)}
+button.belt-card:focus-visible{outline:3px solid var(--red); outline-offset:3px}
+button.belt-card:last-child{border-bottom:1px solid var(--line)}
+.belt-card .belt-pic{display:block; width:130px; height:100px; transition:transform .3s ease}
+.belt-card:hover .belt-pic{transform:rotate(-3deg) scale(1.05)}
+.belt-card .belt-name{display:flex; flex-direction:column; gap:4px}
+.belt-card .belt-desc{font-size:14px; color:var(--muted); line-height:1.5}
+.belt-card .belt-go{font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--red); white-space:nowrap; opacity:.75; transition:opacity .2s, transform .2s}
+.belt-card:hover .belt-go{opacity:1; transform:translateX(4px)}
+@media(max-width:760px){button.belt-card{grid-template-columns:96px 1fr; padding:12px} .belt-card .belt-pic{width:96px; height:76px} .belt-card .belt-desc,.belt-card .belt-go{grid-column:1/-1}}
+html.belt-open{overflow:hidden}
+.belt-dlg{width:min(980px,94vw); max-height:92vh; padding:0; border:0; border-radius:22px; background:#fff; color:var(--ink); box-shadow:0 30px 80px rgba(0,0,0,.35); overflow:auto}
+.belt-dlg::backdrop{background:rgba(8,12,24,.62); backdrop-filter:blur(3px)}
+.belt-dlg[open]{animation:beltIn .28s ease}
+@keyframes beltIn{from{opacity:0; transform:translateY(18px) scale(.98)}to{opacity:1; transform:none}}
+.belt-dlg__head{display:flex; align-items:center; gap:22px; padding:26px clamp(20px,3vw,36px); border-bottom:6px solid var(--belt,#ddd); background:linear-gradient(180deg,#faf8f3,#fff)}
+.belt-dlg__pic{width:130px; flex:none}
+.belt-dlg__head h2{font-size:clamp(26px,3.6vw,40px); text-transform:uppercase; margin:4px 0}
+.belt-dlg__lvl{display:inline-block; padding:4px 12px; border-radius:999px; background:var(--belt,#ddd); color:#fff; font-weight:700; font-size:13px; letter-spacing:.06em; mix-blend-mode:normal; text-shadow:0 1px 2px rgba(0,0,0,.45); margin:0}
+.belt-dlg__grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:clamp(18px,3vw,30px) clamp(20px,3vw,36px)}
+.belt-topic{border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:#fff}
+.belt-topic--wide{grid-column:1/-1; background:#f7f5f0}
+.belt-topic h3{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:0 0 8px}
+.belt-topic h3 b{font-family:var(--f-sans); font-style:italic; text-transform:uppercase; font-size:17px; color:var(--navy,#0b2a5b)}
+.belt-topic h3 span{font-size:12.5px; color:var(--muted)}
+.belt-topic ul{margin:0; padding-left:18px; line-height:1.7}
+.belt-tba{margin:0; padding:10px 12px; border:1.5px dashed #cfcabd; border-radius:10px; color:var(--muted); font-size:13.5px; background:repeating-linear-gradient(135deg,#fbfaf6 0 10px,#f6f3ec 10px 20px)}
+.belt-dlg__foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:16px clamp(20px,3vw,36px) 24px; border-top:1px solid var(--line); position:sticky; bottom:0; background:#fff}
+.belt-dlg__foot button[disabled]{opacity:.4; cursor:not-allowed}
+@media(max-width:700px){.belt-dlg__grid{grid-template-columns:1fr} .belt-dlg__head{flex-direction:column; align-items:flex-start} .belt-dlg__foot{justify-content:center}}
+
+/* ===== Homepage: group-photo hero (used automatically when assets/img/hero-kids-group.jpg exists) ===== */
+.hero--group .hero__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr)}
+.hero-group{margin:0; position:relative; z-index:1; width:100%; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(10,25,60,.22); border:6px solid #fff; background:#fff}
+.hero-group img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+.hero-group figcaption{position:absolute; left:0; right:0; bottom:0; padding:38px 22px 16px; color:#fff; font-family:var(--f-sans); font-style:italic; text-transform:uppercase; letter-spacing:.06em; font-size:15px; background:linear-gradient(180deg,transparent,rgba(5,10,25,.75))}
+@media(max-width:900px){.hero--group .hero__grid{grid-template-columns:1fr}}
+
+/* ===== Homepage photography sections ===== */
+.gallery{background:#fff}
+.ggrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,2vw,26px); margin-top:clamp(28px,4vw,48px)}
+.gcard{background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 2px 10px rgba(10,25,60,.05); transition:transform .3s ease, box-shadow .3s ease}
+.gcard:hover{transform:translateY(-6px); box-shadow:0 20px 44px rgba(10,25,60,.14)}
+.gcard__media{position:relative; aspect-ratio:4/3; overflow:hidden; background:#eef0f5}
+.gcard__media img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s ease}
+.gcard:hover .gcard__media img{transform:scale(1.06)}
+.gcard__no{position:absolute; top:12px; left:12px; z-index:2; min-width:34px; height:34px; padding:0 9px; display:grid; place-items:center; border-radius:999px; background:var(--red); color:#fff; font:800 13px/1 var(--f-sans); letter-spacing:.04em; box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gcard__txt{padding:16px 18px 20px}
+.gcard__txt h3{font-family:var(--f-sans); font-style:italic; text-transform:uppercase; font-size:clamp(16px,1.5vw,19px); color:var(--navy,#0b2a5b); margin:0 0 6px; line-height:1.15}
+.gcard__txt p{margin:0; font-size:14px; color:var(--muted); line-height:1.55}
+.gph{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px 18px; text-align:center;
+  background:radial-gradient(circle at 50% 0%,rgba(224,30,38,.07),transparent 60%), repeating-linear-gradient(135deg,#f4f6fb 0 14px,#eceff6 14px 28px); border:2px dashed #b8c0d6; border-radius:inherit; margin:10px; inset:0; width:calc(100% - 20px); height:calc(100% - 20px); border-radius:12px}
+.gph__tag{display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; background:var(--navy,#0b2a5b); color:#fff; font:800 11px/1 var(--f-sans); letter-spacing:.14em}
+.gph__tag svg{width:16px; height:16px; fill:currentColor}
+.gph__need{margin:0; font-weight:700; font-size:clamp(12.5px,1.15vw,14px); color:var(--ink); line-height:1.4; max-width:30ch}
+.gph__meta{font-size:11px; color:var(--muted); line-height:1.5}
+.gph__meta code{font-size:10.5px; background:#fff; padding:2px 6px; border-radius:6px; border:1px solid var(--line)}
+@media(max-width:1100px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ggrid{grid-template-columns:1fr}}
+.gph{justify-content:center; padding:46px 14px 12px; gap:8px}
+.gph__need{font-size:clamp(12px,1vw,13.5px)}
+.gph__meta{font-size:10.5px}
+.gph__meta code{display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom}
+@media(min-width:1101px) and (max-width:1380px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gph__meta code{white-space:normal; word-break:break-all; overflow:visible; font-size:9.5px}
+.gph{padding-bottom:16px}
+.hero--group .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center}
+.hero--group .hero__art{align-self:center; align-items:center}
+.hero--group .hero__art .kanji{display:none}
+.hero--group .hero__copy h1{font-size:clamp(40px,5vw,68px)}
