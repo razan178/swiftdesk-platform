@@ -183,7 +183,7 @@
     var pic = $(".belt-pic", row);
     var t = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%" } });
     if (pic) t.from(pic, { x: -80, rotate: -25, opacity: 0, duration: 1, ease: "back.out(1.6)" });
-    t.from($$(".belt-name > *, p", row), { y: 20, opacity: 0, stagger: 0.07, duration: 0.6 }, "-=0.6");
+    t.from($$(".belt-name > *, .belt-desc, .belt-go", row), { y: 20, opacity: 0, stagger: 0.07, duration: 0.6 }, "-=0.6");
   });
   var beltList = $(".belt-list");
   if (beltList) {

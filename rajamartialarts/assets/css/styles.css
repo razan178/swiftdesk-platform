@@ -643,7 +643,7 @@ main .tl h4{font-size:13px}
 
 /* belt test progress line */
 .belt-list{position:relative}
-.belt-line{position:absolute; left:-18px; top:0; bottom:0; width:3px; background:linear-gradient(#F4F2EE,#F2C318,#EE7A1E,#1E8A44,#1F5FC4,#7A4A26,#151517); transform-origin:50% 0; border-radius:2px}
+.belt-line{position:absolute; left:-18px; top:0; bottom:0; width:3px; background:linear-gradient(#F4F2EE,#EE7A1E,#1F5FC4,#F2C318,#1E8A44,#7A4A26,#151517); transform-origin:50% 0; border-radius:2px}
 @media(max-width:960px){.belt-line{left:-10px}}
 
 /* marquee strip (home) */
@@ -1018,8 +1018,9 @@ button.belt-card{all:unset; box-sizing:border-box; cursor:pointer; display:grid;
 button.belt-card:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(10,25,60,.12); border-color:rgba(224,30,38,.35)}
 button.belt-card:focus-visible{outline:3px solid var(--red); outline-offset:3px}
 button.belt-card:last-child{border-bottom:1px solid var(--line)}
-.belt-card .belt-pic{display:block; width:130px; height:100px; transition:transform .3s ease}
-.belt-card:hover .belt-pic{transform:rotate(-3deg) scale(1.05)}
+.belt-card .belt-pic{display:block; width:130px; height:100px}
+.belt-card .belt-pic svg{transition:transform .3s ease}
+.belt-card:hover .belt-pic svg{transform:rotate(-3deg) scale(1.05)}
 .belt-card .belt-name{display:flex; flex-direction:column; gap:4px}
 .belt-card .belt-desc{font-size:14px; color:var(--muted); line-height:1.5}
 .belt-card .belt-go{font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--red); white-space:nowrap; opacity:.75; transition:opacity .2s, transform .2s}
