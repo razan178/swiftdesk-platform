@@ -626,7 +626,11 @@ PROFILES = {
    about=["Sensei Muhammad Kamran Yaseen is a combat and self defence coach at Raja's Martial Arts &amp; Fitness Gym and an international silver medalist.",
           "A boxing and kickboxing athlete himself, he coaches practical combat skills with one rule for every student: train hard, stay ready."],
    achievements=["International silver medalist 🥈", "Boxing and kickboxing competitor", "Combat &amp; self defence coach at Raja's Martial Arts"],
-   specialities=["Self Defence","Boxing","Kickboxing","Combat conditioning"]),
+   specialities=["Self Defence","Boxing","Kickboxing","Combat conditioning"],
+   gallery=[("kamran/k1.jpg","Sensei Kamran in a wide horse stance with both fists at his hips"),("kamran/k2.jpg","Sensei Kamran in a side stance with a guarding fist"),
+            ("kamran/k3.jpg","Sensei Kamran in a front guard with both fists raised"),("kamran/k4.jpg","Sensei Kamran in a back stance with an open-hand block"),
+            ("kamran/k5.jpg","Sensei Kamran in a forward stance with a raised open hand"),("kamran/k6.jpg","Sensei Kamran in a front stance with a rising block"),
+            ("kamran/k7.jpg","Sensei Kamran in a front stance with a rising block, seen from another angle")]),
  "aneeb-butt": dict(role="Instructor · Black Belt 3rd Dan", rank="Black Belt · 3rd Dan", tag="3rd Dan Black Belt",
    pts=["Black belt, 3rd Dan","Two-time national championship","Punjab championship"],
    card="Third Dan black belt, a two-time national championship achiever, and head of three Raja's Martial Arts academies.",
@@ -659,6 +663,8 @@ def profile(c):
     ach = "".join(f'<li class="{"is-tba" if a.startswith(TBA) else ""}">{a}</li>' for a in c['achievements'])
     more = f'<a class="btn btn--line" href="{c["more"]}">Read his full story {ARROW}</a>' if c.get("more") else ""
     wa_msg = f"Assalam o Alaikum! I'd like to train with {html.unescape(c['short'])}."
+    gal = ('<div class="rv"><p class="eyebrow">Gallery</p><h2 class="h-md" style="margin:12px 0 14px">In training</h2><div class="kgrid">' +
+           "".join(f'<figure><img src="assets/img/{f}" alt="{html.escape(a)}" loading="lazy"></figure>' for f, a in c["gallery"]) + '</div></div>') if c.get("gallery") else ""
     return f'''
 <section class="prof-hero">
   <div class="wash" aria-hidden="true"></div>
@@ -691,6 +697,7 @@ def profile(c):
         <ul class="ticks prof-ach">{ach}</ul></div>
       <div class="rv"><p class="eyebrow">Specialities</p><h2 class="h-md" style="margin:12px 0 14px">What {c['short']} teaches</h2>
         <ul class="chips">{"".join(f"<li>{s}</li>" for s in c['specialities'])}</ul></div>
+      {gal}
     </div>
     <aside class="prof-side">
       <div class="card prof-box rv"><h3>Club</h3>

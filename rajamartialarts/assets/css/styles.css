@@ -1136,3 +1136,11 @@ html.belt-open{overflow:hidden}
 .hero-cine__in{width:100%}
 .hero-cine__shade{background:linear-gradient(90deg,rgba(6,10,24,.92) 0%,rgba(6,10,24,.78) 34%,rgba(6,10,24,.2) 66%,rgba(6,10,24,0) 100%), linear-gradient(0deg,rgba(6,10,24,.5),transparent 30%)}
 .hero-cine__bg{object-position:70% 40%}
+
+/* Profile photo gallery */
+.kgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.kgrid figure{margin:0; border-radius:14px; overflow:hidden; aspect-ratio:4/3; background:#eef0f5; box-shadow:0 2px 10px rgba(10,25,60,.08)}
+.kgrid figure:first-child{grid-column:1/-1; aspect-ratio:16/9}
+.kgrid img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 38%; transition:transform .5s ease}
+.kgrid figure:hover img{transform:scale(1.05)}
+@media(max-width:600px){.kgrid{grid-template-columns:1fr 1fr}}
