@@ -935,10 +935,11 @@ BELTS = [("Belt 1", "White belt",  "#F4F2EE", "Beginner",   "The start of the jo
          ("Belt 4", "Yellow belt", "#F2C318", "3 months",   "Basic kicks, first kata and the Japanese counting system.", 0),
          ("Belt 5", "Green belt",  "#1E8A44", "4 months",   "Kumite fundamentals, Pinan kata and improved conditioning.", 0),
          ("Belt 6", "Brown belt",  "#7A4A26", "6–12 months", "Senior grade: teaching juniors, full kumite and advanced kata.", 0),
-         ("Belt 7", "Black belt",  "#151517", "1st Dan",    "Mastery of the basics. The real journey begins.", 1),
+         ("Belt 7", "Brown belt",  "#7A4A26", "Dan 1",      "Advanced brown belt grade, the last step before black belt. Details to be confirmed by the academy.", 1),
+         ("Belt 8", "Black belt",  "#151517", "1st Dan",    "Mastery of the basics. The real journey begins.", 1),
          ("Dan 2",  "Black belt",  "#151517", "2nd Dan",    "Deeper technique, strong kumite and a growing role teaching others.", 2),
          ("Dan 3",  "Black belt",  "#151517", "3rd Dan",    "Senior level: leads classes, mentors instructors and takes part in examining.", 3)]
-BELT_IDS = ["white", "orange", "blue", "yellow", "green", "brown", "dan1", "dan2", "dan3"]   # match assets/js/belt-syllabus.js
+BELT_IDS = ["white", "orange", "blue", "yellow", "green", "brown", "brown2", "dan1", "dan2", "dan3"]   # match assets/js/belt-syllabus.js
 belts_html = "".join(f'''<button type="button" class="belt-row belt-card rv" data-belt="{BELT_IDS[i]}" data-color="{c}" data-step="{k}" data-name="{n}" data-level="{t}" aria-label="Open the {n} ({t}) grading syllabus"><span class="belt-pic">{belt_svg(c, dan, i)}</span>
 <span class="belt-name"><small>{k}</small><b>{n}</b><span>{t}</span></span><span class="belt-desc">{d}</span><span class="belt-go" aria-hidden="true">View syllabus &rarr;</span></button>''' for i,(k,n,c,t,d,dan) in enumerate(BELTS))
 belt = f'''

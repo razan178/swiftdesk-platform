@@ -28,6 +28,7 @@
       yellow: empty(),
       green:  empty(),
       brown:  empty(),
+      brown2: empty(),
       dan1:   empty(),
       dan2:   empty(),
       dan3:   empty()
