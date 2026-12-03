@@ -282,7 +282,7 @@ home = f'''
       <details><summary>Do I need any experience to join?</summary><p>No. Most students start as complete beginners. Your first classes focus on basics, stances and fitness at your own pace.</p></details>
       <details><summary>Is Kyokushin safe for children?</summary><p>Yes. Kids train without full contact, with close supervision, padding and age-appropriate drills that build coordination and confidence.</p></details>
       <details><summary>What should I wear to the free trial?</summary><p>Comfortable sports clothes and a water bottle. You can buy a gi once you decide to join.</p></details>
-      <details><summary>How much are the monthly fees?</summary><p>Admission is PKR 5,000 (one-time) and the monthly fee is PKR 8,000. Families pay PKR 7,000 per member. The gi (uniform) is PKR 5,000 and personal 1-on-1 training is PKR 25,000. See the Courses page for details.</p></details>
+      <details><summary>How much are the monthly fees?</summary><p>Registration is PKR 5,000 (one-time) and the monthly fee is PKR 8,000. Families pay PKR 7,000 per member. The gi (uniform) is PKR 5,000 and personal 1-on-1 training is PKR 25,000. See the Courses page for details.</p></details>
       <details><summary>How often are belt tests held?</summary><p>Gradings are held regularly once a student has met the time and syllabus requirements for the next belt. See the Belt Test page.</p></details>
       <details><summary>Are there classes for women?</summary><p>Yes. There is a female-only morning class from 10:00 am to 12:30 pm, and women are also welcome in the mixed class (6:00 – 8:00 pm).</p></details>
       <details><summary>Will karate help me lose weight?</summary><p>Yes. Kyokushin training is high intensity. Our weight loss course combines karate conditioning with strength and circuit work.</p></details>
@@ -313,6 +313,23 @@ home = f'''
       {ph("gallery-1.jpg","ph--dark m1","Students training")}{ph("gallery-2.jpg","ph--dark","Kata practice")}{ph("gallery-3.jpg","ph--dark","Belt ceremony")}
       {ph("gallery-4.jpg","ph--dark","Kids class")}{ph("gallery-5.jpg","ph--dark","Sparring")}{ph("gallery-6.jpg","ph--dark","Team photo")}
     </div>
+  </div>
+</section>
+
+
+<section class="sec home-pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head sec-head--c rv"><p class="eyebrow eyebrow--c">Membership &amp; fees</p>
+      <h2 class="h-lg">Simple, honest <span class="red">pricing</span></h2>
+      <p class="lede">One registration fee, then a flat monthly fee. Families train together for less.</p></div>
+    <div class="hp-grid">
+      <article class="hp-card rv"><p class="hp-card__k">One-time</p><h3>Registration</h3><p class="hp-card__price">PKR 5,000</p><p class="hp-card__s">Paid once, when you join</p></article>
+      <article class="hp-card hp-card--hot rv"><span class="hp-card__tag">Most popular</span><p class="hp-card__k">Per student</p><h3>Monthly</h3><p class="hp-card__price">PKR 8,000 <small>/ month</small></p><p class="hp-card__s">All regular classes, belt-test eligibility, sparring</p></article>
+      <article class="hp-card rv"><p class="hp-card__k">Per member</p><h3>Family package</h3><p class="hp-card__price">PKR 7,000 <small>/ month</small></p><p class="hp-card__s">For 2 or more family members. Save PKR 1,000 each</p></article>
+      <article class="hp-card rv"><p class="hp-card__k">1-on-1</p><h3>Personal training</h3><p class="hp-card__price">PKR 25,000 <small>/ month</small></p><p class="hp-card__s">By appointment, any course</p></article>
+    </div>
+    <p class="hp-note rv">Gi (dojo uniform): PKR 5,000, charged separately. Your first class is free.</p>
+    <div class="hp-cta rv"><a class="btn btn--red" href="pay.html">Pay fees online</a><a class="btn btn--line" href="courses.html#fees">See full details</a></div>
   </div>
 </section>
 
@@ -850,7 +867,7 @@ courses = f'''
     <div class="sec-head sec-head--c">
       <p class="eyebrow eyebrow--c">Fee schedule</p>
       <h2 class="h-lg">Membership <span class="red">fees</span></h2>
-      <p class="lede">Simple, honest pricing. One admission fee, then a flat monthly fee — with a discount when the family trains together.</p>
+      <p class="lede">Simple, honest pricing. One registration fee, then a flat monthly fee — with a discount when the family trains together.</p>
     </div>
     <div class="fees">
       <article class="card fee fee--hot rv"><p class="fee__days">Monthly <small>/ per student</small></p><p class="fee__price">PKR 8,000 <small>/ month</small></p>
@@ -864,7 +881,7 @@ courses = f'''
         <a class="btn btn--line btn--full" data-wa="Assalam o Alaikum! I'm interested in personal training (PKR 25,000)." href="#">Book personal training</a><a class="fee__pay" href="pay.html?kind=personal">Pay personal training online &rarr;</a></article>
     </div>
     <div class="fee-extras rv">
-      <div class="fee-extra">{ic("cal")}<div><b>Admission fee</b><span>One-time, on joining</span></div><strong>PKR 5,000</strong></div>
+      <div class="fee-extra">{ic("cal")}<div><b>Registration fee</b><span>One-time, on joining</span></div><strong>PKR 5,000</strong></div>
       <div class="fee-extra">{ic("user")}<div><b>Gi (dojo uniform)</b><span>Charged separately</span></div><strong>PKR 5,000</strong></div>
     </div>
     <div class="pay-strip"><div><b>Pay your fees online</b><span>Choose a payment method on the next page.</span></div><a class="btn btn--red" href="pay.html">Pay online</a></div>

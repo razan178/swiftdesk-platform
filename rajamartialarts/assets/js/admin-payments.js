@@ -14,7 +14,7 @@
   var pkr = function (n) { return "PKR " + Number(n || 0).toLocaleString("en-PK"); };
   var when = function (s) { var d = new Date(s); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); };
   var monthName = function (p) { if (!p) return ""; return new Date(p + "T00:00:00").toLocaleDateString("en-GB", { month: "short", year: "numeric" }); };
-  var KIND = { monthly: "Monthly fee", family: "Family fee", admission: "Admission", gi: "Gi", personal: "Personal training" };
+  var KIND = { monthly: "Monthly fee", family: "Family fee", admission: "Registration", gi: "Gi", personal: "Personal training" };
   var METHOD = { easypaisa: "Easypaisa", jazzcash: "JazzCash", bank_transfer: "Bank transfer" };
   var API = String(C.supabaseUrl || "").replace(/\/$/, "") + "/functions/v1/pay/api";
 

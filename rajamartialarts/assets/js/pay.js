@@ -8,7 +8,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var qs = new URLSearchParams(location.search);
 
-  var KIND = { monthly: "Monthly fee", family: "Family monthly fee (per member)", admission: "Admission fee (one-time)", gi: "Gi (dojo uniform)", personal: "Personal training (1-on-1)" };
+  var KIND = { monthly: "Monthly fee", family: "Family monthly fee (per member)", admission: "Registration fee (one-time)", gi: "Gi (dojo uniform)", personal: "Personal training (1-on-1)" };
   var METHOD = {
     easypaisa: { name: "Easypaisa", note: "Pay with your Easypaisa account or card" },
     jazzcash: { name: "JazzCash", note: "Pay with your JazzCash account or card" },
