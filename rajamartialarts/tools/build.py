@@ -960,20 +960,8 @@ glance = f'''<section class="glance rv"><p class="eyebrow">At a glance</p><h2 cl
 
 belt = f'''
 <section class="sec" style="padding-top:clamp(40px,6vw,72px)">
-  <div class="wrap belt-layout">
-    <aside class="belt-aside">
-      <p class="eyebrow">Belt test</p>
-      <h1>The journey of a black belt begins with a <span class="red">white belt.</span></h1>
-      <p>Every belt is earned, never given. Gradings test technique, kata, fitness and spirit in front of Shihan Raja.</p>
-      <ul class="plain crit">
-        <li>{ic("fist")}<div><b>Technique</b><span>Kihon done with power and form</span></div></li>
-        <li>{ic("book")}<div><b>Kata</b><span>Forms for your grade, from memory</span></div></li>
-        <li>{ic("dumbbell")}<div><b>Fitness</b><span>Push-ups, squats and endurance</span></div></li>
-        <li>{ic("star")}<div><b>Spirit</b><span>Attitude, attendance and respect</span></div></li>
-      </ul>
-      <p class="quote-hand">More than belts,<br>it's a better you.</p>
-      <div class="kanji" aria-hidden="true">極真会</div>
-    </aside>
+  <div class="wrap belt-layout belt-layout--full">
+    <h1 class="sr-only">Belt test and grading syllabus</h1>
     <div>
       <!-- TODO: confirm the belt order and timings used at your dojo -->
       <div class="belt-intro rv"><p class="belt-intro__cta">{ic("fist")} Click on your belt to explore its grading syllabus.</p>
