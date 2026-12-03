@@ -59,7 +59,6 @@ LOGO = '<span class="logo__img"><img src="assets/img/logo.png" alt=""></span><sp
 
 def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
     PAYJS = '<script src="assets/js/pay.js" defer></script>' if fname in ('pay.html', 'pay-result.html') else ''
-    if fname == 'terminology.html': PAYJS = '<script src="assets/js/terms.js" defer></script>'
     if fname == 'belt-test.html': PAYJS = '<script src="assets/js/belt-syllabus.js" defer></script><script src="assets/js/belts.js" defer></script>'
     cur = cur or fname
     AC = ' aria-current="page"'
@@ -1012,12 +1011,12 @@ TERMS = {
    ("combo-shita.jpg","Shita-tsuki – Gedan mawashi","下突き・下段回し","Body punch into a low kick — a kumite classic."),
    ("combo-block.jpg","Uke – Gyaku-zuki","受け・逆突き","Block and counter in one movement.")],
 }
-def term_cat(cat, items):
+def term_cat(cat, items, kind=None, sid=""):
     name, jp = cat
-    kind = name[:-1] if name.endswith("s") and name != "Kata" else name
+    kind = kind or (name[:-1] if name.endswith("s") and name != "Kata" else name)
     lis = "".join(f'<li data-img="{f}" data-kind="{kind}"><h3>{n}</h3><span class="jp">{j}</span><p>{d}</p></li>' for f,n,j,d in items)
     side = lambda cls, ico: f'<button class="term-side {cls}" type="button"><div class="ph" data-file=""></div><span class="arrow">{svg(ico)}</span></button>'
-    return f'''<section class="term-cat" data-term aria-label="{name}">
+    return f'''<section class="term-cat" data-term id="{sid}" aria-label="{name}">
   <div class="term-cat__head"><h2>{name}<small>{jp}</small></h2><p class="term-count"><span>01 / {len(items):02d}</span><i></i></p></div>
   <ul class="term-data">{lis}</ul>
   <div class="term-slider" tabindex="0" hidden>{side("term-side--prev","left")}<div class="ph term-main" data-file=""></div><div class="card term-info"></div>{side("term-side--next","right")}<div class="term-dots"></div></div>
@@ -1026,23 +1025,23 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import terms_data as _td
 
-def _term_card(en, jp, photo, video):
-    img = f'<span class="tcard__img"><img src="assets/img/{photo}" alt="{html.escape(jp)}" loading="lazy"></span>' if photo and _os.path.exists(_os.path.join(OUT, "assets/img", photo)) else ""
-    vid = f'<a class="tcard__vid" href="{html.escape(video)}" target="_blank" rel="noopener">Watch video</a>' if video else ""
-    en_html = f'<small>{html.escape(en)}</small>' if en else ""
-    q = html.escape((en + " " + jp).lower())
-    return f'<li class="tcard{" tcard--img" if img else ""}" data-q="{q}">{img}<span class="tcard__txt">{en_html}<b>{html.escape(jp)}</b>{vid}</span></li>'
+KINDS = {"stances": "Stance", "blocks": "Block", "strikes": "Hand strike", "kicks": "Kick", "kata": "Kata", "various": "Term",
+         "referee": "Refereeing term", "titles": "Name / title", "body": "Body part", "directions": "Direction", "numbers": "Number"}
 
-def _term_section(sid, title, sub, items):
-    cards = "".join(_term_card(en, jp, _td.PHOTOS.get(jp), _td.VIDEOS.get(jp)) for en, jp in items)
-    cls = {"kata": "tlist tlist--one", "directions": "tlist tlist--chips", "numbers": "tlist tlist--chips"}.get(sid, "tlist")
-    return f'''<section class="tsec" id="t-{sid}" data-tsec><div class="tsec__head"><h2>{title}<small>{sub}</small></h2><span class="tsec__n">{len(items)}</span></div><ul class="{cls}">{cards}</ul></section>'''
+def _term_slider(sid, title, sub, items):
+    rows = []
+    if sid not in ("directions", "numbers"):          # the source tables read in two columns: show the left column, then the right
+        items = items[0::2] + items[1::2]
+    for en, jp in items:
+        photo = _td.PHOTOS.get(jp)
+        f = photo if photo and _os.path.exists(_os.path.join(OUT, "assets/img", photo)) else ""
+        # slider data: (picture, Japanese name, English meaning, extra text)
+        rows.append((f, html.escape(jp), html.escape(en), ""))
+    return term_cat((title, sub), rows, kind=KINDS[sid], sid="t-" + sid)
 
 _pills = "".join(f'<a href="#t-{sid}">{title}</a>' for sid, title, sub, items in _td.SECTIONS)
-terms_html = (f'''<div class="tools rv"><label class="tsearch"><span class="sr-only">Search terms</span><input id="tsearch" type="search" placeholder="Search a term, e.g. mawashi, kick, belt" autocomplete="off"></label>
-<nav class="tpills" aria-label="Terminology sections">{_pills}</nav></div>
-<p class="tempty" id="tempty" hidden>No term matches your search. Try a shorter word.</p>''' +
-  "".join(_term_section(*sec) for sec in _td.SECTIONS))
+terms_html = (f'''<nav class="tpills tpills--top" aria-label="Terminology sections">{_pills}</nav>''' +
+  "".join(_term_slider(*sec) for sec in _td.SECTIONS))
 term = f'''
 <section class="term-hero on-dark">
   {ph("terminology-hero.jpg","ph--dark","Karateka tying a black belt")}

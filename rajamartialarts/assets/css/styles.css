@@ -1243,3 +1243,15 @@ html.belt-open{overflow:hidden}
 .tools{position:static; backdrop-filter:none}
 .tsec{scroll-margin-top:calc(var(--nav-h) + 20px)}
 @media(max-width:640px){.tsec{scroll-margin-top:calc(var(--nav-h) + 16px)}}
+
+
+/* Terminology slider: long Japanese names as artwork, section jump links */
+.ph[data-art]::after{text-align:center; padding:0 8%; line-height:1.15; white-space:normal; overflow-wrap:anywhere}
+.tpills--top{margin:0 0 6px; padding-bottom:6px}
+.term-cat{scroll-margin-top:calc(var(--nav-h) + 16px)}
+.term-info .jp{font-family:var(--f-body); font-size:15px; color:var(--ink-2)}
+/* technique name shown on the red sun, horizontal and readable */
+.ph[data-art]::after{writing-mode:horizontal-tb!important; position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:62%; font-family:var(--f-sans)!important; font-style:italic; font-weight:700; text-transform:uppercase; letter-spacing:.02em; font-size:clamp(11px,5cqmin,30px); color:#fff!important; text-shadow:0 1px 4px rgba(0,0,0,.35); text-align:center; z-index:3; padding:0}
+.term-side .ph[data-art]::after{display:none}
+.term-side .ph[data-art]::after{display:none!important}
+.term-main.ph[data-art]::after{width:44%; font-size:clamp(11px,4.2cqmin,24px); line-height:1.2}

@@ -153,10 +153,11 @@
     function ph(el, file, art) {
       el.setAttribute("data-file", file);
       if (art) el.setAttribute("data-art", art); // Japanese name shown as artwork until a photo is added
-      el.innerHTML = '<img src="assets/img/' + file + '" alt="" loading="lazy">';
+      el.innerHTML = file ? '<img src="assets/img/' + file + '" alt="" loading="lazy">' : "";
       var img = el.firstChild;
-      img.addEventListener("error", function () { img.remove(); });
+      if (img) img.addEventListener("error", function () { img.remove(); });
     }
+    if (dots && items.length > 20) { dots.hidden = true; dots = null; }
     if (dots) items.forEach(function (_, k) {
       var b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-label", "Show term " + (k + 1));
@@ -168,12 +169,12 @@
       var dir = k < i ? -1 : 1;
       i = (k + items.length) % items.length;
       var it = items[i], pv = items[(i - 1 + items.length) % items.length], nx = items[(i + 1) % items.length];
-      ph(main, it.img, it.jp);
+      ph(main, it.img, it.name);
       var mi = main.querySelector("img"); if (mi) mi.alt = it.name + " — Kyokushin " + it.kind;
       info.innerHTML = "<small></small><h3></h3><div class='jp'></div><p></p>";
       info.children[0].textContent = it.kind; info.children[1].textContent = it.name;
       info.children[2].textContent = it.jp; info.children[3].textContent = it.desc;
-      ph($(".ph", prev), pv.img, pv.jp); ph($(".ph", next), nx.img, nx.jp);
+      ph($(".ph", prev), pv.img, pv.name); ph($(".ph", next), nx.img, nx.name);
       prev.setAttribute("aria-label", "Previous: " + pv.name);
       next.setAttribute("aria-label", "Next: " + nx.name);
       if (dots) $$("button", dots).forEach(function (b, k) { b.setAttribute("aria-current", String(k === i)); });
