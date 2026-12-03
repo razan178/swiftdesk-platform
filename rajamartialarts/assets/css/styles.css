@@ -1209,3 +1209,37 @@ html.belt-open{overflow:hidden}
   .sched td:nth-child(3){grid-column:1; font-size:13.5px; color:var(--night-text)}
   .sched tr:last-child{margin-bottom:0}
 }
+
+
+/* ===== Terminology: searchable lists ===== */
+.tools{position:sticky; top:var(--nav-h); z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(10px); padding:14px 0 12px; margin-bottom:8px; border-bottom:1px solid var(--line)}
+.tsearch{display:block}
+.tsearch input{width:100%; padding:14px 18px; border:1.5px solid var(--line); border-radius:999px; font:500 15px/1.2 var(--f-body); background:#fff}
+.tsearch input:focus{outline:none; border-color:var(--red); box-shadow:0 0 0 3px rgba(224,30,38,.12)}
+.tpills{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.tpills a{padding:7px 13px; border:1px solid var(--line); border-radius:999px; font-size:12.5px; font-weight:600; text-decoration:none; color:var(--ink-2); background:#fff; transition:background .2s, color .2s, border-color .2s}
+.tpills a:hover{background:var(--red); color:#fff; border-color:var(--red)}
+.tempty{padding:30px 10px; text-align:center; color:var(--muted)}
+.tsec{padding:clamp(26px,3.5vw,44px) 0 6px; scroll-margin-top:calc(var(--nav-h) + 130px)}
+.tsec__head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:16px}
+.tsec__head h2{font-size:clamp(22px,2.6vw,32px); padding-left:14px; border-left:4px solid var(--red)}
+.tsec__head h2 small{display:block; font-family:var(--f-body); font-style:normal; text-transform:none; font-size:13px; color:var(--red); font-weight:600; letter-spacing:.04em; margin-top:2px}
+.tsec__n{min-width:34px; height:28px; padding:0 10px; display:grid; place-items:center; border-radius:999px; background:#f1eee8; color:var(--ink-2); font-size:12.5px; font-weight:700}
+.tlist{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.tcard{display:flex; align-items:center; gap:12px; padding:13px 16px; border:1px solid var(--line); border-radius:14px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s}
+.tcard:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(10,25,60,.1); border-color:rgba(224,30,38,.3)}
+.tcard[hidden]{display:none}
+.tcard__txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+.tcard__txt small{font-size:12.5px; color:var(--muted); line-height:1.35}
+.tcard__txt b{font-family:var(--f-sans); font-style:italic; font-size:16.5px; color:var(--navy,#0b2a5b); line-height:1.25; overflow-wrap:anywhere}
+.tcard__img{flex:none; width:84px; height:64px; border-radius:10px; overflow:hidden; background:#eef0f5}
+.tcard__img img{display:block; width:100%; height:100%; object-fit:cover}
+.tcard__vid{font-size:12.5px; font-weight:700; color:var(--red)}
+.tlist--one{grid-template-columns:1fr}
+.tlist--chips{grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px}
+.tlist--chips .tcard{flex-direction:column; align-items:flex-start; padding:12px 14px}
+@media(max-width:1000px){.tlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tlist{grid-template-columns:1fr} .tools{top:var(--nav-h)} .tpills a{font-size:12px; padding:6px 11px} .tlist--chips{grid-template-columns:repeat(2,minmax(0,1fr))} .tsec{scroll-margin-top:calc(var(--nav-h) + 150px)}}
+.tools{position:static; backdrop-filter:none}
+.tsec{scroll-margin-top:calc(var(--nav-h) + 20px)}
+@media(max-width:640px){.tsec{scroll-margin-top:calc(var(--nav-h) + 16px)}}
