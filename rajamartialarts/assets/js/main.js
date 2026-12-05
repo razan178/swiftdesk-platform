@@ -47,6 +47,23 @@
     }
   });
 
+
+  /* hero video: phones and data-saver get the light file; wider screens switch to the HD file */
+  (function () {
+    var v = document.querySelector(".hero-cine__vid"); if (!v) return;
+    var c = navigator.connection || {}, small = window.matchMedia("(max-width: 800px)").matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
+    if (!small && v.getAttribute("data-hd")) {
+      var t = 0, hd = document.createElement("video");
+      hd.preload = "auto"; hd.muted = true; hd.src = v.getAttribute("data-hd");
+      hd.addEventListener("canplaythrough", function swap() {      // switch only once the HD file can play without stopping
+        hd.removeEventListener("canplaythrough", swap);
+        t = v.currentTime; v.src = hd.src; v.addEventListener("loadedmetadata", function s() { v.removeEventListener("loadedmetadata", s); try { v.currentTime = t % (v.duration || 1); } catch (e) {} v.play().catch(function () {}); });
+        v.load();
+      });
+    }
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  })();
+
   /* logo bubbles: hover (desktop) or tap (touch) the header logo -> bubbles pop out, each links to a federation site */
   (function () {
     var holder = document.getElementById("logo-bubbles"), logo = holder && holder.previousElementSibling;
