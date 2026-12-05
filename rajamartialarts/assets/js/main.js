@@ -152,7 +152,7 @@
     var dots = $(".term-dots", cat), count = $(".term-count", cat);
     function ph(el, file, art) {
       el.setAttribute("data-file", file);
-      if (art) el.setAttribute("data-art", art); // Japanese name shown as artwork until a photo is added
+      if (art && !file) el.setAttribute("data-art", art); else el.removeAttribute("data-art"); // Japanese name shown as artwork until a photo is added
       el.innerHTML = file ? '<img src="assets/img/' + file + '" alt="" loading="lazy">' : "";
       var img = el.firstChild;
       if (img) img.addEventListener("error", function () { img.remove(); });
