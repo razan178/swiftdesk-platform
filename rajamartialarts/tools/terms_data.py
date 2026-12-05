@@ -33,6 +33,14 @@ PHOTOS = {
     "Taikyoku Sono Ichi, Taikyoku Sono Ni, Taikyoku Sono San": "term/taikyoku-sono-ichi-taikyoku-sono-ni-taik.jpg",
     "Pinan Sono Ichi, Pinan Sono Ni, Pinan Sono San, Pinan Sono Yon, Pinan Sono Go": "term/pinan-sono-ichi-pinan-sono-ni-pinan-sono.jpg",
     "Yantsu": "term/yantsu.jpg",
+    # second batch: individual illustrative photos from the second Terminology Photos document
+    "Nekoashi Dachi": "term/nekoashi-dachi.jpg",
+    "Tsuruashi Dachi": "term/tsuruashi-dachi.jpg",
+    "Seiken Morote - Tsuki - Heiko - Tsuki": "term/seiken-morote-tsuki-heiko-tsuki.jpg",
+    "Kakato Age - Geri": "term/kakato-age-geri.jpg",
+    "Kansetsu - Geri": "term/kansetsu-geri.jpg",
+    "Mae - Keage": "term/mae-keage.jpg",
+    "Tsuki No Kata": "term/tsuki-no-kata.jpg",
 }
 VIDEOS = {}
 
