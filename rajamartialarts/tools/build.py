@@ -947,33 +947,27 @@ def belt_svg(c, dan=0, uid="b"):
 # TODO: confirm the requirements and timings used at your dojo (these are draft wording)
 BELTS = [("Belt 1", "White belt",  "#F4F2EE", "No Kyu",            "Start of the journey. Min. 48 training hours / 3 months. Ten stances, strikes, blocks, kicks and the first kata.", 0),
          ("Belt 2", "Orange belt", "#EE7A1E", "10th &amp; 9th Kyu", "48 hours / 3 months per kyu. Adds Kokutsu and Nekoashi Dachi and the Taikyoku kata.", 0),
-         ("Belt 3", "Blue belt",   "#1F5FC4", "8th &amp; 7th Kyu",  "48 hours / 3 months per kyu. Adds Tettsui, Nukite, Shotei, new blocks, Pinan and Sanchin kata.", 0),
-         ("Belt 4", "Yellow belt", "#F2C318", "6th &amp; 5th Kyu",  "48 hours / 3 months per kyu. Adds Koken, Haito, Juji Uke, Yantsu and Tsuki no Kata.", 0),
-         ("Belt 5", "Green belt",  "#1E8A44", "4th &amp; 3rd Kyu",  "96 hours / 6 months per kyu. Kumite footwork, Gekisai, Tekki and the Ura kata.", 0),
-         ("Belt 6", "Brown belt",  "#7A4A26", "2nd &amp; 1st Kyu",  "96 hours / 6 months per kyu. Tensho, Saifa, tameshiwari and goshin jitsu.", 0),
-         ("Belt 7", "Black belt",  "#151517", "1st Dan (Shodan)", "At least 1 year after Brown belt, age 15 or over. Seienchin, Garyu and Tekki Sono San.", 1),
-         ("Dan 2",  "Black belt",  "#151517", "2nd Dan (Nidan)",  "At least 2 years after 1st Dan, age 18 or over. Superior kata including Bassai.", 2),
-         ("Dan 3",  "Black belt",  "#151517", "3rd Dan (Sandan)", "At least 3 years after 2nd Dan, age 21 or over. Superior kata including Seipai.", 3)]
+         ("Belt 3", "Blue belt",   "#1F5FC4", "8th &amp; 7th Kyu",  "Light Blue (8th Kyu) and Blue (7th Kyu). Kiba Dachi, vertical and thrusting punches, hammer fists, first renraku. 20 push-ups, sit-ups and squats.", 0),
+         ("Belt 4", "Yellow belt", "#F2C318", "6th &amp; 5th Kyu",  "Light Yellow (6th Kyu) and Yellow (5th Kyu). Back fist, spearhand, elbows, palm heel, back kicks. 40 push-ups, sit-ups and squats.", 0),
+         ("Belt 5", "Green belt",  "#1E8A44", "4th &amp; 3rd Kyu",  "Light Green (4th Kyu) and Green (3rd Kyu). Knife-hand series, elbow strikes, heel kicks and Sanchin kata. 50 push-ups, sit-ups and squats.", 0),
+         ("Belt 6", "Brown belt",  "#7A4A26", "2nd &amp; 1st Kyu",  "2nd and 1st Kyu. Flat fist, dragon-head fist, jumping kicks, Gekisai Dai, Yantsu and Tsuki no Kata. 70 and 80 push-ups, sit-ups and squats.", 0),
+         ("Belt 7", "Black belt",  "#151517", "1st Dan (Shodan)", "Shodan. Double inner knife-hand, reverse heel kicks, Tensho, Saiha. 100 push-ups, sit-ups and squats. Wood break and full-contact fights.", 1),
+         ("Dan 2",  "Black belt",  "#151517", "2nd Dan (Nidan)",  "Nidan. Jumping kicks, spearhand strikes, Kanku Dai, Gekisai Sho. Minimum age 16.", 2),
+         ("Dan 3",  "Black belt",  "#151517", "3rd Dan (Sandan)", "At least 3 years after 2nd Dan. Superior kata including Seipai.", 3)]
 BELT_IDS = ["white", "orange", "blue", "yellow", "green", "brown", "dan1", "dan2", "dan3"]   # match assets/js/belt-syllabus.js
 belts_html = "".join(f'''<button type="button" class="belt-row belt-card rv" data-belt="{BELT_IDS[i]}" data-color="{c}" data-step="{k}" data-name="{n}" data-level="{t}" aria-label="Open the {n} ({t}) grading syllabus"><span class="belt-pic">{belt_svg(c, dan, i)}</span>
 <span class="belt-name"><small>{k}</small><b>{n}</b><span>{t}</span></span><span class="belt-desc">{d}</span><span class="belt-go" aria-hidden="true">View syllabus &rarr;</span></button>''' for i,(k,n,c,t,d,dan) in enumerate(BELTS))
 
-# At-a-glance table: figures copied from the dojo's grading syllabus document (see assets/js/belt-syllabus.js)
-GLANCE = [  # belt, colour, hours per kyu, push-ups, squats, handstand s, chin-ups, tobi geri, jiyu kumite, new kata
- ("White",  "#F4F2EE", "48 h / 3 mo", "20",  "20",  "20",  "3",  "own height",  "30 s",           "Taikyoku Sono Ichi, Sono Ni, Sokugi Taikyoku Sono Ichi"),
- ("Orange", "#EE7A1E", "48 h / 3 mo", "30",  "30",  "30",  "5",  "+10 cm",      "30 s",           "Taikyoku Sono San, Sokugi Taikyoku Sono Ni and San"),
- ("Blue",   "#1F5FC4", "48 h / 3 mo", "40",  "40",  "40",  "8",  "+15 cm",      "60 s",           "Pinan Sono Ichi, Pinan Sono Ni, Sanchin"),
- ("Yellow", "#F2C318", "48 h / 3 mo", "50",  "50",  "50",  "10", "+20 cm",      "60 s x 3",       "Pinan Sono San, Pinan Sono Yon, Yantsu, Tsuki no Kata"),
- ("Green",  "#1E8A44", "96 h / 6 mo", "60",  "60",  "60",  "12", "+30 cm",      "60 s x 5",       "Pinan Sono Go, Taikyoku Ura (Ichi, Ni, San), Gekisai Sono Ichi, Tekki Sono Ichi"),
- ("Brown",  "#7A4A26", "96 h / 6 mo", "100", "100", "90",  "15", "+30 cm, with Tobi Ushiro Geri", "60 s x 10", "Pinan Ura, Tensho, Saifa, Gekisai Sono Ni and San, Tekki Sono Ni"),
-]
-glance_rows = "".join(f'<tr><th scope="row"><i style="background:{c}"></i>{n}</th><td>{h}</td><td>{pu}</td><td>{sq}</td><td>{hs}</td><td>{ch}</td><td>{tg}</td><td>{jk}</td><td class="kt">{k}</td></tr>'
-                      for n, c, h, pu, sq, hs, ch, tg, jk, k in GLANCE)
-glance = f'''<section class="glance rv"><p class="eyebrow">At a glance</p><h2 class="h-md" style="margin:10px 0 6px">What each grading asks for</h2>
-<p class="glance__note">Figures are minimums for each kyu, taken from the dojo's grading syllabus. The syllabus is cumulative: everything from earlier belts is kept. Tap a belt above for its full syllabus.</p>
-<div class="glance__scroll"><table class="glance__t"><thead><tr><th>Belt</th><th>Hours / time (per kyu)</th><th>Push-ups</th><th>Jumping squats</th><th>Handstand (s)</th><th>Chin-ups</th><th>Tobi Geri</th><th>Jiyu Kumite</th><th>Kata (new)</th></tr></thead><tbody>{glance_rows}</tbody></table></div>
-<p class="glance__src">Source: Kyokushin Grading Syllabus, White Belt to 3rd Dan, based on Shihan Adnan Tarsha's published IKO Kyokushin Kaikan requirements. It is not a universal syllabus for every Kyokushin organisation. The instructor may set the exact Ido, Sanbon Kumite and Uke Kaeshi combinations. Fitness figures are examination benchmarks, not medical advice. Junior grades (age 12 and under) must be retested for the adult grade after age 13; adult Shodan from age 15. Please confirm local rules with the dojo.</p></section>'''
-
+# How grading works: copied from the International Karate Kyokushinkaikan grading pages (belt-syllabus.js has the techniques)
+glance = '''<section class="glance rv"><p class="eyebrow">How grading works</p><h2 class="h-md" style="margin:10px 0 12px">Gradings, juniors and age rules</h2>
+<ul class="how">
+<li><b>Gradings</b>Held at 3-month intervals. Fitness, stamina, techniques and knowledge of all aspects of Kyokushin karate are tested.</li>
+<li><b>Adults</b>Grade for a full kyu grade at each grading: techniques, kata and renraku.</li>
+<li><b>Juniors</b>Each full kyu grade is split across 2 gradings. The first is for techniques (a new coloured belt on passing), the second for the kata of that kyu (a stripe on the belt). When juniors reach 12 they follow the adult syllabus.</li>
+<li><b>Brown and black belts</b>Grade separately every 6 months. These gradings are longer and tougher, with a set number of full-contact fights at the end. Black belts also have a mandatory wood break.</li>
+<li><b>Age rules</b>No Dan (black belt) grading before age 14, or age 12 for students who have taken part in 2 or more junior knockdown competitions. 2nd Dan from age 16, 3rd Dan from age 18.</li>
+</ul>
+<p class="glance__src">Source for Blue, Yellow, Green, Brown and Black belts: International Karate Kyokushinkaikan, internationalkarate.co.uk/karate-grading. White, Orange and 3rd Dan follow the dojo's other syllabus document, so some figures (for example age rules for 3rd Dan) can differ between the two sources. Please confirm with your Shihan.</p></section>'''
 belt = f'''
 <section class="sec" style="padding-top:clamp(40px,6vw,72px)">
   <div class="wrap belt-layout belt-layout--full">
