@@ -38,12 +38,11 @@ window.RAJA = {
   // Logo bubbles: hover (or tap) the Raja's logo in the header and these bubbles pop out.
   // Each one opens a different federation's website in a new tab. Replace the placeholders:
   //   label = full name shown under the bubble, short = 2-4 letters inside it, url = the federation's website.
-  // img = the federation's logo (inside the bubble). A bubble with an empty url shows "link coming soon" and does nothing when clicked.
+  // big: true makes that bubble larger. img = the federation's logo (inside the bubble). A bubble with an empty url shows "link coming soon" and does nothing when clicked.
   // A relative url such as "index.html" opens inside this site; a full https:// link opens in a new tab.
   federations: [
-    { label: "North American Kyokushin Organization (N.A.K.O.)", short: "NAKO", img: "assets/img/fed/nako.webp", url: "" },
-    { label: "World So-Kyokushin Federation Pakistan", short: "WSF", img: "assets/img/fed/wsf-pakistan.webp", url: "" },
-    { label: "Raja's Martial Arts & Fitness Gym", short: "RMA", img: "assets/img/fed/rajas.webp", url: "index.html" }
+    { label: "World So-Kyokushin Federation Pakistan", short: "WSF", img: "assets/img/fed/wsf-pakistan.webp", url: "", big: true },
+    { label: "North American Kyokushin Organization (N.A.K.O.)", short: "NAKO", img: "assets/img/fed/nako.webp", url: "" }
   ],
 
   // Backend (Supabase project "rajas-martial-arts"). The publishable key is safe to
