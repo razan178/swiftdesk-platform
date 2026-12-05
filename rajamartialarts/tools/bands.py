@@ -26,15 +26,19 @@ def banner(root, rel, alt, title, text):
 def hero(root, arrow):
     rel = "assets/img/hero-kids-group.jpg"
     if not os.path.exists(os.path.join(root, rel)): return None
+    vid = ''
+    if os.path.exists(os.path.join(root, "assets/video/hero-bg.mp4")):
+        vid = '<video class="hero-cine__vid" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/hero-bg.mp4" type="video/mp4"></video>'
     return f'''<section class="hero-cine on-dark">
   <img class="hero-cine__bg" src="{rel}" alt="Children and instructors of Raja's Martial Arts with their trophies" fetchpriority="high">
+  {vid}
   <div class="hero-cine__shade"></div>
   <div class="wrap hero-cine__in">
     <p class="eyebrow">I.K.O So-Kyokushin · Fight · Discipline · Fitness</p>
     <h1>More than<br>just a <span class="red">martial art</span></h1>
     <p class="lede">Kyokushin Karate under Shihan Raja Khalid Mehmood Janjua — a renowned, verified instructor. Build strength, discipline and the confidence to carry yourself anywhere.</p>
     <div class="hero-cine__cta"><a class="btn btn--red" href="#trial">Start your journey {arrow}</a><a class="btn btn--line" href="instructors.html">Meet our instructors</a></div>
-    <p class="hero-cine__cap">Our young Kyokushin family · Bahria Town, Islamabad</p>
+    <p class="hero-cine__cap">Raja's Martial Arts &amp; Fitness Gym · Bahria Town, Islamabad</p>
   </div>
 </section>
 '''
