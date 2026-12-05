@@ -1389,3 +1389,8 @@ html{background-color:#fff; color:#141416}
 @media(prefers-reduced-motion:reduce){.lb{transition:opacity .2s; transform:none} .logo:hover + .logo-bubbles .lb, .logo-bubbles:hover .lb, .logo-bubbles.is-open .lb{animation:none}}
 @media(max-width:700px){.lb{width:56px} .lb__dot{width:52px; height:52px} .logo-bubbles{gap:10px; padding-left:2px; flex-wrap:wrap; max-width:calc(100vw - 20px)}}
 .lb__cap{max-width:none; white-space:nowrap; position:absolute; top:100%; margin-top:6px}
+
+.lb--img .lb__dot{background:#fff; box-shadow:0 10px 22px rgba(10,20,50,.3), 0 0 0 3px #fff, 0 0 0 4px rgba(10,20,50,.12)}
+.lb--img .lb__dot img{width:86%; height:86%; object-fit:contain; display:block}
+.lb__cap{left:50%; translate:-50% 0; white-space:normal; width:max-content; max-width:170px; line-height:1.3}
+.lb:first-child .lb__cap{left:0; translate:0 0; text-align:left}

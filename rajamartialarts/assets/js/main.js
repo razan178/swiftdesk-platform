@@ -53,14 +53,15 @@
     var list = C.federations || [];
     if (!holder || !logo || !list.length) return;
     list.forEach(function (f, i) {
-      var live = /^https?:\/\//i.test(f.url || "");
+      var ext = /^https?:\/\//i.test(f.url || ""), live = ext || !!f.url;
       var el = document.createElement(live ? "a" : "span");
-      el.className = "lb" + (live ? "" : " lb--soon"); el.style.setProperty("--i", i);
-      if (live) { el.href = f.url; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+      el.className = "lb" + (live ? "" : " lb--soon") + (f.img ? " lb--img" : ""); el.style.setProperty("--i", i);
+      if (live) { el.href = f.url; if (ext) { el.target = "_blank"; el.rel = "noopener noreferrer"; } }
       else { el.setAttribute("aria-disabled", "true"); }
       el.title = live ? f.label : f.label + " — link coming soon";
       el.innerHTML = '<i class="lb__dot"><b></b></i><span class="lb__cap"></span>';
-      el.querySelector("b").textContent = f.short || f.label.slice(0, 3);
+      if (f.img) { var im = document.createElement("img"); im.src = f.img; im.alt = f.label; im.width = 56; im.height = 56; el.querySelector(".lb__dot").replaceChildren(im); }
+      else el.querySelector("b").textContent = f.short || f.label.slice(0, 3);
       el.querySelector(".lb__cap").textContent = f.label;
       holder.appendChild(el);
     });
