@@ -897,44 +897,6 @@ def syl(img, title, tag, sub, mods):
     rows = "".join(f'<li><i>{k+1}</i><div><b>{a}</b><span>{b}</span></div><em>{c}</em></li>' for k,(a,b,c) in enumerate(mods))
     return f'''<div class="syl-row rv"><div class="syl-art">{ph(img,"",title)}<div class="syl-art__txt"><span class="tag">{tag}</span><h2>{title}</h2><p>{sub}</p><div><a class="btn btn--line btn--sm" href="index.html#trial">Start this course</a></div></div></div>
 <div><p class="mods__h">Modules</p><ul class="mods">{rows}</ul></div></div>'''
-syllabus = f'''
-<section class="hero hero--light">
-  <div class="wash" aria-hidden="true"></div>
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <p class="eyebrow">Course syllabus</p>
-      <h1 class="h-xl up">Your journey.<br><span class="red">Our syllabus.</span></h1>
-      <p class="lede">A clear, structured syllabus for every course — so you always know what you are learning now and what comes next.</p>
-      <div class="stats">
-        <div class="stat">{ic("book")}<b>4</b><span>Courses</span></div>
-        <div class="stat">{ic("chart")}<b>Step</b><span>by step<br>progress</span></div>
-        <div class="stat">{ic("user")}<b>Expert</b><span>instructors</span></div>
-        <div class="stat">{ic("medal")}<b>Real</b><span>results</span></div>
-      </div>
-    </div>
-    <div class="hero__art">
-      {ph("syllabus-hero.png","ph--cut","Student from behind, 極真会 on his gi")}
-      <div class="kanji" aria-hidden="true">極真会</div>
-      <p class="quote-hand">Train the body, master the mind.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--alt">
-  <div class="wrap">
-    {syl("syllabus-karate.jpg","Kyokushin Karate","Traditional karate","Discipline · Strength · Spirit",[("Kihon — basics","Stances, blocks, punches, kicks","Month 1–3"),("Kata","Taikyoku, Pinan and Sanchin forms","Month 3–6"),("Kumite","Controlled sparring and distance","Month 4+"),("Conditioning","Tameshiwari prep, body hardening","Ongoing"),("Japanese terminology","Commands, counting and etiquette","Ongoing")])}
-    {syl("syllabus-selfdefense.jpg","Self Defense","Practical skills","Awareness · Escape · Confidence",[("Awareness","Avoiding and de-escalating danger","Week 1–2"),("Escapes","Wrist grabs, chokes and holds","Week 2–6"),("Strikes","Simple, effective counters","Week 3–8"),("Ground defense","Getting up safely","Week 6–10"),("Scenarios","Pressure-tested drills","Week 8+")])}
-    {syl("syllabus-weightloss.jpg","Weight Loss","Fitness programme","Burn fat · Build stamina",[("Assessment","Weight, fitness test and goals","Week 1"),("Cardio conditioning","Pad work and skipping","Week 1–4"),("Strength circuits","Body-weight and kettlebell","Week 2–8"),("Nutrition basics","Simple, local meal guidance","Ongoing"),("Progress check","Re-test every 4 weeks","Monthly")])}
-    {syl("syllabus-mental.jpg","Mental Health","Mind &amp; focus","Calm · Resilience · Focus",[("Mokuso","Seated meditation and breathing","Week 1+"),("Stress release","Bag work and movement","Week 1–4"),("Focus drills","Concentration under pressure","Week 2–8"),("Goal setting","Small wins, tracked weekly","Ongoing"),("Community","Training with the dojo family","Ongoing")])}
-  </div>
-</section>
-
-{B_SYL}
-<section class="bar-cta">
-  <div class="wrap bar-cta__in"><h2>Build a stronger, healthier, more confident <span class="red">you.</span></h2><a class="btn btn--red" href="index.html#trial">Join now {ARROW}</a></div>
-</section>
-'''
-
 # =====================================================================  BELT TEST
 def belt_svg(c, dan=0, uid="b"):
     """Belt drawing. dan = number of gold bars on each tail (black belts only)."""
@@ -1099,6 +1061,86 @@ gallery_page = f'''
 </div></section>
 {GALLERY}
 '''
+# =====================================================================  SYLLABUS PAGE (International Karate Kyokushinkaikan grading syllabus)
+import json as _json
+def _syl_data():
+    t = open(os.path.join(OUT, "assets/js/belt-syllabus.js")).read()
+    a = t.index("belts: ") + len("belts: "); b_ = t.index("\n  };", a)
+    return _json.loads(t[a:b_])
+
+_SYL_BELTS = [("blue", "Blue belt", "#1F5FC4", 0, "Light Blue (8th Kyu) and Blue (7th Kyu)"),
+              ("yellow", "Yellow belt", "#F2C318", 0, "Light Yellow (6th Kyu) and Yellow (5th Kyu)"),
+              ("green", "Green belt", "#1E8A44", 0, "Light Green (4th Kyu) and Green (3rd Kyu)"),
+              ("brown", "Brown belt", "#7A4A26", 0, "2nd Kyu and 1st Kyu"),
+              ("dan1", "Black belt", "#151517", 1, "Shodan, 1st Dan"),
+              ("dan2", "Black belt", "#151517", 2, "Nidan, 2nd Dan")]
+_CAT_JP = {"Stances": "Dachi", "Hand Position": "Te", "Hand Positions": "Te", "Strikes": "Tsuki", "Blocks": "Uke", "Foot Position": "Ashi", "Foot Positions": "Ashi", "Kicks": "Geri", "Renraku": "Renraku", "Kata": "Kata"}
+
+def _syl_grade(g, open_):
+    n = sum(len(c["items"]) for c in g["groups"])
+    cats = ""
+    for c in g["groups"]:
+        wide = c["name"] in ("Renraku", "Kata")
+        lis = "".join(
+            '<li class="tq{p}">{pic}<span class="tq__t"><b>{jp}</b><small>{en}</small></span></li>'.format(
+                p=" tq--pic" if it["img"] else "",
+                pic=(f'<span class="tq__img"><img src="assets/img/{it["img"]}" alt="{html.escape(it["jp"])}" loading="lazy"></span>' if it["img"] else ""),
+                jp=html.escape(it["jp"]), en=html.escape(it["en"])) for it in c["items"])
+        jp = f'<span>{_CAT_JP[c["name"]]}</span>' if c["name"] in _CAT_JP else ""
+        cats += f'<section class="tcat"><h3>{html.escape(c["name"])}{jp}</h3><ul class="tq-grid{" tq-grid--wide" if wide else ""}">{lis}</ul></section>'
+    fit = f'<div class="tfit"><b>Fitness</b><span>{html.escape(g["fitness"])}</span></div>' if g["fitness"] else ""
+    note = f'<div class="tnote">{html.escape(g["note"])}</div>' if g["note"] else ""
+    return (f'<details class="sgrade"{" open" if open_ else ""}><summary><span class="sgrade__t"><b>{html.escape(g["label"])}</b><small>{html.escape(g["sub"])}</small></span>'
+            f'<span class="sgrade__n">{n} techniques</span><span class="sgrade__x" aria-hidden="true"></span></summary><div class="sgrade__body">{fit}{cats}{note}</div></details>')
+
+def _build_syllabus():
+    data = _syl_data()
+    pills = "".join(f'<a href="#s-{k}"><i style="background:{c}"></i>{n}{" " + ("1st Dan" if d == 1 else "2nd Dan") if d else ""}</a>' for k, n, c, d, sub in _SYL_BELTS)
+    secs = ""
+    for k, name, color, dan, sub in _SYL_BELTS:
+        grades = data[k]["grades"]
+        inner = "".join(_syl_grade(g, i == 0) for i, g in enumerate(grades))
+        secs += (f'<section class="sbelt" id="s-{k}" style="--belt:{color}"><div class="wrap"><header class="sbelt__head rv"><div class="sbelt__pic">{belt_svg(color, dan, "s" + k)}</div>'
+                 f'<div><p class="eyebrow">Grading syllabus</p><h2>{name}</h2><p class="sbelt__sub">{sub}</p></div></header><div class="sbelt__body">{inner}</div></div></section>')
+    how = """<section class="sec"><div class="wrap"><div class="sec-head sec-head--c rv"><p class="eyebrow eyebrow--c">How grading works</p><h2 class="h-lg">Gradings, juniors &amp; <span class="red">age rules</span></h2></div>
+<div class="show">
+<article class="show__c rv"><span class="show__n">1</span><h3>Gradings</h3><p>Held at 3-month intervals. Fitness, stamina, techniques and knowledge of all aspects of Kyokushin karate are tested.</p></article>
+<article class="show__c rv"><span class="show__n">2</span><h3>Adults</h3><p>Grade for a full kyu grade at each grading: techniques, kata and renraku.</p></article>
+<article class="show__c rv"><span class="show__n">3</span><h3>Juniors</h3><p>Each full kyu grade is split across 2 gradings. The first is for techniques (a new coloured belt on passing), the second for the kata of that kyu (a stripe on the belt). At age 12 juniors follow the adult syllabus.</p></article>
+<article class="show__c rv"><span class="show__n">4</span><h3>Brown &amp; black belts</h3><p>Grade separately every 6 months. Longer and tougher gradings with a set number of full-contact fights at the end. Black belts also have a mandatory wood break.</p></article>
+<article class="show__c rv"><span class="show__n">5</span><h3>Age rules</h3><p>No Dan (black belt) grading before age 14, or age 12 for students who have taken part in 2 or more junior knockdown competitions. 2nd Dan from age 16, 3rd Dan from age 18.</p></article>
+</div></div></section>"""
+    return f"""
+<section class="hero hero--light sylhero">
+  <div class="wash" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Grading syllabus</p>
+      <h1 class="h-xl up">Your journey.<br><span class="red">Our syllabus.</span></h1>
+      <p class="lede">Every technique, kata, renraku and fitness target for Blue belt up to 2nd Dan black belt, belt by belt, with photographs of each technique.</p>
+      <div class="stats">
+        <div class="stat">{ic("book")}<b>10</b><span>Grades</span></div>
+        <div class="stat">{ic("chart")}<b>3</b><span>months between<br>gradings</span></div>
+        <div class="stat">{ic("medal")}<b>5</b><span>belt levels</span></div>
+      </div>
+    </div>
+    <div class="hero__art">
+      {ph("syllabus-hero.png","ph--cut","Student from behind, 極真会 on his gi")}
+      <p class="quote-hand">Train the body, master the mind.</p>
+    </div>
+  </div>
+</section>
+{how}
+<nav class="spills" aria-label="Belts"><div class="wrap">{pills}</div></nav>
+{secs}
+<section class="sec"><div class="wrap"><div class="card swhite rv"><div><p class="eyebrow">White and Orange belt</p><h3 style="margin:8px 0 6px">Looking for the first belts?</h3><p style="margin:0">The White and Orange belt syllabus is on the Belt Test page. Tap the belt to open it.</p></div><a class="btn btn--red" href="belt-test.html">Open Belt Test {ARROW}</a></div>
+<p class="syl-src rv">Source: International Karate Kyokushinkaikan grading syllabus (internationalkarate.co.uk/karate-grading), compiled for the dojo. Photographs belong to their original owners. Brown and black belt pages have no technique photographs. Please confirm the current requirements with your Shihan before a grading.</p></div></section>
+<section class="bar-cta">
+  <div class="wrap bar-cta__in"><h2>Build a stronger, healthier, more confident <span class="red">you.</span></h2><a class="btn btn--red" href="index.html#trial">Join now {ARROW}</a></div>
+</section>
+"""
+syllabus = _build_syllabus()
+
 PAGES = [
  ("index.html","Raja's Martial Arts — More Than Just a Martial Art | Kyokushin Karate","Kyokushin Karate, self defense and fitness under Shihan Raja Khalid Mehmood Janjua. Book a free trial class.",home,False),
  ("biography.html","Shihan Raja Khalid Mehmood Janjua — Biography | Raja's Martial Arts","The story of Shihan Raja Khalid Mehmood Janjua, founder of Raja's Martial Arts — a life built on Kyokushin discipline.",bio,True),
