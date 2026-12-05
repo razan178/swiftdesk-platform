@@ -42,7 +42,7 @@ window.RAJA = {
   // A relative url such as "index.html" opens inside this site; a full https:// link opens in a new tab.
   federations: [
     { label: "World So-Kyokushin Federation Pakistan", short: "WSF", img: "assets/img/fed/wsf-pakistan.webp", url: "", big: true, fill: true },
-    { label: "North American Kyokushin Organization (N.A.K.O.)", short: "NAKO", img: "assets/img/fed/nako.webp", url: "" }
+    { label: "North American Kyokushin Organization (N.A.K.O.)", short: "NAKO", img: "assets/img/fed/nako.webp", url: "", big: true, fill: true }
   ],
 
   // Backend (Supabase project "rajas-martial-arts"). The publishable key is safe to
