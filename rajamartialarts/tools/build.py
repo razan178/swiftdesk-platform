@@ -1008,7 +1008,7 @@ def _term_slider(sid, title, sub, items):
     if sid not in ("directions", "numbers"):          # the source tables read in two columns: show the left column, then the right
         items = items[0::2] + items[1::2]
     for en, jp in items:
-        photo = _td.PHOTOS.get(jp)
+        photo = _td.SEC_PHOTOS.get((sid, jp)) or _td.PHOTOS.get(jp)
         f = photo if photo and _os.path.exists(_os.path.join(OUT, "assets/img", photo)) else ""
         # slider data: (picture, Japanese name, English meaning, extra text)
         rows.append((f, html.escape(jp), html.escape(en), ""))
