@@ -1128,7 +1128,7 @@ def _build_syllabus():
       </div>
     </div>
     <div class="hero__art">
-      {ph("syllabus-hero.png","ph--cut","Student from behind, 極真会 on his gi")}
+      <figure class="instr-photo syl-photo"><img src="assets/img/kamran/k1.jpg" width="1400" height="1050" alt="Sensei in a wide horse stance" fetchpriority="high"></figure>
       <p class="quote-hand">Train the body, master the mind.</p>
     </div>
   </div>
