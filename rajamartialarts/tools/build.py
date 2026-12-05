@@ -94,6 +94,7 @@ def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
 <header class="hdr">
   <div class="wrap hdr__in">
     <a class="logo" href="index.html" aria-label="Raja's Martial Arts — home">{LOGO}</a>
+    <div class="logo-bubbles" id="logo-bubbles" role="group" aria-label="Federations" hidden></div>
     <nav class="menu" aria-label="Main">{links}</nav>
     <div class="hdr__ctas"><a class="btn btn--red btn--sm hdr__cta hdr__pay" href="pay.html">Pay Fees</a><a class="btn btn--red btn--sm hdr__cta" href="index.html#trial">Book Free Trial</a></div>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>

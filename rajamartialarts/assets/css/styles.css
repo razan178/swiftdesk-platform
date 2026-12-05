@@ -1363,3 +1363,29 @@ html{background-color:#fff; color:#141416}
 .syl-photo{width:min(100%,520px); align-self:center}
 .syl-photo img{aspect-ratio:4/3; object-fit:cover}
 .sylhero .hero__art .quote-hand{position:static; margin:14px 0 0; max-width:none}
+
+
+/* ===== Logo bubbles ===== */
+.hdr__in{position:relative}
+.logo-bubbles{position:absolute; left:0; top:calc(100% - 6px); z-index:90; display:flex; gap:14px; padding:18px 18px 10px 4px; pointer-events:none}
+.logo-bubbles[hidden]{display:none}
+.lb{position:relative; display:flex; flex-direction:column; align-items:center; gap:7px; width:66px; text-decoration:none; opacity:0; transform:translateY(-16px) scale(.3); transform-origin:50% 0;
+  transition:opacity .28s ease, transform .5s cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--i) * 70ms)}
+.lb__dot{position:relative; width:62px; height:62px; border-radius:50%; display:grid; place-items:center; color:#fff; font-style:normal;
+  background:radial-gradient(circle at 32% 26%, rgba(255,255,255,.75) 0 9%, rgba(255,255,255,0) 22%), radial-gradient(circle at 50% 55%, var(--bb,#e01e26), var(--bb2,#8f0f16));
+  box-shadow:0 10px 22px rgba(10,20,50,.3), inset 0 -6px 10px rgba(0,0,0,.25), inset 0 2px 4px rgba(255,255,255,.35)}
+.lb__dot b{font:800 15px/1 var(--f-sans); letter-spacing:.04em; text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.lb:nth-child(4n+2) .lb__dot{--bb:#1f5fc4; --bb2:#0b2a5b}
+.lb:nth-child(4n+3) .lb__dot{--bb:#e2b93b; --bb2:#8a6a10}
+.lb:nth-child(4n+4) .lb__dot{--bb:#2a2a2e; --bb2:#0c0c0e}
+.lb__cap{max-width:92px; padding:4px 9px; border-radius:999px; background:rgba(12,12,14,.9); color:#fff; font:600 11px/1.25 var(--f-body); text-align:center; opacity:0; transform:translateY(-4px); transition:opacity .2s, transform .2s}
+.lb:hover .lb__cap, .lb:focus-visible .lb__cap{opacity:1; transform:none}
+.lb--soon{cursor:default}
+.lb--soon .lb__dot{filter:saturate(.7)}
+.logo:hover + .logo-bubbles, .logo:focus-visible + .logo-bubbles, .logo-bubbles:hover, .logo-bubbles:focus-within, .logo-bubbles.is-open{pointer-events:auto}
+.logo:hover + .logo-bubbles .lb, .logo:focus-visible + .logo-bubbles .lb, .logo-bubbles:hover .lb, .logo-bubbles:focus-within .lb, .logo-bubbles.is-open .lb{opacity:1; transform:none; animation:lbFloat 3.4s ease-in-out infinite; animation-delay:calc(var(--i) * 260ms + .6s)}
+.lb:hover .lb__dot{transform:scale(1.12); transition:transform .2s}
+@keyframes lbFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){.lb{transition:opacity .2s; transform:none} .logo:hover + .logo-bubbles .lb, .logo-bubbles:hover .lb, .logo-bubbles.is-open .lb{animation:none}}
+@media(max-width:700px){.lb{width:56px} .lb__dot{width:52px; height:52px} .logo-bubbles{gap:10px; padding-left:2px; flex-wrap:wrap; max-width:calc(100vw - 20px)}}
+.lb__cap{max-width:none; white-space:nowrap; position:absolute; top:100%; margin-top:6px}

@@ -35,6 +35,17 @@ window.RAJA = {
     { label: "@kyokushin_family007", url: "https://www.instagram.com/kyokushin_family007/" }
   ],
 
+  // Logo bubbles: hover (or tap) the Raja's logo in the header and these bubbles pop out.
+  // Each one opens a different federation's website in a new tab. Replace the placeholders:
+  //   label = full name shown under the bubble, short = 2-4 letters inside it, url = the federation's website.
+  // A bubble with an empty url shows "link coming soon" and does nothing when clicked.
+  federations: [
+    { label: "Federation 1", short: "F1", url: "" },
+    { label: "Federation 2", short: "F2", url: "" },
+    { label: "Federation 3", short: "F3", url: "" },
+    { label: "Federation 4", short: "F4", url: "" }
+  ],
+
   // Backend (Supabase project "rajas-martial-arts"). The publishable key is safe to
   // ship in the browser: database rules only let visitors ADD a trial booking —
   // they can't read or change anything. Admin panel: admin.html
