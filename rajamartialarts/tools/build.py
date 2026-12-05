@@ -62,7 +62,7 @@ def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
     if fname == 'belt-test.html': PAYJS = '<script src="assets/js/belt-syllabus.js" defer></script><script src="assets/js/belts.js" defer></script>'
     cur = cur or fname
     AC = ' aria-current="page"'
-    ACH = [("national", "National Achievements"), ("international", "International Achievements"), ("local", "Local Achievements")]
+    ACH = [("national", "National Achievements"), ("international", "International Achievements")]
     def _item(h, t, drawer=False):
         cur_attr = AC if h == cur else ""
         if h != "achievements.html": return f'<a href="{h}"{cur_attr}>{t}</a>'
@@ -1161,9 +1161,6 @@ ACH_DATA = {
    [("instructor-aneeb-butt.jpg", "Sensei Aneeb Butt", "Twice national championship achiever", "instructor-aneeb-butt.html")]),
  "international": ("International Achievements", "Medals and titles won abroad and at international events.",
    [("instructor-sensei-11.jpg", "Sensei Muhammad Kamran Yaseen", "International silver medalist", "instructor-sensei-11.html")]),
- "local": ("Local Achievements", "Provincial and local championships.",
-   [("instructor-aneeb-butt.jpg", "Sensei Aneeb Butt", "Punjab championship achiever", "instructor-aneeb-butt.html"),
-    ("instructor-aneeb-butt.jpg", "Sensei Aneeb Butt", "Trophy presented at the All Punjab Open So Kyokushin Karate Championship, Chakwal, 22 November 2026", "instructor-aneeb-butt.html")]),
 }
 def _ach_section(key):
     title, lede, items = ACH_DATA[key]
@@ -1174,10 +1171,10 @@ achievements = f'''
 <section class="legal-hero"><div class="wrap">
   <p class="eyebrow">Our pride</p>
   <h1>Our <span class="red">achievements</span></h1>
-  <p class="lede">The medals, titles and championships won by the students and instructors of Raja's Martial Arts, at local, national and international level.</p>
-  <p class="ach-nav"><a class="btn btn--line btn--sm" href="#national">National</a><a class="btn btn--line btn--sm" href="#international">International</a><a class="btn btn--line btn--sm" href="#local">Local</a></p>
+  <p class="lede">The medals, titles and championships won by the students and instructors of Raja's Martial Arts, at national and international level.</p>
+  <p class="ach-nav"><a class="btn btn--line btn--sm" href="#national">National</a><a class="btn btn--line btn--sm" href="#international">International</a></p>
 </div></section>
-{_ach_section("national")}{_ach_section("international")}{_ach_section("local")}
+{_ach_section("national")}{_ach_section("international")}
 <section class="bar-cta"><div class="wrap bar-cta__in"><h2>Train with champions. Build your <span class="red">own story.</span></h2><a class="btn btn--red" href="index.html#trial">Book a free trial {ARROW}</a></div></section>
 '''
 
@@ -1190,7 +1187,7 @@ PAGES = [
  ("belt-test.html","Belt Test — From White Belt to Black Belt | Raja's Martial Arts","Kyokushin belt ranks, grading requirements and timings at Raja's Martial Arts.",belt,False),
  ("pay.html","Pay Your Fees | Raja's Martial Arts","Pay Raja's Martial Arts fees online by Easypaisa, JazzCash or bank transfer.",pay,False),
  ("gallery.html","Gallery — Life at the Dojo | Raja's Martial Arts","Photos of kids training, medalists, belt tests, tournaments, instructors and students at Raja's Martial Arts, Islamabad.",gallery_page,False),
- ("achievements.html","Achievements | Raja's Martial Arts","National, international and local achievements of the students and instructors of Raja's Martial Arts & Fitness Gym, Islamabad.",achievements,False),
+ ("achievements.html","Achievements | Raja's Martial Arts","National and international achievements of the students and instructors of Raja's Martial Arts & Fitness Gym, Islamabad.",achievements,False),
  ("privacy.html","Privacy Policy | Raja's Martial Arts","How Raja's Martial Arts & Fitness Gym collects, uses and protects personal information.",_pv,False),
  ("terms.html","Terms & Conditions | Raja's Martial Arts","Admission, fees, safety and conduct rules for students of Raja's Martial Arts & Fitness Gym.",_tm,False),
  ("refund-policy.html","Refund & Cancellation Policy | Raja's Martial Arts","When fees can be refunded and how to cancel your membership at Raja's Martial Arts.",_rf,False),
