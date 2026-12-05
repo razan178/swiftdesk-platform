@@ -1438,3 +1438,7 @@ a.acard:hover{transform:translateY(-5px); box-shadow:0 18px 40px rgba(10,25,60,.
 .hero-cine__bg{z-index:0}
 .hero-cine__shade{z-index:1}
 @media(prefers-reduced-motion:reduce){.hero-cine__vid{display:none}}
+
+/* playlist: stacked videos cross-fade, the photo shows through until the first frame is ready */
+.hero-cine__vid{opacity:0; transition:opacity .9s ease; object-position:50% 42%}
+.hero-cine__vid.is-on{opacity:1}

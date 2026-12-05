@@ -48,20 +48,45 @@
   });
 
 
-  /* hero video: phones and data-saver get the light file; wider screens switch to the HD file */
+  /* hero videos: play the list in config.js one after another (1 -> 2 -> 3 -> 1).
+     Only the first file loads at page load; the next one starts loading shortly before the current one ends. */
   (function () {
-    var v = document.querySelector(".hero-cine__vid"); if (!v) return;
-    var c = navigator.connection || {}, small = window.matchMedia("(max-width: 800px)").matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
-    if (!small && v.getAttribute("data-hd")) {
-      var t = 0, hd = document.createElement("video");
-      hd.preload = "auto"; hd.muted = true; hd.src = v.getAttribute("data-hd");
-      hd.addEventListener("canplaythrough", function swap() {      // switch only once the HD file can play without stopping
-        hd.removeEventListener("canplaythrough", swap);
-        t = v.currentTime; v.src = hd.src; v.addEventListener("loadedmetadata", function s() { v.removeEventListener("loadedmetadata", s); try { v.currentTime = t % (v.duration || 1); } catch (e) {} v.play().catch(function () {}); });
-        v.load();
-      });
+    var list = (C.heroVideos || []).filter(Boolean);
+    var vs = $$(".hero-cine__vid"); if (!list.length || vs.length < 2) return;
+    var conn = navigator.connection || {};
+    if (conn.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // data saver / reduced motion: keep the photo
+    var AHEAD = 20;                       // seconds before the end when the next file starts loading
+    var cur = 0, front = vs[0], back = vs[1], armed = false, dead = 0;
+    function url(i) { return list[(i + list.length) % list.length]; }
+    function load(v, i) { v.preload = "auto"; v.src = url(i); v.load(); }
+    function show() { front.classList.add("is-on"); back.classList.remove("is-on"); }
+    function startFront() { var p = front.play(); if (p && p.catch) p.catch(function () {}); }
+    function advance() {
+      armed = false; cur = (cur + 1) % list.length;
+      var t = front; front = back; back = t;
+      show(); startFront();
+      setTimeout(function () { back.pause(); back.removeAttribute("src"); back.load(); }, 1200);   // free the finished file
     }
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    function bad(v) {                    // a file that fails to load is skipped, never a blank hero
+      if (++dead >= list.length * 2) return;
+      if (v === front) { cur = (cur + 1) % list.length; load(front, cur); startFront(); armed = false; }
+      else { armed = false; back.removeAttribute("src"); }
+    }
+    vs.forEach(function (v) {
+      v.addEventListener("error", function () { if (v.getAttribute("src")) bad(v); });
+      v.addEventListener("ended", function () {
+        if (v !== front) return;
+        if (list.length === 1) { v.currentTime = 0; startFront(); return; }
+        if (back.getAttribute("src") && back.readyState >= 2) advance();
+        else { load(back, cur + 1); back.addEventListener("canplay", function w() { back.removeEventListener("canplay", w); advance(); }); }
+      });
+      v.addEventListener("timeupdate", function () {
+        if (v !== front || armed || list.length < 2 || !v.duration) return;
+        if (v.duration - v.currentTime <= AHEAD) { armed = true; load(back, cur + 1); }
+      });
+    });
+    load(front, 0); front.addEventListener("loadeddata", show, { once: true }); startFront();
+    if (list.length > 1 && !front.duration) front.addEventListener("loadedmetadata", function () { if (front.duration <= AHEAD) { armed = true; load(back, 1); } }, { once: true });
   })();
 
   /* logo bubbles: hover (desktop) or tap (touch) the header logo -> bubbles pop out, each links to a federation site */

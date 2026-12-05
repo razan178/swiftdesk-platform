@@ -35,6 +35,15 @@ window.RAJA = {
     { label: "@kyokushin_family007", url: "https://www.instagram.com/kyokushin_family007/" }
   ],
 
+  // Hero background videos, played one after another and then looped (1 -> 2 -> 3 -> 1).
+  // They are hosted in the public Supabase Storage bucket "hero-videos" (not in this repo).
+  // Edit this list to change, add or reorder videos; an empty list leaves the hero photo only.
+  heroVideos: [
+    "https://nouqkqqwmnvdthujxauo.supabase.co/storage/v1/object/public/hero-videos/hero-1.mp4",
+    "https://nouqkqqwmnvdthujxauo.supabase.co/storage/v1/object/public/hero-videos/hero-2.mp4",
+    "https://nouqkqqwmnvdthujxauo.supabase.co/storage/v1/object/public/hero-videos/hero-3.mp4"
+  ],
+
   // Logo bubbles: hover (or tap) the Raja's logo in the header and these bubbles pop out.
   // Each one opens a different federation's website in a new tab. Replace the placeholders:
   //   label = full name shown under the bubble, short = 2-4 letters inside it, url = the federation's website.

@@ -26,9 +26,9 @@ def banner(root, rel, alt, title, text):
 def hero(root, arrow):
     rel = "assets/img/hero-kids-group.jpg"
     if not os.path.exists(os.path.join(root, rel)): return None
-    vid = ''
-    if os.path.exists(os.path.join(root, "assets/video/hero-bg-sm.mp4")):
-        vid = '<video class="hero-cine__vid" data-hd="assets/video/hero-bg-hd.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/hero-bg-sm.mp4" type="video/mp4"></video>'
+    poster = "assets/img/hero-kids-group.jpg"
+    vid = (f'<video class="hero-cine__vid is-on" data-slot="a" muted playsinline preload="none" poster="{poster}" aria-hidden="true" tabindex="-1"></video>'
+           f'<video class="hero-cine__vid" data-slot="b" muted playsinline preload="none" poster="{poster}" aria-hidden="true" tabindex="-1"></video>')
     return f'''<section class="hero-cine on-dark">
   <img class="hero-cine__bg" src="{rel}" alt="Children and instructors of Raja's Martial Arts with their trophies" fetchpriority="high">
   {vid}
