@@ -38,10 +38,10 @@ window.RAJA = {
   // Logo bubbles: hover (or tap) the Raja's logo in the header and these bubbles pop out.
   // Each one opens a different federation's website in a new tab. Replace the placeholders:
   //   label = full name shown under the bubble, short = 2-4 letters inside it, url = the federation's website.
-  // big: true makes that bubble larger. img = the federation's logo (inside the bubble). A bubble with an empty url shows "link coming soon" and does nothing when clicked.
+  // big: true makes that bubble larger; fill: true lets a round logo fill the whole bubble. img = the federation's logo (inside the bubble). A bubble with an empty url shows "link coming soon" and does nothing when clicked.
   // A relative url such as "index.html" opens inside this site; a full https:// link opens in a new tab.
   federations: [
-    { label: "World So-Kyokushin Federation Pakistan", short: "WSF", img: "assets/img/fed/wsf-pakistan.webp", url: "", big: true },
+    { label: "World So-Kyokushin Federation Pakistan", short: "WSF", img: "assets/img/fed/wsf-pakistan.webp", url: "", big: true, fill: true },
     { label: "North American Kyokushin Organization (N.A.K.O.)", short: "NAKO", img: "assets/img/fed/nako.webp", url: "" }
   ],
 

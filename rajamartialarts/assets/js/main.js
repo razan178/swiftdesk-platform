@@ -55,7 +55,7 @@
     list.forEach(function (f, i) {
       var ext = /^https?:\/\//i.test(f.url || ""), live = ext || !!f.url;
       var el = document.createElement(live ? "a" : "span");
-      el.className = "lb" + (live ? "" : " lb--soon") + (f.img ? " lb--img" : "") + (f.big ? " lb--big" : ""); el.style.setProperty("--i", i);
+      el.className = "lb" + (live ? "" : " lb--soon") + (f.img ? " lb--img" : "") + (f.big ? " lb--big" : "") + (f.fill ? " lb--fill" : ""); el.style.setProperty("--i", i);
       if (live) { el.href = f.url; if (ext) { el.target = "_blank"; el.rel = "noopener noreferrer"; } }
       else { el.setAttribute("aria-disabled", "true"); }
       el.title = live ? f.label : f.label + " — link coming soon";
