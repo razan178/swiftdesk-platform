@@ -72,6 +72,9 @@ def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0C0C0E">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">

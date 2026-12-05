@@ -1351,3 +1351,11 @@ html.belt-open{overflow:hidden}
 
 .term-main img{object-fit:contain!important; background:#efede7}
 .term-main.ph{background:#efede7}
+
+
+/* Always render the light theme: phones/browsers with "force dark" must not turn dark text black-on-black */
+:root{color-scheme:only light}
+html{background-color:#fff; color:#141416}
+@media (prefers-color-scheme: dark){ html{background-color:#fff} }
+/* headings that sit on a dark band are always white, headings on light bands always dark */
+.on-dark h1,.on-dark h2,.on-dark h3,.on-dark .term-cat__head h2{color:#fff}
