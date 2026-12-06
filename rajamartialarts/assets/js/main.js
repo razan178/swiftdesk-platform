@@ -117,6 +117,22 @@
       document.addEventListener("click", function (e) { if (!holder.contains(e.target) && !logo.contains(e.target)) close(); });
     }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    /* the bubbles also pop out on their own: once shortly after the page opens (stay about 3 s), then every 1-2 minutes */
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var STAY = 3000, timer = null;
+      function peek() {
+        if (document.hidden) return schedule();                              // not while the tab is in the background
+        holder.classList.add("is-peek");
+        timer = setTimeout(function () {
+          if (holder.matches(":hover") || logo.matches(":hover") || holder.classList.contains("is-open")) return peekAgainSoon();   // visitor is using them: leave them open
+          holder.classList.remove("is-peek"); schedule();
+        }, STAY);
+      }
+      function peekAgainSoon() { timer = setTimeout(function () { holder.classList.remove("is-peek"); schedule(); }, 1500); }
+      function schedule() { clearTimeout(timer); timer = setTimeout(peek, 60000 + Math.random() * 60000); }   // 60-120 s
+      timer = setTimeout(peek, 1200);                                       // first pop-out right after the page opens
+    }
   })();
 
   $$("[data-social]").forEach(function (a) {
