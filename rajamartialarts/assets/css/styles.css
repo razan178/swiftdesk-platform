@@ -1496,3 +1496,19 @@ a.cinst:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,25,60,.
 
 .cpin__hit{fill:transparent}
 @media(max-width:700px){.cpin__t{font-size:30px; stroke-width:6px} .cpin__dot{r:13px} .cpin__core{r:5px} .cpin__pulse{r:13px}}
+
+/* photo markers: instructor faces on the map, a thin line to the real spot */
+.cpin__lead{stroke:var(--red); stroke-width:2; stroke-dasharray:4 3}
+.cpin__spot{fill:var(--red); stroke:#fff; stroke-width:2.5}
+.cpin__ring{fill:none; stroke:#fff; stroke-width:4; transition:stroke .2s}
+.cpin__in{transform-box:fill-box; transform-origin:center; transition:transform .28s cubic-bezier(.34,1.56,.64,1); filter:drop-shadow(0 6px 8px rgba(10,25,60,.35))}
+.cpin:hover .cpin__in, .cpin:focus-visible .cpin__in{transform:scale(1.4)}
+.cpin.is-on .cpin__in{transform:scale(1.18)}
+.cpin.is-on:hover .cpin__in{transform:scale(1.4)}
+.cpin:hover .cpin__ring, .cpin:focus-visible .cpin__ring{stroke:var(--red)}
+.cpin.is-on .cpin__ring{stroke:var(--navy,#0b2a5b)}
+.cpin__q{font:800 30px/1 var(--f-sans); fill:#9a9aa2}
+.cpin__t{font:700 17px/1 var(--f-sans); fill:var(--ink); paint-order:stroke; stroke:#fff; stroke-width:5px; stroke-linejoin:round}
+.cpin__dot,.cpin__core{display:none}
+@media(max-width:700px){.cpin__t{font-size:26px; stroke-width:7px} .cpin__lead{stroke-width:3}}
+@media(prefers-reduced-motion:reduce){.cpin__in{transition:none}}

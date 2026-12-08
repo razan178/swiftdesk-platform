@@ -10,12 +10,12 @@ import json, os, html, math
 
 CLUBS = [
     dict(id="islamabad", city="Islamabad", name="Raja's Martial Arts & Fitness Gym", lat=33.6844, lon=73.0479,
-         address="Civic Center, Bahria Town, Islamabad", instructor="shihan-raja", label_side="right",
+         address="Civic Center, Bahria Town, Islamabad", instructor="shihan-raja", label_side="right", off=(48, -50),
          note="Our main dojo, led by the founder.", maps_query="Raja Martial Arts Civic Center Bahria Town Islamabad"),
     dict(id="lahore", city="Lahore", name="Lahore Club", lat=31.5204, lon=74.3587,
-         address=None, instructor=None, label_side="right", note="Club details will be added soon.", maps_query=None),
+         address=None, instructor="sensei-11", label_side="right", note="Club details will be added soon.", maps_query=None, off=(52, 14)),
     dict(id="chakwal", city="Chakwal", name="Chakwal Club", lat=32.9328, lon=72.8630,
-         address=None, instructor=None, label_side="left", note="Club details will be added soon.", maps_query=None),
+         address=None, instructor="aneeb-butt", label_side="left", note="Club details will be added soon.", maps_query=None, off=(-62, 8)),
 ]
 
 LON0, LAT1, LAT_MID, K = 60.5, 37.6, 30.0, 44.0     # map frame: west edge, north edge, latitude used for the horizontal squeeze, pixels per degree
@@ -50,10 +50,15 @@ def build(here, instructors, prof_url, arrow, ph):
         x, y = _xy(c["lon"], c["lat"])
         data.append(dict(id=c["id"], city=c["city"], name=c["name"], address=c["address"], note=c["note"], maps=c["maps_query"],
                          instructor=(dict(name=html.unescape(ins["name"]), role=html.unescape(ins["role"]), img="assets/img/" + ins["img"], url=prof_url(ins)) if ins else None)))
-        side = c["label_side"]; tx = 16 if side == "right" else -16; anchor = "start" if side == "right" else "end"
-        pins.append(f'<g class="cpin" data-club="{c["id"]}" transform="translate({x:.1f} {y:.1f})" tabindex="0" role="button" aria-label="{html.escape(c["city"])} club: show details">'
-                    f'<circle class="cpin__hit" r="24"/><circle class="cpin__pulse" r="10"/><circle class="cpin__dot" r="9"/><circle class="cpin__core" r="3.4"/>'
-                    f'<text class="cpin__t" x="{tx}" y="5" text-anchor="{anchor}">{html.escape(c["city"])}</text></g>')
+        ox, oy = c.get("off", (40, -40)); R = 30
+        img = ("assets/img/" + ins["img"]) if ins else None
+        face = (f'<clipPath id="cp-{c["id"]}"><circle r="{R}"/></clipPath><image href="{img}" x="{-R}" y="{-R}" width="{2*R}" height="{2*R}" preserveAspectRatio="xMidYMin slice" clip-path="url(#cp-{c["id"]})"/>'
+                if img else f'<circle r="{R}" fill="#e9e5db"/><text class="cpin__q" y="9" text-anchor="middle">?</text>')
+        pins.append(f'<g class="cpin" data-club="{c["id"]}" tabindex="0" role="button" aria-label="{html.escape(c["city"])} club: show details">'
+                    f'<circle class="cpin__pulse" cx="{x:.1f}" cy="{y:.1f}" r="9"/><line class="cpin__lead" x1="{x:.1f}" y1="{y:.1f}" x2="{x+ox:.1f}" y2="{y+oy:.1f}"/>'
+                    f'<circle class="cpin__spot" cx="{x:.1f}" cy="{y:.1f}" r="5.5"/>'
+                    f'<g transform="translate({x+ox:.1f} {y+oy:.1f})"><circle class="cpin__hit" r="{R+10}"/><g class="cpin__in">{face}<circle class="cpin__ring" r="{R}"/></g>'
+                    f'<text class="cpin__t" y="{R+24}" text-anchor="middle">{html.escape(c["city"])}</text></g></g>')
         who = (f'<span class="ccard__who"><img src="assets/img/{ins["img"]}" alt="" loading="lazy"><span>{ins["name"]}<small>{ins["role"]}</small></span></span>' if ins
                else '<span class="ccard__who ccard__who--soon"><span>Instructor details coming soon</span></span>')
         cards.append(f'<button type="button" class="ccard" data-club="{c["id"]}"><b>{html.escape(c["city"])}</b><span class="ccard__n">{html.escape(c["name"])}</span>{who}</button>')
