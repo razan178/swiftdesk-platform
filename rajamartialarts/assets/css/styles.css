@@ -1446,3 +1446,53 @@ a.acard:hover{transform:translateY(-5px); box-shadow:0 18px 40px rgba(10,25,60,.
 /* auto "peek": same look as hover, for a few seconds */
 .logo-bubbles.is-peek .lb{opacity:1; transform:none; animation:lbFloat 3.4s ease-in-out infinite; animation-delay:calc(var(--i) * 260ms + .6s)}
 .logo-bubbles.is-peek .lb__cap{opacity:0}
+
+
+/* ===== Clubs page ===== */
+.clubs__grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(18px,3vw,40px); align-items:start}
+.clubs__mapcard{position:relative; padding:clamp(10px,2vw,22px); border:1px solid var(--line); border-radius:22px; background:linear-gradient(180deg,#f7f5f0,#fff); box-shadow:0 14px 40px rgba(10,25,60,.08)}
+.clubs__map{display:block; width:100%; height:auto}
+.clubs__land{fill:url(#pkg); stroke:#b8412f; stroke-width:2; stroke-linejoin:round; filter:drop-shadow(0 6px 10px rgba(10,25,60,.18))}
+.clubs__country{font:800 30px/1 var(--f-sans); font-style:italic; letter-spacing:.3em; fill:rgba(20,20,22,.1)}
+.clubs__fine{margin:6px 0 0; font-size:12px; color:var(--muted); text-align:center}
+.cpin{cursor:pointer; outline:none}
+.cpin__pulse{fill:rgba(224,30,38,.35); transform-box:fill-box; transform-origin:center; animation:cpPulse 2.2s ease-out infinite}
+.cpin__dot{fill:var(--red); stroke:#fff; stroke-width:3; transition:fill .2s}
+.cpin__core{fill:#fff}
+.cpin__t{font:700 17px/1 var(--f-sans); fill:var(--ink); paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round}
+.cpin:hover .cpin__dot, .cpin:focus-visible .cpin__dot, .cpin.is-on .cpin__dot{fill:var(--navy,#0b2a5b)}
+.cpin.is-on .cpin__pulse{fill:rgba(11,42,91,.3)}
+.cpin:focus-visible .cpin__dot{stroke:var(--red)}
+@keyframes cpPulse{0%{transform:scale(.8); opacity:.9}100%{transform:scale(3.2); opacity:0}}
+.clubs__panel{padding:clamp(18px,3vw,32px); border:1px solid var(--line); border-radius:22px; background:#fff; box-shadow:0 14px 40px rgba(10,25,60,.08)}
+.clubs__panel h2{font-size:clamp(24px,3vw,34px); text-transform:uppercase; margin:8px 0 10px}
+.clubs__addr{margin:0 0 6px; font-weight:600; color:var(--ink-2)}
+.clubs__note{margin:0 0 18px; color:var(--muted)}
+.cinst{display:flex; align-items:center; gap:16px; padding:14px; margin-bottom:18px; border:1.5px solid var(--line); border-radius:16px; text-decoration:none; color:inherit; transition:transform .2s, box-shadow .2s, border-color .2s}
+a.cinst:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,25,60,.12); border-color:rgba(224,30,38,.4)}
+.cinst img{width:84px; height:104px; object-fit:cover; object-position:50% 12%; border-radius:12px; flex:none; background:#eef0f5}
+.cinst span{display:flex; flex-direction:column; gap:3px; min-width:0}
+.cinst small{font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--red)}
+.cinst b{font-family:var(--f-sans); font-style:italic; text-transform:uppercase; font-size:18px; color:var(--navy,#0b2a5b); line-height:1.2}
+.cinst em{font-style:normal; font-size:13.5px; color:var(--muted)}
+.cinst u{text-decoration:none; font-weight:700; font-size:13px; color:var(--red); margin-top:4px}
+.cinst--soon{border-style:dashed; background:#fbfaf6}
+.clubs__act{display:flex; flex-wrap:wrap; gap:10px}
+.clubs__cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:clamp(20px,3vw,34px)}
+.ccard{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:8px; padding:18px; border:1.5px solid var(--line); border-radius:18px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s}
+.ccard:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,25,60,.1)}
+.ccard:focus-visible{outline:3px solid var(--red); outline-offset:3px}
+.ccard.is-on{border-color:var(--red); background:rgba(224,30,38,.04)}
+.ccard b{font-family:var(--f-sans); font-style:italic; text-transform:uppercase; font-size:22px; color:var(--navy,#0b2a5b)}
+.ccard__n{font-size:14px; color:var(--ink-2)}
+.ccard__who{display:flex; align-items:center; gap:10px; margin-top:4px; font-size:13.5px; font-weight:600}
+.ccard__who img{width:42px; height:42px; border-radius:50%; object-fit:cover; object-position:50% 12%}
+.ccard__who span{display:flex; flex-direction:column}
+.ccard__who small{font-weight:500; color:var(--muted); font-size:12px}
+.ccard__who--soon{color:var(--muted); font-weight:500}
+@media(max-width:900px){.clubs__grid{grid-template-columns:1fr} .cinst img{width:70px; height:88px}}
+@media(prefers-reduced-motion:reduce){.cpin__pulse{animation:none; opacity:.35}}
+.clubs.sec{padding-top:clamp(8px,2vw,24px)}
+
+.cpin__hit{fill:transparent}
+@media(max-width:700px){.cpin__t{font-size:30px; stroke-width:6px} .cpin__dot{r:13px} .cpin__core{r:5px} .cpin__pulse{r:13px}}

@@ -38,7 +38,7 @@ def ph(file, cls="", alt=None, tag="div", extra=""):
     a = html.escape(alt if alt is not None else file.rsplit(".",1)[0].replace("-"," "))
     return f'<{tag} class="ph {cls}" data-file="{file}"{extra}><img src="assets/img/{file}" alt="{a}" loading="lazy"></{tag}>'
 
-NAV = [("index.html","Home"),("biography.html","About"),("instructors.html","Instructors"),("achievements.html","Achievements"),("courses.html","Courses"),
+NAV = [("index.html","Home"),("biography.html","About"),("instructors.html","Instructors"),("achievements.html","Achievements"),("clubs.html","Clubs"),("courses.html","Courses"),
        ("syllabus.html","Syllabus"),("belt-test.html","Belt Test"),("terminology.html","Terminology")]
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>'
 SOC = {
@@ -59,6 +59,7 @@ LOGO = '<span class="logo__img"><img src="assets/img/logo.png" alt=""></span><sp
 
 def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
     PAYJS = '<script src="assets/js/pay.js" defer></script>' if fname in ('pay.html', 'pay-result.html') else ''
+    if fname == 'clubs.html': PAYJS = '<script src="assets/js/clubs.js" defer></script>'
     if fname == 'belt-test.html': PAYJS = '<script src="assets/js/belt-syllabus.js" defer></script><script src="assets/js/belts.js" defer></script>'
     cur = cur or fname
     AC = ' aria-current="page"'
@@ -121,7 +122,7 @@ def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
       <div class="social">{soc}</div>
       <div class="social-more" id="social-more" hidden></div>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="biography.html">About Shihan</a></li><li><a href="instructors.html">Instructors</a></li><li><a href="courses.html">Courses &amp; Fees</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="pay.html">Pay Fees Online</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="biography.html">About Shihan</a></li><li><a href="instructors.html">Instructors</a></li><li><a href="courses.html">Courses &amp; Fees</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="clubs.html">Our Clubs</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="pay.html">Pay Fees Online</a></li></ul></div>
     <div><h4>Learn</h4><ul><li><a href="belt-test.html">Belt Test</a></li><li><a href="terminology.html">Terminology</a></li><li><a href="index.html#schedule">Class Schedule</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
     <div><h4>Visit</h4><ul class="contact-list">
       <li>{svg("pin")}<span data-bind="address">Address coming soon</span></li>
@@ -1178,6 +1179,10 @@ achievements = f'''
 <section class="bar-cta"><div class="wrap bar-cta__in"><h2>Train with champions. Build your <span class="red">own story.</span></h2><a class="btn btn--red" href="index.html#trial">Book a free trial {ARROW}</a></div></section>
 '''
 
+# =====================================================================  CLUBS (see tools/clubs.py to add or edit a club)
+import clubs as _clubs
+clubs_page = _clubs.build(os.path.dirname(os.path.abspath(__file__)), INSTRUCTORS, prof_url, ARROW, ph)
+
 PAGES = [
  ("index.html","Raja's Martial Arts — More Than Just a Martial Art | Kyokushin Karate","Kyokushin Karate, self defense and fitness under Shihan Raja Khalid Mehmood Janjua. Book a free trial class.",home,False),
  ("biography.html","Shihan Raja Khalid Mehmood Janjua — Biography | Raja's Martial Arts","The story of Shihan Raja Khalid Mehmood Janjua, founder of Raja's Martial Arts — a life built on Kyokushin discipline.",bio,True),
@@ -1188,6 +1193,7 @@ PAGES = [
  ("pay.html","Pay Your Fees | Raja's Martial Arts","Pay Raja's Martial Arts fees online by Easypaisa, JazzCash or bank transfer.",pay,False),
  ("gallery.html","Gallery — Life at the Dojo | Raja's Martial Arts","Photos of kids training, medalists, belt tests, tournaments, instructors and students at Raja's Martial Arts, Islamabad.",gallery_page,False),
  ("achievements.html","Achievements | Raja's Martial Arts","National and international achievements of the students and instructors of Raja's Martial Arts & Fitness Gym, Islamabad.",achievements,False),
+ ("clubs.html","Our Clubs | Raja's Martial Arts","Find a Raja's Martial Arts club in Islamabad, Lahore and Chakwal on the map of Pakistan, and meet the instructor of each club.",clubs_page,False),
  ("privacy.html","Privacy Policy | Raja's Martial Arts","How Raja's Martial Arts & Fitness Gym collects, uses and protects personal information.",_pv,False),
  ("terms.html","Terms & Conditions | Raja's Martial Arts","Admission, fees, safety and conduct rules for students of Raja's Martial Arts & Fitness Gym.",_tm,False),
  ("refund-policy.html","Refund & Cancellation Policy | Raja's Martial Arts","When fees can be refunded and how to cancel your membership at Raja's Martial Arts.",_rf,False),
