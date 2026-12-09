@@ -56,7 +56,7 @@
     var conn = navigator.connection || {};
     if (conn.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // data saver / reduced motion: keep the photo
     var AHEAD = 20;                       // seconds before the end when the next file starts loading
-    var cur = 0, front = vs[0], back = vs[1], armed = false, dead = 0;
+    var cur = 0, front = vs[0], back = vs[1], armed = false, dead = 0, fell = false;
     function url(i) { return list[(i + list.length) % list.length]; }
     function load(v, i) { v.preload = "auto"; v.src = url(i); v.load(); }
     function show() { front.classList.add("is-on"); back.classList.remove("is-on"); }
@@ -67,8 +67,15 @@
       show(); startFront();
       setTimeout(function () { back.pause(); back.removeAttribute("src"); back.load(); }, 1200);   // free the finished file
     }
+    function local() {
+      if (fell) return; fell = true;                   // original hero video shipped with the site (light file on phones, HD on wide screens)
+      var small = window.matchMedia("(max-width: 800px)").matches || /(^|-)2g$/.test(conn.effectiveType || "");
+      armed = true; 
+      front.loop = true; front.src = small ? "assets/video/hero-bg-sm.mp4" : "assets/video/hero-bg-hd.mp4"; front.load();
+      front.addEventListener("loadeddata", show, { once: true }); startFront();
+    }
     function bad(v) {                    // a file that fails to load is skipped, never a blank hero
-      if (++dead >= list.length * 2) return;
+      if (++dead >= list.length) return local();        // every online file failed: play the local video instead
       if (v === front) { cur = (cur + 1) % list.length; load(front, cur); startFront(); armed = false; }
       else { armed = false; back.removeAttribute("src"); }
     }
