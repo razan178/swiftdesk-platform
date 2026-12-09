@@ -35,9 +35,8 @@ window.RAJA = {
     { label: "@kyokushin_family007", url: "https://www.instagram.com/kyokushin_family007/" }
   ],
 
-  // Hero background videos, played one after another and then looped (1 -> 2 -> 3 -> 1).
-  // They are hosted in the public Supabase Storage bucket "hero-videos" (not in this repo).
-  // Edit this list to change, add or reorder videos; an empty list leaves the hero photo only.
+  // Hero background video(s): played muted and looped behind the hero text. With several files they play one after another.
+  // Currently the promo video stored in assets/video. An empty list leaves the hero photo only.
   heroVideos: [
     "assets/video/hero-promo.mp4"
   ],
