@@ -39,9 +39,7 @@ window.RAJA = {
   // They are hosted in the public Supabase Storage bucket "hero-videos" (not in this repo).
   // Edit this list to change, add or reorder videos; an empty list leaves the hero photo only.
   heroVideos: [
-    "https://nouqkqqwmnvdthujxauo.supabase.co/storage/v1/object/public/hero-videos/hero-1.mp4",
-    "https://nouqkqqwmnvdthujxauo.supabase.co/storage/v1/object/public/hero-videos/hero-2.mp4",
-    "https://nouqkqqwmnvdthujxauo.supabase.co/storage/v1/object/public/hero-videos/hero-3.mp4"
+    "assets/video/hero-promo.mp4"
   ],
 
   // Logo bubbles: hover (or tap) the Raja's logo in the header and these bubbles pop out.

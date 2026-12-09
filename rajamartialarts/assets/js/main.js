@@ -54,7 +54,7 @@
     var list = (C.heroVideos || []).filter(Boolean);
     var vs = $$(".hero-cine__vid"); if (!list.length || vs.length < 2) return;
     var conn = navigator.connection || {};
-    if (conn.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // data saver / reduced motion: keep the photo
+    if (conn.saveData) return;   // data saver: keep the photo
     var AHEAD = 20;                       // seconds before the end when the next file starts loading
     var cur = 0, front = vs[0], back = vs[1], armed = false, dead = 0, fell = false;
     function url(i) { return list[(i + list.length) % list.length]; }
