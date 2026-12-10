@@ -1161,13 +1161,18 @@ ACH_DATA = {
  "national": ("National Achievements", "Titles and medals won at national championships.",
    [("instructor-aneeb-butt.jpg", "Sensei Aneeb Butt", "Twice national championship achiever", "instructor-aneeb-butt.html")]),
  "international": ("International Achievements", "Medals and titles won abroad and at international events.",
-   [("instructor-sensei-11.jpg", "Sensei Muhammad Kamran Yaseen", "International silver medalist", "instructor-sensei-11.html")]),
+   [("intl-uzbekistan.webp", "Commonwealth Cup, Navoi, Uzbekistan", "International Championship &amp; Commonwealth Cup Kyokushin, Navoi city, Uzbekistan. Secured Gold medal in kata and Silver in kumite. 🥇🥈", ""),
+    (None, "20th Asian Shinkyokushin Karate Tournament, Bali", "Proud to have represented Pakistan at the 20th Asian Shinkyokushin Karate Tournament held in Bali, Indonesia on 22nd November and secured 2nd place! 🥈🏆", "")]),
 }
 def _ach_section(key):
     title, lede, items = ACH_DATA[key]
-    cards = "".join(f'''<a class="acard rv" href="{lnk}">{ph(img, "", nm)}<span class="acard__t"><small>{title.split()[0]}</small><b>{nm}</b><span>{what}</span></span></a>''' for img, nm, what, lnk in items)
+    def card(img, nm, what, lnk):
+        pic = ph(img, "", nm) if img else '<div class="ph acard__medal" aria-hidden="true">🥈</div>'
+        inner = f'{pic}<span class="acard__t"><small>{title.split()[0]}</small><b>{nm}</b><span>{what}</span></span>'
+        return f'<a class="acard rv" href="{lnk}">{inner}</a>' if lnk else f'<div class="acard rv">{inner}</div>'
+    cards = "".join(card(*i) for i in items)
     soon = '<div class="acard acard--soon rv"><span class="acard__t"><b>More coming soon</b><span>We will add every medal and title here as they are confirmed.</span></span></div>'
-    return f'''<section class="sec ach" id="{key}"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Achievements</p><h2 class="h-lg">{title}</h2><p class="lede">{lede}</p></div><div class="agrid">{cards}{soon}</div></div></section>'''
+    return f'''<section class="sec ach" id="{key}"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Achievements</p><h2 class="h-lg">{title}</h2><p class="lede">{lede}</p></div><div class="agrid">{cards}{soon if key == "national" else ""}</div></div></section>'''
 achievements = f'''
 <section class="legal-hero"><div class="wrap">
   <p class="eyebrow">Our pride</p>
