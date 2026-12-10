@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the Raja's Martial Arts pages with one shared header/footer."""
-import sys, os, html
+import sys, os, html, re
 OUT = sys.argv[1]
 
 I = {  # stroke icons, 24x24
@@ -57,7 +57,12 @@ CURSOR_CSS = ("<style>@media (hover:hover) and (pointer:fine){"
 HEADJS = '<script>try{if(sessionStorage.getItem("rma-nav")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("is-entering");setTimeout(function(){document.documentElement.classList.remove("is-entering")},2500)}}catch(e){}</script>'
 LOGO = '<span class="logo__img"><img src="assets/img/logo.png" alt=""></span><span class="logo__txt"><b>Raja\'s</b><small>Martial Arts &amp; Fitness Gym</small></span>'
 
-def page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
+def _eager(s):
+    # every picture loads straight away (no lazy loading), decoded off the main thread
+    s = re.sub(r'(<img\b[^>]*?)\s+loading="lazy"', r'\1', s)
+    return re.sub(r'<img\b(?![^>]*\bdecoding=)', '<img decoding="async"', s)
+def page(*a, **k): return _eager(_page(*a, **k))
+def _page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
     PAYJS = '<script src="assets/js/pay.js" defer></script>' if fname in ('pay.html', 'pay-result.html') else ''
     if fname == 'clubs.html': PAYJS = '<script src="assets/js/clubs.js" defer></script>'
     if fname == 'belt-test.html': PAYJS = '<script src="assets/js/belt-syllabus.js" defer></script><script src="assets/js/belts.js" defer></script>'
@@ -629,7 +634,7 @@ INSTRUCTORS = [
       club="Raja's Martial Arts &amp; Fitness Gym", loc="Civic Center, Bahria Town, Islamabad", rank="Sempai", exp="TBC",
       card="Sempai Laiba Janjua is a Kyokushin instructor at Raja's Martial Arts &amp; Fitness Gym.", pts=['Kyokushin Karate'], quote="",
       about=["Sempai Laiba Janjua is a Kyokushin instructor at Raja's Martial Arts &amp; Fitness Gym."],
-      achievements=['To be added', 'To be added', 'To be added'], specialities=["Kyokushin Karate","Kumite","Kata"],
+      achievements=["Gold medal in kata and silver in kumite, International Championship &amp; Commonwealth Cup Kyokushin, Navoi, Uzbekistan 🥇🥈","2nd place, 20th Asian Shinkyokushin Karate Tournament, Bali, Indonesia (22 November) — represented Pakistan 🥈🏆"], specialities=["Kyokushin Karate","Kumite","Kata"],
       classes=["Class timings: see the schedule on the home page"]),
 ]
 # Hidden people keep their data here but get no card and no profile page. To bring someone back, remove their slug.
@@ -1166,10 +1171,10 @@ syllabus = _build_syllabus()
 # Facts below come only from details the dojo gave us. Add more cards to the lists to grow a section.
 ACH_DATA = {
  "national": ("National Achievements", "Titles and medals won at national championships.",
-   [("instructor-aneeb-butt.jpg", "Sensei Aneeb Butt", "Twice national championship achiever", "instructor-aneeb-butt.html")]),
+   []),
  "international": ("International Achievements", "Medals and titles won abroad and at international events.",
-   [("intl-uzbekistan.webp", "Commonwealth Cup, Navoi, Uzbekistan", "International Championship &amp; Commonwealth Cup Kyokushin, Navoi city, Uzbekistan. Secured Gold medal in kata and Silver in kumite. 🥇🥈", ""),
-    (None, "20th Asian Shinkyokushin Karate Tournament, Bali", "Proud to have represented Pakistan at the 20th Asian Shinkyokushin Karate Tournament held in Bali, Indonesia on 22nd November and secured 2nd place! 🥈🏆", "")]),
+   [("intl-uzbekistan.webp", "Sempai Laiba Janjua", "Commonwealth Cup, Navoi, Uzbekistan. International Championship &amp; Commonwealth Cup Kyokushin, Navoi city, Uzbekistan. Secured Gold medal in kata and Silver in kumite. 🥇🥈", "instructor-laiba-janjua.html"),
+    ("instructor-laiba-janjua.jpg", "Sempai Laiba Janjua", "20th Asian Shinkyokushin Karate Tournament, Bali. Proud to have represented Pakistan at the 20th Asian Shinkyokushin Karate Tournament held in Bali, Indonesia on 22nd November and secured 2nd place! 🥈🏆", "instructor-laiba-janjua.html")]),
 }
 def _ach_section(key):
     title, lede, items = ACH_DATA[key]

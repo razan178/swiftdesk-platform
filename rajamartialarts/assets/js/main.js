@@ -249,7 +249,7 @@
     function ph(el, file, art) {
       el.setAttribute("data-file", file);
       if (art && !file) el.setAttribute("data-art", art); else el.removeAttribute("data-art"); // Japanese name shown as artwork until a photo is added
-      el.innerHTML = file ? '<img src="assets/img/' + file + '" alt="" loading="lazy">' : "";
+      el.innerHTML = file ? '<img src="assets/img/' + file + '" alt="">' : "";
       var img = el.firstChild;
       if (img) img.addEventListener("error", function () { img.remove(); });
     }

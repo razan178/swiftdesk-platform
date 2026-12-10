@@ -11,7 +11,7 @@
     var cats = g.groups.map(function (c) {
       var wide = c.name === "Renraku" || c.name === "Kata";
       var lis = c.items.map(function (it) {
-        var pic = it.img ? '<span class="tq__img"><img src="assets/img/' + esc(it.img) + '" alt="' + esc(it.jp) + '" loading="lazy"></span>' : "";
+        var pic = it.img ? '<span class="tq__img"><img src="assets/img/' + esc(it.img) + '" alt="' + esc(it.jp) + '"></span>' : "";
         return '<li class="tq' + (it.img ? " tq--pic" : "") + '">' + pic + '<span class="tq__t"><b>' + esc(it.jp) + "</b><small>" + esc(it.en) + "</small></span></li>";
       }).join("");
       return '<section class="tcat"><h3>' + esc(c.name) + (CAT_ICON[c.name] ? "<span>" + esc(CAT_ICON[c.name]) + "</span>" : "") + '</h3><ul class="tq-grid' + (wide ? " tq-grid--wide" : "") + '">' + lis + "</ul></section>";
