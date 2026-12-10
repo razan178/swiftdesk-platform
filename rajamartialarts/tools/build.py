@@ -624,6 +624,13 @@ INSTRUCTORS = [
       about=["Kyokushin instructor at Raja's Martial Arts &amp; Fitness Gym. Full biography to be added."],
       achievements=['To be added', 'To be added', 'To be added'], specialities=["Kyokushin Karate","Kumite","Kata"],
       classes=["Class timings: see the schedule on the home page"]),
+ dict(slug="laiba-janjua", img="instructor-laiba-janjua.jpg", coach_img="instructor-laiba-janjua.jpg", big=False,
+      role="Instructor", name="Sempai Laiba Janjua", short="Sempai Laiba", tag="Instructor",
+      club="Raja's Martial Arts &amp; Fitness Gym", loc="Civic Center, Bahria Town, Islamabad", rank="Sempai", exp="TBC",
+      card="Sempai Laiba Janjua is a Kyokushin instructor at Raja's Martial Arts &amp; Fitness Gym.", pts=['Kyokushin Karate'], quote="",
+      about=["Sempai Laiba Janjua is a Kyokushin instructor at Raja's Martial Arts &amp; Fitness Gym."],
+      achievements=['To be added', 'To be added', 'To be added'], specialities=["Kyokushin Karate","Kumite","Kata"],
+      classes=["Class timings: see the schedule on the home page"]),
 ]
 # Hidden people keep their data here but get no card and no profile page. To bring someone back, remove their slug.
 # People left out of the "Raja's Coaches" strip (they still have their card and profile page)
@@ -673,7 +680,7 @@ PROFILES = {
 for _c in INSTRUCTORS:
     if _c["slug"] in PROFILES: _c.update(PROFILES[_c["slug"]])
 ORDER = ["shihan-raja", "sensei-13", "sensei-15", "sensei-10", "sensei-17", "sensei-14", "sensei-03",      # Shihans
-         "sensei-12", "sensei-11", "aneeb-butt", "toheed-shah", "sensei-04", "sensei-05",  # named Senseis
+         "sensei-12", "sensei-11", "aneeb-butt", "toheed-shah", "sensei-04", "sensei-05", "laiba-janjua",  # named Senseis/Sempai
          "sensei-08", "sensei-16",
          "sensei-06", "sensei-07"]                                                      # white gi, no names yet, always last
 INSTRUCTORS = [c for c in INSTRUCTORS if c["slug"] not in HIDDEN]
