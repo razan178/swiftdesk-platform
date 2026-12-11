@@ -1206,8 +1206,7 @@ ACH_DATA = {
  "national": ("National Achievements", "Titles and medals won at national championships.",
    []),
  "international": ("International Achievements", "Medals and titles won abroad and at international events.",
-   [("intl-uzbekistan.webp", "Sempai Laiba Janjua", "Commonwealth Cup, Navoi, Uzbekistan. International Championship &amp; Commonwealth Cup Kyokushin, Navoi city, Uzbekistan. Secured Gold medal in kata and Silver in kumite. 🥇🥈", "instructor-laiba-janjua.html"),
-    ("instructor-laiba-janjua.jpg", "Sempai Laiba Janjua", "20th Asian Shinkyokushin Karate Tournament, Bali. Proud to have represented Pakistan at the 20th Asian Shinkyokushin Karate Tournament held in Bali, Indonesia on 22nd November and secured 2nd place! 🥈🏆", "instructor-laiba-janjua.html")]),
+   [("intl-uzbekistan.webp", "Sempai Laiba Janjua", "Commonwealth Cup, Navoi, Uzbekistan. International Championship &amp; Commonwealth Cup Kyokushin, Navoi city, Uzbekistan. Secured Gold medal in kata and Silver in kumite. 🥇🥈", "instructor-laiba-janjua.html")]),
 }
 def _ach_section(key):
     title, lede, items = ACH_DATA[key]
