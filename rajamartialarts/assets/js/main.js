@@ -52,6 +52,7 @@
      Only the first file loads at page load; the next one starts loading shortly before the current one ends. */
   (function () {
     var list = (C.heroVideos || []).filter(Boolean);
+    if (Math.min(screen.width, innerWidth) < 820) list = list.map(function (u) { return u.replace("hero-promo.mp4", "hero-promo-sm.mp4"); });   // small file on phones
     var vs = $$(".hero-cine__vid"); if (!list.length || vs.length < 2) return;
     var conn = navigator.connection || {};
     if (conn.saveData) return;   // data saver: keep the photo
