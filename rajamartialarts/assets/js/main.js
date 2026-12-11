@@ -233,6 +233,51 @@
     main.addEventListener("timeupdate", function () { if (Math.abs(bg.currentTime - main.currentTime) > 0.4) bg.currentTime = main.currentTime; });
   })();
 
+  /* home: fan of video cards. Drag or tap to bring another card to the front; only the front card plays.
+     Uses GSAP for the movement when it is loaded, and plain CSS transitions otherwise. */
+  (function () {
+    var root = $("[data-vfan]"); if (!root) return;
+    var stage = $("[data-stage]", root), cards = $$(".vfan__card", stage), n = cards.length, cur = 0, drag = null;
+    function wrap(d) { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
+    function layout(shift) {
+      var w = cards[0].offsetWidth, g = window.gsap;
+      cards.forEach(function (c, i) {
+        var d = wrap(i - cur), a = Math.abs(d), x = d * w * 0.62 + (shift || 0), r = d * 8 + (shift || 0) / w * 6, s = 1 - 0.09 * a;
+        c.style.zIndex = 20 - a * 2 - (d > 0 ? 1 : 0);
+        c.style.opacity = a > 2 ? 0 : 1; c.style.pointerEvents = a > 2 ? "none" : "";
+        c.classList.toggle("is-active", d === 0);
+        if (g && !drag) { c.style.transition = "filter .4s, opacity .4s"; g.to(c, { x: x, rotation: r, scale: s, y: a * 14, duration: 0.6, ease: "power3.out", overwrite: true }); }
+        else { if (g) g.set(c, { x: x, rotation: r, scale: s, y: a * 14 }); else c.style.transform = "translateX(" + x + "px) translateY(" + a * 14 + "px) rotate(" + r + "deg) scale(" + s + ")"; }
+      });
+    }
+    function play() {
+      cards.forEach(function (c, i) {
+        var v = $("video", c);
+        if (i === cur) { v.loop = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else { v.pause(); try { v.currentTime = 0; } catch (e) {} }
+      });
+    }
+    function go(i) { cur = ((i % n) + n) % n; layout(0); play(); }
+    cards.forEach(function (c, i) {
+      $("video", c).addEventListener("ended", function () { if (i === cur) go(cur + 1); });
+      c.addEventListener("click", function () { if (!stage.__moved && i !== cur) go(i); });
+    });
+    stage.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, id: e.pointerId }; stage.__moved = false; });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return; var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 6) { stage.__moved = true; stage.classList.add("is-drag"); layout(dx * 0.6); }
+    });
+    function end(e) {
+      if (!drag) return; var dx = e.clientX - drag.x; drag = null; stage.classList.remove("is-drag");
+      if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); else layout(0);
+      setTimeout(function () { stage.__moved = false; }, 0);
+    }
+    window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+    window.addEventListener("resize", function () { layout(0); });
+    layout(0);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { var v = $("video", cards[cur]); if (e.isIntersecting) play(); else v.pause(); }); }, { threshold: 0.35 }).observe(root); else play();
+  })();
+
   /* coach carousel */
   $$(".carousel").forEach(function (c) {
     var track = $(".carousel__track", c);
