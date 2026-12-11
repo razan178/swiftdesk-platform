@@ -224,6 +224,15 @@
     });
   });
 
+  /* looping dojo video: play while visible, keep both copies in step */
+  (function () {
+    var box = $(".video-band--loop"); if (!box) return;
+    var vs = $$("video", box), main = vs[1], bg = vs[0];
+    function go() { vs.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else vs.forEach(function (v) { v.pause(); }); }); }).observe(box); else go();
+    main.addEventListener("timeupdate", function () { if (Math.abs(bg.currentTime - main.currentTime) > 0.4) bg.currentTime = main.currentTime; });
+  })();
+
   /* coach carousel */
   $$(".carousel").forEach(function (c) {
     var track = $(".carousel__track", c);
@@ -346,8 +355,8 @@
   /* save a trial booking to the backend (Supabase "leads" table).
      Visitors can only insert — never read — so this is safe from the browser. */
   function saveLead(form, d) {
-    if (d.get("bot-field")) return; // honeypot filled → bot, don't store
-    if (!C.supabaseUrl || !C.supabaseKey || !window.fetch) return;
+    if (d.get("bot-field")) return Promise.resolve(false); // honeypot filled → bot, don't store
+    if (!C.supabaseUrl || !C.supabaseKey || !window.fetch) return Promise.resolve(false);
     var age = parseInt(d.get("age"), 10);
     var body = {
       name: String(d.get("name") || "").trim().slice(0, 100),
@@ -356,12 +365,12 @@
       course: d.get("course") || null,
       preferred_time: d.get("time") || null
     };
-    fetch(C.supabaseUrl.replace(/\/$/, "") + "/rest/v1/leads", {
+    return fetch(C.supabaseUrl.replace(/\/$/, "") + "/rest/v1/leads", {
       method: "POST",
       keepalive: true,
       headers: { "apikey": C.supabaseKey, "Content-Type": "application/json", "Prefer": "return=minimal" },
       body: JSON.stringify(body)
-    }).catch(function () {});
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
 
   /* trial / enquiry forms → saved to the backend + WhatsApp message */
@@ -376,12 +385,15 @@
         lines.push((lab ? lab.textContent.replace(/\s*\(.*\)/, "") : f.name) + ": " + f.value);
       });
       var win = window.open(wa(lines.join("\n")), "_blank", "noopener");
-      saveLead(form, d);
-      var note = $(".form__note", form);
-      if (note) {
+      var note = $(".form__note", form), btn = $('button[type="submit"]', form);
+      if (btn) btn.disabled = true;
+      if (note) { note.className = "form__note"; note.textContent = "Sending your booking…"; }
+      saveLead(form, d).then(function (ok) {
+        if (btn) btn.disabled = false;
+        if (!note) return;
         note.className = "form__note is-ok";
-        note.textContent = win ? "Thank you! WhatsApp has opened with your details — just press send." : "Thank you! Tap the WhatsApp button to send your details.";
-      }
+        note.textContent = (ok ? "Thank you! Your free trial request is booked. " : "Thank you! ") + (win ? "WhatsApp has opened with your details, just press send." : "Tap the WhatsApp button to send your details.");
+      });
       form.reset();
     });
   });

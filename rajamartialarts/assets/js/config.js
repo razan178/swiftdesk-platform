@@ -5,10 +5,9 @@
    ========================================================================== */
 window.RAJA = {
   // WhatsApp number in international format, digits only (92 = Pakistan, drop the leading 0).
-  // TODO: the number supplied was "0343517193" — that is 10 digits, a Pakistani mobile
-  // number has 11 (0343 + 7 digits). Please confirm the missing digit, then fix both lines.
-  whatsapp: "92343517193",
-  phoneDisplay: "0343 517193",
+  // The QR code (assets/img/whatsapp-qr.svg) encodes this number: regenerate it if the number changes.
+  whatsapp: "923346244477",
+  phoneDisplay: "0334 6244477",
 
   email: "", // optional, e.g. "info@rajamartialarts.com"
 

@@ -210,9 +210,9 @@ B_BELT = _b.band(OUT, "Every belt is earned", "Students who <span class=\"red\">
 home = f'''
 {HERO_SECTION}
 
-<section class="video-band" data-video-box aria-label="Dojo video">
-  {ph("video-poster.jpg","ph--dark","A Kyokushin student in stance in the dojo")}
-  <button class="play" type="button" data-video="assets/video/intro.mp4" aria-label="Play dojo video">{PLAY}</button>
+<section class="video-band video-band--loop" aria-label="Dojo video">
+  <video class="vb__bg" src="assets/video/dojo-loop.mp4" poster="assets/img/dojo-loop-poster.jpg" muted loop autoplay playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="vb__main" src="assets/video/dojo-loop.mp4" poster="assets/img/dojo-loop-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="Students training in the dojo"></video>
   <p class="video-band__cap">Watch · Inside the dojo</p>
 </section>
 
@@ -362,6 +362,7 @@ home = f'''
       <li>{svg("mail")}<a data-bind="email" href="#">—</a></li>
     </ul>
     <div style="display:flex; flex-wrap:wrap; gap:12px"><a class="btn btn--red" data-wa="Assalam o Alaikum! I'd like to book a free trial class." href="#">Message on WhatsApp {ARROW}</a><a class="btn btn--line" data-directions href="https://www.google.com/maps/search/?api=1&amp;query=Raja+Martial+Arts+Civic+Center+Bahria+Town+Islamabad" target="_blank" rel="noopener">Get directions</a></div>
+    <a class="wa-qr" data-wa="Assalam o Alaikum! I'd like to know more about classes." href="#" aria-label="Chat with us on WhatsApp" style="margin-top:22px;max-width:420px"><img src="assets/img/whatsapp-qr.svg" width="132" height="132" alt="WhatsApp QR code — scan to chat with Raja's Martial Arts"><span><b>Scan to chat on WhatsApp</b><small>Point your phone camera here, or tap to open the chat</small></span></a>
   </div>
   <div class="map" data-map>{ph("map.jpg","","Map placeholder — set the location in config.js")}</div>
 </section>

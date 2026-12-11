@@ -51,9 +51,9 @@
 </section>
 
 
-<section class="video-band" data-video-box aria-label="Dojo video">
-  <div class="ph ph--dark" data-file="video-poster.jpg"><img decoding="async" src="assets/img/video-poster.jpg" alt="A Kyokushin student in stance in the dojo"></div>
-  <button class="play" type="button" data-video="assets/video/intro.mp4" aria-label="Play dojo video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+<section class="video-band video-band--loop" aria-label="Dojo video">
+  <video class="vb__bg" src="assets/video/dojo-loop.mp4" poster="assets/img/dojo-loop-poster.jpg" muted loop autoplay playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="vb__main" src="assets/video/dojo-loop.mp4" poster="assets/img/dojo-loop-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="Students training in the dojo"></video>
   <p class="video-band__cap">Watch · Inside the dojo</p>
 </section>
 
@@ -225,6 +225,7 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a data-bind="email" href="#">—</a></li>
     </ul>
     <div style="display:flex; flex-wrap:wrap; gap:12px"><a class="btn btn--red" data-wa="Assalam o Alaikum! I'd like to book a free trial class." href="#">Message on WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--line" data-directions href="https://www.google.com/maps/search/?api=1&amp;query=Raja+Martial+Arts+Civic+Center+Bahria+Town+Islamabad" target="_blank" rel="noopener">Get directions</a></div>
+    <a class="wa-qr" data-wa="Assalam o Alaikum! I'd like to know more about classes." href="#" aria-label="Chat with us on WhatsApp" style="margin-top:22px;max-width:420px"><img decoding="async" src="assets/img/whatsapp-qr.svg" width="132" height="132" alt="WhatsApp QR code — scan to chat with Raja's Martial Arts"><span><b>Scan to chat on WhatsApp</b><small>Point your phone camera here, or tap to open the chat</small></span></a>
   </div>
   <div class="map" data-map><div class="ph " data-file="map.jpg"><img decoding="async" src="assets/img/map.jpg" alt="Map placeholder — set the location in config.js"></div></div>
 </section>
