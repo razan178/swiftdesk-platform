@@ -1567,3 +1567,11 @@ a.btn[href*="#trial"]::after{content:""; position:absolute; inset:-4px; border-r
   -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation:btnlight 2.6s linear infinite; filter:drop-shadow(0 0 5px rgba(255,190,40,.95))}
+
+/* free-trial form card: the same running light around its border */
+form.trial{position:relative}
+form.trial::after{content:""; position:absolute; inset:-3px; border-radius:calc(var(--r) + 3px); padding:3px; pointer-events:none;
+  background:conic-gradient(from var(--ang), transparent 0 62%, rgba(255,176,0,.25) 72%, #ffc933 92%, #fff4c2 97%, transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation:btnlight 4s linear infinite; filter:drop-shadow(0 0 5px rgba(255,190,40,.95))}
