@@ -1557,3 +1557,13 @@ a.cinst:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,25,60,.
   .wa-float:hover + .wa-pop, .wa-float:focus-visible + .wa-pop, .wa-pop:hover{opacity:1; visibility:visible; transform:none; transition-delay:0s}
 }
 @media (hover:none){.wa-pop{display:none}}
+
+/* "Book a free trial" buttons: a light runs around the border */
+@property --ang{syntax:"<angle>"; inherits:false; initial-value:0deg}
+@keyframes btnlight{to{--ang:360deg}}
+a.btn[href*="#trial"]{position:relative; overflow:visible}
+a.btn[href*="#trial"]::after{content:""; position:absolute; inset:-4px; border-radius:inherit; padding:3.5px; pointer-events:none;
+  background:conic-gradient(from var(--ang), transparent 0 62%, rgba(255,176,0,.25) 72%, #ffc933 92%, #fff4c2 97%, transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation:btnlight 2.6s linear infinite; filter:drop-shadow(0 0 5px rgba(255,190,40,.95))}
