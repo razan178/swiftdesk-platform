@@ -214,11 +214,12 @@ _SEEN_COL = ["#f26a3d","#a1355b","#2e7d66","#6f8cff","#5a3a6b","#c0392b","#3b5bc
 def _seen_tile(i, slug, name):
     import os as _o
     img = next((f"assets/img/media/{slug}.{e}" for e in ("png","webp","svg","jpg") if _o.path.exists(f"assets/img/media/{slug}.{e}")), None)
-    inner = f'<img src="{img}" alt="{name}" loading="lazy">' if img else f'<span class="seen__name">{name}</span>'
-    return f'<div class="seen__tile" style="--c:{_SEEN_COL[i]}">{inner}</div>'
-_tiles = [_seen_tile(i, s, n) for i, (s, n) in enumerate(_SEEN)]
-SEEN_A = "".join(_tiles[0::2] + _tiles[0::2][:0]) or ""
+    if not img: return ""
+    return f'<div class="seen__tile"><img src="{img}" alt="{name}"></div>'
+_tiles = [x for x in (_seen_tile(i, s, n) for i, (s, n) in enumerate(_SEEN)) if x]
+SEEN_A = "".join(_tiles[0::2])
 SEEN_B = "".join(_tiles[1::2])
+
 home = f'''
 {HERO_SECTION}
 

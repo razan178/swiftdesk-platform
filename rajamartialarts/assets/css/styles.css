@@ -1623,3 +1623,5 @@ form.trial::after{content:""; position:absolute; inset:-3px; border-radius:calc(
 .seen__name{font:800 clamp(15px,1.7vw,22px)/1.1 var(--f-sans); text-transform:uppercase; letter-spacing:.04em; text-align:center; color:#fff}
 @media (prefers-reduced-motion:reduce){.seen__track{animation:none}}
 @media(max-width:820px){.seen__in{grid-template-columns:1fr}.seen__txt{min-height:200px}.seen__cols{height:380px}}
+.seen__tile{background:#fff; padding:18px}
+.seen__tile img{max-width:88%; max-height:88%; width:auto; height:auto}
