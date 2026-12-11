@@ -1598,3 +1598,7 @@ form.trial::after{content:""; position:absolute; inset:-3px; border-radius:calc(
   .pride__c{flex:none; width:58vw; max-width:260px; margin:0 8px; scroll-snap-align:center}
 }
 @media (max-width:820px){.pride__blob--w{width:200px; top:-40px; bottom:auto; right:-60px}.pride__blob--g{width:300px}}
+/* header: logo never shrinks under the menu; tagline only when there is room */
+.logo{flex:0 0 auto; min-width:max-content; margin-right:auto}
+.logo__txt small{letter-spacing:.14em}
+@media(max-width:1699px){.logo__txt small{display:none}}
