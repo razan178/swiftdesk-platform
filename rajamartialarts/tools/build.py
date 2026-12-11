@@ -137,6 +137,7 @@ def _page(fname, title, desc, body, dark_top=False, cls=None, cur=None):
   <div class="wrap ftr__base"><span>© <span class="js-year">2026</span> Raja's Martial Arts &amp; Fitness Gym. All rights reserved.</span><span class="ftr__legal"><a href="biography.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund-policy.html">Refund &amp; Cancellation</a><a href="services-policy.html">Services Policy</a></span></div>
 </footer>
 <a class="wa-float" data-wa="Assalam o Alaikum! I'd like to know more about classes." href="#" aria-label="Chat on WhatsApp">{WA_ICON}</a>
+<div class="wa-pop" role="dialog" aria-label="WhatsApp"><div class="wa-pop__card"><span class="wa-pop__ic">{WA_ICON}</span><img src="assets/img/whatsapp-qr.svg" width="150" height="150" alt="WhatsApp QR code"><b>WhatsApp Us</b><p>Scan the QR code to chat with us via your smartphone.</p><a data-wa="Assalam o Alaikum! I'd like to know more about classes." href="#" target="_blank" rel="noopener">Chat via desktop</a></div></div>
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

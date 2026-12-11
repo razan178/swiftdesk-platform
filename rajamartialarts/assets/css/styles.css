@@ -1543,3 +1543,17 @@ a.cinst:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,25,60,.
 .vfan__title{margin:26px 0 6px; font-family:var(--f-sans); font-weight:800; font-size:clamp(26px,4vw,40px); color:#f1f1f1; text-transform:lowercase; letter-spacing:-.01em}
 .vfan__hint{margin:0; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,.55)}
 .vfan__tag{white-space:nowrap; max-width:96%; overflow:hidden; text-overflow:ellipsis}
+
+/* floating WhatsApp: on mouse hover a card pops out with the QR code (touch screens just open the chat) */
+.wa-pop{position:fixed; right:clamp(14px,3vw,26px); bottom:calc(clamp(14px,3vw,26px) + 56px); z-index:69; padding-bottom:14px; opacity:0; visibility:hidden; transform:translateY(14px) scale(.92); transform-origin:bottom right; transition:opacity .25s, transform .3s cubic-bezier(.2,.9,.3,1.2), visibility 0s .3s}
+.wa-pop__card{position:relative; width:260px; padding:22px 20px 20px; border-radius:20px; background:#2b2a27; color:#fff; text-align:center; box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.wa-pop__card img{display:block; margin:0 auto 14px; width:150px; height:150px; background:#fff; padding:6px; border-radius:10px}
+.wa-pop__card b{display:block; font-family:var(--f-sans); font-size:20px; margin-bottom:4px}
+.wa-pop__card p{margin:0 0 14px; font-size:14px; line-height:1.45; color:rgba(255,255,255,.85)}
+.wa-pop__card a{color:#fff; font-weight:700; font-size:16px; text-decoration:underline; text-underline-offset:5px; text-decoration-color:#25D366}
+.wa-pop__ic{position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%; background:#25D366; display:grid; place-items:center}
+.wa-pop__ic svg{width:18px; height:18px; fill:#fff}
+@media (hover:hover) and (pointer:fine){
+  .wa-float:hover + .wa-pop, .wa-float:focus-visible + .wa-pop, .wa-pop:hover{opacity:1; visibility:visible; transform:none; transition-delay:0s}
+}
+@media (hover:none){.wa-pop{display:none}}
