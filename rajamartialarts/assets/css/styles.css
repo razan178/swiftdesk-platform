@@ -1597,3 +1597,4 @@ form.trial::after{content:""; position:absolute; inset:-3px; border-radius:calc(
   .pride__row{justify-content:flex-start; overflow-x:auto; padding:20px 24px 28px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch}
   .pride__c{flex:none; width:58vw; max-width:260px; margin:0 8px; scroll-snap-align:center}
 }
+@media (max-width:820px){.pride__blob--w{width:200px; top:-40px; bottom:auto; right:-60px}.pride__blob--g{width:300px}}
