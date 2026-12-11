@@ -1542,3 +1542,4 @@ a.cinst:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(10,25,60,.
 .vfan__card:not(.is-active){filter:brightness(.55) saturate(.8); cursor:pointer}
 .vfan__title{margin:26px 0 6px; font-family:var(--f-sans); font-weight:800; font-size:clamp(26px,4vw,40px); color:#f1f1f1; text-transform:lowercase; letter-spacing:-.01em}
 .vfan__hint{margin:0; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,.55)}
+.vfan__tag{white-space:nowrap; max-width:96%; overflow:hidden; text-overflow:ellipsis}
