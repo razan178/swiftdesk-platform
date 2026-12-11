@@ -1602,3 +1602,24 @@ form.trial::after{content:""; position:absolute; inset:-3px; border-radius:calc(
 .logo{flex:0 0 auto; min-width:max-content; margin-right:auto}
 .logo__txt small{letter-spacing:.14em}
 @media(max-width:1699px){.logo__txt small{display:none}}
+/* "featured on" - two columns of colour tiles scrolling in opposite directions */
+.seen{background:#2b2a27; color:#fff; overflow:hidden; padding:clamp(50px,7vw,90px) 0}
+.seen__in{display:grid; grid-template-columns:1.1fr 1fr; gap:30px; align-items:center}
+.seen__txt{position:relative; min-height:300px; display:flex; align-items:center}
+.seen__blob{position:absolute; left:-30px; top:-10px; width:min(420px,90%); fill:#6f8cff; z-index:0}
+.seen__h{position:relative; z-index:1; font:800 clamp(30px,4vw,52px)/1.05 var(--f-sans); margin:0 0 0 clamp(10px,4vw,70px); max-width:9em}
+.seen__s{display:block; font:italic 400 .95em var(--f-serif,Georgia,serif); text-decoration:underline; text-underline-offset:6px}
+.seen__cols{display:flex; gap:16px; height:min(520px,70vw); justify-content:center;
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent); mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.seen__col{width:clamp(130px,17vw,213px); overflow:hidden}
+.seen__col--down{margin-top:36px}
+.seen__track{display:flex; flex-direction:column; gap:16px; animation:seenUp 26s linear infinite}
+.seen__col--down .seen__track{animation-name:seenDown; animation-duration:30s}
+.seen__cols:hover .seen__track{animation-play-state:paused}
+@keyframes seenUp{to{transform:translateY(calc(-50% - 8px))}}
+@keyframes seenDown{from{transform:translateY(calc(-50% - 8px))}to{transform:none}}
+.seen__tile{aspect-ratio:1; flex:none; border-radius:10px; background:var(--c); display:grid; place-items:center; padding:14px}
+.seen__tile img{max-width:80%; max-height:60%; object-fit:contain}
+.seen__name{font:800 clamp(15px,1.7vw,22px)/1.1 var(--f-sans); text-transform:uppercase; letter-spacing:.04em; text-align:center; color:#fff}
+@media (prefers-reduced-motion:reduce){.seen__track{animation:none}}
+@media(max-width:820px){.seen__in{grid-template-columns:1fr}.seen__txt{min-height:200px}.seen__cols{height:380px}}

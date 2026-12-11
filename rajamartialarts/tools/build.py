@@ -208,6 +208,17 @@ B_BELT = _b.band(OUT, "Every belt is earned", "Students who <span class=\"red\">
     [("gallery/success-stories.jpg","A girl with an orange belt holding her certificate and trophy","Orange belt — certificate and trophy"),
      ("more/young-champion.jpg","A boy with an orange belt holding up a trophy","Orange belt — champion")], "two")
 
+
+_SEEN = [("hum-news","Hum News"),("abn-news","ABN News"),("sama-news","Sama News"),("bol-news","Bol News"),("geo-news","Geo News"),("such-tv","Such News"),("ptv-world","PTV World"),("ptv-home","PTV Home"),("white-news-home","White News Home")]
+_SEEN_COL = ["#f26a3d","#a1355b","#2e7d66","#6f8cff","#5a3a6b","#c0392b","#3b5bc0","#c8960c","#2b6f8f"]
+def _seen_tile(i, slug, name):
+    import os as _o
+    img = next((f"assets/img/media/{slug}.{e}" for e in ("png","webp","svg","jpg") if _o.path.exists(f"assets/img/media/{slug}.{e}")), None)
+    inner = f'<img src="{img}" alt="{name}" loading="lazy">' if img else f'<span class="seen__name">{name}</span>'
+    return f'<div class="seen__tile" style="--c:{_SEEN_COL[i]}">{inner}</div>'
+_tiles = [_seen_tile(i, s, n) for i, (s, n) in enumerate(_SEEN)]
+SEEN_A = "".join(_tiles[0::2] + _tiles[0::2][:0]) or ""
+SEEN_B = "".join(_tiles[1::2])
 home = f'''
 {HERO_SECTION}
 
@@ -240,6 +251,19 @@ home = f'''
     <div class="rv">{trial_form()}</div>
   </div>
 </section>
+<section class="seen on-dark" aria-label="As seen on TV and news">
+  <div class="wrap seen__in">
+    <div class="seen__txt">
+      <svg class="seen__blob" viewBox="0 0 400 400" aria-hidden="true"><path d="M70 190C20 120 80 20 170 38c60 12 80 50 140 40 60-10 100 50 70 120-24 58-10 98-70 130-62 34-110-20-170 0S30 280 70 190Z"/></svg>
+      <h2 class="seen__h">Proud to have been <span class="seen__s">featured on:</span></h2>
+    </div>
+    <div class="seen__cols" aria-hidden="false">
+      <div class="seen__col seen__col--up"><div class="seen__track">{SEEN_A}{SEEN_A}</div></div>
+      <div class="seen__col seen__col--down"><div class="seen__track">{SEEN_B}{SEEN_B}</div></div>
+    </div>
+  </div>
+</section>
+
 
 {B_CHAMP}
 <section class="page-dark on-dark" style="padding-top:clamp(80px,9vw,120px)">
