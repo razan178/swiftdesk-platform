@@ -443,3 +443,8 @@
     });
   });
 })();
+/* run the pride / featured-on animations only while on screen */
+(function(){var els=document.querySelectorAll(".pride,.seen");if(!els.length)return;
+if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("is-live")});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("is-live",e.isIntersecting)})},{rootMargin:"120px"});
+els.forEach(function(e){io.observe(e)})})();
